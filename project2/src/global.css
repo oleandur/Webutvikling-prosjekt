@@ -1,0 +1,106 @@
+/* UT-lignende, tilgjengelig stil – ingen rammeverk */
+
+/* Farger/variabler */
+:root{
+  --bg:#f3f5f4;
+  --surface:#ffffff;
+  --text:#1f2937;
+  --muted:#4b5563;
+  --border:#e5e7eb;
+  --shadow:0 1px 2px rgba(0,0,0,.06), 0 6px 16px rgba(0,0,0,.06);
+  --green:#1f9d73;         /* aksent (mørk grønn) */
+  --green-soft:#e7f3ee;    /* chip-bakgrunn */
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+  line-height:1.6;
+}
+
+/* Skjermleser-klasse */
+.sr-only{
+  position:absolute!important; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+/* Header + søkefelt */
+header{position:sticky; top:0; z-index:10; background:var(--surface); border-bottom:1px solid var(--border)}
+nav[aria-label="Primær"]{max-width:72rem; margin:0 auto; padding:.85rem 1rem}
+
+.searchbar{
+  position:relative;
+  display:grid;
+  grid-template-columns: 1fr;
+  max-width: 36rem;
+  margin-inline: auto;
+}
+.search-input{
+  width:100%;
+  border:1px solid var(--border);
+  background:var(--surface);
+  border-radius:999px;
+  padding:.9rem 1.1rem .9rem 3rem;      /* plass til ikon til venstre */
+  font-size:1rem;
+  box-shadow:var(--shadow);
+  outline: none;
+}
+.search-input::placeholder{color:#9aa4af}
+.search-submit{
+  position:absolute; left:.6rem; top:50%; transform:translateY(-50%);
+  display:inline-grid; place-items:center;
+  width:2.2rem; height:2.2rem; border-radius:999px;
+  background:#e9f5ef; border:1px solid #d7ece2; cursor:pointer;
+}
+.search-submit:hover{filter:brightness(0.98)}
+.search-submit svg{width:1.2rem; height:1.2rem; stroke:var(--green); fill:none; stroke-linecap:round; stroke-linejoin:round}
+
+/* Intro/hero */
+main{max-width:72rem; margin:0 auto; padding:1.5rem 1rem 2.5rem}
+.breadcrumb{color:var(--muted); margin:.25rem 0 1rem}
+#hero{font-size:clamp(2rem,1.2rem + 2vw,2.75rem); margin:.25rem 0}
+.tagline{color:var(--muted); margin:0 0 1.25rem}
+
+/* Faner (visuelt – ikke ekte tabs) */
+.tabs{display:flex; gap:2rem; border-bottom:1px solid var(--border); padding-bottom:.75rem; margin:1rem 0 1.25rem}
+.tabs a{
+  text-decoration:none; color:var(--muted); padding-bottom:.5rem; position:relative;
+}
+.tabs a[aria-current="page"]{color:var(--green); font-weight:600}
+.tabs a[aria-current="page"]::after{
+  content:""; position:absolute; left:0; right:0; bottom:-.8rem; height:3px; background:var(--green); border-radius:2px;
+}
+
+/* Filter-chip-knapper */
+#filters-title{margin:1.25rem 0 .6rem}
+.filters{display:flex; flex-wrap:wrap; gap:.75rem; padding:0; margin:0}
+.filters>li{list-style:none}
+.filters button{
+  appearance:none; cursor:pointer;
+  border:1px solid #cfe3d8; background:var(--green-soft);
+  color:#1e5b46; padding:.55rem .9rem; border-radius:999px;
+  font-weight:600;
+}
+.clear{margin:.75rem 0}
+.clear a{color:#116b4f; text-decoration:none}
+.clear a:hover{text-decoration:underline}
+.results-info{color:var(--muted); margin:.25rem 0 1rem}
+
+/* Reservert område for TurCards */
+.cards-list{
+  list-style:none; padding:0; margin:1rem 0 0;
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1rem;
+  min-height: 22rem;            /* RESERVERT PLASS */
+  border-radius: 1rem;
+}
+
+/* Tastaturfokus */
+:where(a,button,input):focus-visible{
+  outline:3px solid #0b3; outline-offset:2px;
+}
+
+/* Footer */
+footer{border-top:1px solid var(--border); background:var(--surface); padding:1rem}
+footer small{color:var(--muted)}
