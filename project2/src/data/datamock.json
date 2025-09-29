@@ -10,11 +10,11 @@
       "tid": "8 timer"
     },
     "vanskelighetsgrad": "vanskelig",
-    "bilder": [
-      "/bilder/lokasjon/jotunheimen.png",
-      "/bilder/sett1/bessegen.png",
-      "/bilder/sett1/besseggenLokasjon.png"
-    ]
+    "bilder": {
+      "lokasjon": "/bilder/lokasjon/jotunheimen.png",
+      "sti": "/bilder/sett1/bessegen.png",
+      "galleri": "/bilder/sett1/besseggenLokasjon.png"
+    }
   },
   {
     "id": 2,
@@ -27,14 +27,14 @@
       "tid": "9 timer"
     },
     "vanskelighetsgrad": "vanskelig",
-    "bilder": [
-      "/bilder/lokasjon/jotunheimen.png",
-      "/bilder/sett2/Galdhøpiggen.png",
-      "/bilder/sett2/GaldhøpiggenLokasjon.png"
-    ]
+    "bilder": {
+      "lokasjon": "/bilder/lokasjon/jotunheimen.png",
+      "sti": "/bilder/sett2/Galdhøpiggen.png",
+      "galleri": "/bilder/sett2/GaldhøpiggenLokasjon.png"
+    }
   },
   {
-    "id": 2,
+    "id": 3,
     "name": "Rundtur: Hakkeset - Geilo",
     "lokasjon": "Geilo",
     "turtype": "ski",
@@ -44,10 +44,10 @@
       "tid": "5 timer"
     },
     "vanskelighetsgrad": "middels",
-    "bilder": [
-      "/bilder/lokasjon/Geilo.png",
-      "/bilder/sett3/hakkeset.png",
-      "/bilder/sett3/hakkesetLokasjon.png"
-    ]
+    "bilder": {
+      "lokasjon": "/bilder/lokasjon/Geilo.png",
+      "sti": "/bilder/sett3/hakkeset.png",
+      "galleri": "/bilder/sett3/hakkesetLokasjon.png"
+    }
   }
 ]
