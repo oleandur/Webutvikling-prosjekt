@@ -1,4 +1,4 @@
-import "./TripCard.css";
+import "../styles/TripCard.css";
 
 type TripInfo = {
   lengde: string;
@@ -14,7 +14,7 @@ type TripImages = {
 
 export type Trip = {
   id: number;
-  name: string;
+  navn: string;
   lokasjon: string;
   turtype: "fot" | "ski" | "sykkel" | string;
   info: TripInfo;
@@ -33,7 +33,7 @@ export default function TripCard({
 }: TripCardProps) {
   const {
     id,
-    name,
+    navn,
     lokasjon,
     turtype,
     info: { lengde, tid },
@@ -53,7 +53,7 @@ export default function TripCard({
         <img
         className="turkort_bilde"
         src={galleri}
-        alt={`${name} – illustrasjonsbilde`}
+        alt={`${navn} – illustrasjonsbilde`}
         loading="lazy"
         />
       </figure>
@@ -62,7 +62,7 @@ export default function TripCard({
         <p className="turkort_region">{regionLabel}</p>
 
         <h3 id={`trip-${id}-title`} className="turkort_tittel">
-            {name}
+            {navn}
         </h3>
 
         <ul className="turkort_meta" aria-label="Turinfo">

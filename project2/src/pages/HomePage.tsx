@@ -1,4 +1,4 @@
-import "../global.css"
+import "../styles/global.css"
 import data from "../data/mock"
 import TripCard, { type Trip } from "../components/TripCard";
 
@@ -6,7 +6,13 @@ export default function HomePage() {
   return (
     <>
       <header className="container">
-        <h1 className="sr-only">Turfinder</h1>
+        <section aria-labelledby="hero">
+          <h2 id="hero">Utforsk Norge!</h2>
+          <p className="tagline">Finn turer og hytter i hele landet</p>
+
+        </section>
+      </header>
+      <h1 className="sr-only">Turfinder</h1>
 
         <nav aria-label="Primær">
           <form role="search" aria-label="Søk etter tur" className="searchbar">
@@ -29,15 +35,9 @@ export default function HomePage() {
             </button>
           </form>
         </nav>
-      </header>
 
       <main id="main" className="container">
-        <section aria-labelledby="hero">
-          <p className="breadcrumb">Forside</p>
-          <h2 id="hero">Utforsk Norge!</h2>
-          <p className="tagline">Finn turer og hytter i hele landet</p>
-
-        </section>
+        
 
         <section aria-labelledby="filters-title">
           <h3 id="filters-title">Tilpass søket for turforslag</h3>
@@ -45,10 +45,9 @@ export default function HomePage() {
           {/* Filter-”chips” */}
           <menu className="filters" aria-label="Filtre">
             <li><button type="button" className="chip">Type Tur <span aria-hidden>▾</span></button></li>
-            <li><button type="button" className="chip">Gradering <span aria-hidden>▾</span></button></li>
+            <li><button type="button" className="chip">Vanskelighet <span aria-hidden>▾</span></button></li>
             <li><button type="button" className="chip">Varighet <span aria-hidden>▾</span></button></li>
-            <li><button type="button" className="chip">Tilgjengelighet <span aria-hidden>▾</span></button></li>
-            <li><button type="button" className="chip">Fler Filter <span aria-hidden>▾</span></button></li>
+            <li><button type="button" className="chip">Flere Filtere <span aria-hidden>▾</span></button></li>
           </menu>
 
           <p className="clear"><a href="#">Tøm alle filtrene</a></p>

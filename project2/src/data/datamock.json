@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "name": "Besseggen",
+    "navn": "Besseggen",
     "lokasjon": "jotunheimen",
     "turtype": "fot",
     "info": {
@@ -18,7 +18,7 @@
   },
   {
     "id": 2,
-    "name": "Galdhøpiggen",
+    "navn": "Galdhøpiggen",
     "lokasjon": "jotunheimen",
     "turtype": "fot",
     "info": {
@@ -35,7 +35,7 @@
   },
   {
     "id": 3,
-    "name": "Rundtur: Hakkeset - Geilo",
+    "navn": "Rundtur: Hakkeset - Geilo",
     "lokasjon": "Geilo",
     "turtype": "ski",
     "info": {
