@@ -38,7 +38,7 @@ export default function TripCard({
     turtype,
     info: { lengde, tid },
     vanskelighetsgrad,
-    bilder: { sti },
+    bilder: { galleri },
   } = trip;
 
   const difficultyLabel = capitalize(vanskelighetsgrad);
@@ -52,7 +52,7 @@ export default function TripCard({
       <figure className="turkort_bildecontainer">
         <img
         className="turkort_bilde"
-        src={sti}
+        src={galleri}
         alt={`${name} – illustrasjonsbilde`}
         loading="lazy"
         />
