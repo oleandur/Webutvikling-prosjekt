@@ -1,12 +1,12 @@
 import t from "../../public/bilder/sett1/besseggenLokasjon.png"
-import galdhøppiggen from "../../public/bilder/sett2/GaldhøpiggenLokasjon.png"
+import galdhøppiggen from "../../public/bilder/sett2/galdhøpiggenLokasjon.png"
 import hakkeset from "../../public/bilder/sett3/hakkesetLokasjon.png"
-import storeBjørn from "../../public/bilder/Sett4/StorebjørnLokasjon.png"
+import storeBjørn from "../../public/bilder/Sett4/storebjørnLokasjon.png"
 export default 
 [
   {
     "id": 1,
-    "name": "Besseggen",
+    "navn": "Besseggen",
     "lokasjon": "jotunheimen",
     "turtype": "fot",
     "info": {
@@ -23,7 +23,7 @@ export default
   },
   {
     "id": 2,
-    "name": "Galdhøpiggen",
+    "navn": "Galdhøpiggen",
     "lokasjon": "jotunheimen",
     "turtype": "fot",
     "info": {
@@ -40,7 +40,7 @@ export default
   },
   {
     "id": 3,
-    "name": "Rundtur: Hakkeset - Geilo",
+    "navn": "Rundtur: Hakkeset - Geilo",
     "lokasjon": "Geilo",
     "turtype": "ski",
     "info": {
@@ -57,7 +57,7 @@ export default
   },
   {
     "id": 4,
-    "name": "Topptur Leirvassbu til Storebjørn",
+    "navn": "Topptur Leirvassbu til Storebjørn",
     "lokasjon": "Jotunheimen",
     "turtype": "ski",
     "info": {

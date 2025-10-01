@@ -1,5 +1,5 @@
 import './App.css'
-import './global.css'
+import './styles/global.css'
 
 import HomePage from './pages/HomePage'
 
