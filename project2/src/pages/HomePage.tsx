@@ -1,4 +1,6 @@
 import "../global.css"
+import data from "../data/mock"
+import TripCard, { type Trip } from "../components/TripCard";
 
 export default function HomePage() {
   return (
@@ -50,13 +52,16 @@ export default function HomePage() {
           </menu>
 
           <p className="clear"><a href="#">Tøm alle filtrene</a></p>
-          <p className="results-info">Viser 0 av 0 turforslag som passer dine søkekriterier</p>
+          <p className="results-info">Viser N av X turforslag som passer dine søkekriterier</p>
         </section>
 
         <section aria-labelledby="results">
           <h3 id="results" className="sr-only">Resultater</h3>
           <ul className="cards-list" aria-label="Liste av TurCards" aria-live="polite">
             {/* tom – TurCards kommer her senere */}
+            {data.map((trip: Trip) => (
+              <TripCard key={trip.id}  trip={trip} />
+            ))}
           </ul>
         </section>
       </main>
