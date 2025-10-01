@@ -1,6 +1,7 @@
 import t from "../../public/bilder/sett1/besseggenLokasjon.png"
 import galdhøppiggen from "../../public/bilder/sett2/GaldhøpiggenLokasjon.png"
 import hakkeset from "../../public/bilder/sett3/hakkesetLokasjon.png"
+import storeBjørn from "../../public/bilder/Sett4/StorebjørnLokasjon.png"
 export default 
 [
   {
@@ -52,6 +53,23 @@ export default
       "lokasjon": "/bilder/lokasjon/Geilo.png",
       "sti": "/bilder/sett3/hakkeset.png",
       "galleri": hakkeset
+    }
+  },
+  {
+    "id": 4,
+    "name": "Topptur Leirvassbu til Storebjørn",
+    "lokasjon": "Jotunheimen",
+    "turtype": "ski",
+    "info": {
+      "lengde": "8.2 km",
+      "høydemeter": "1013 Høydemeter",
+      "tid": "6 timer"
+    },
+    "vanskelighetsgrad": "Vanskelig",
+    "bilder": {
+      "lokasjon": "/bilder/lokasjon/Geilo.png",
+      "sti": "/bilder/sett3/hakkeset.png",
+      "galleri": storeBjørn
     }
   }
 ]
