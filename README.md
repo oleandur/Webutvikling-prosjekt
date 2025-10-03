@@ -22,6 +22,8 @@ clone repoe lokalt
 
 >åpne så prosjektet i http://Localhost:5173/project2
 
+>lenke til VM: http://it2810-27.idi.ntnu.no/project2/
+
 ## Fremtidig utvikling
 
 Mot de neste innelveringene kommer vi til å gjøre endringer på funksjonaliteten til applikasjonen. Vi kommer til å sørge for at de ulike knappene virker som de skal. Søkefunksjonaliteten skal fungere som tiltenkt. Når man klikker på en spesifik tur så skal man bli sent til en egen side med mer informasjon om den valgte turen. Vi kommer til å legge til en funksjonalitet som gjør at man kan merke turer man har gått.
