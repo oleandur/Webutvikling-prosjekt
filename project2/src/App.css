@@ -1,0 +1,13 @@
+/* app.css – nøytral (ikke påvirk global layout) */
+#root {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: initial;   /* venstre/normal text alignment */
+}
+
+
+.logo,
+.logo.react,
+.card,
+.read-the-docs { all: unset; }

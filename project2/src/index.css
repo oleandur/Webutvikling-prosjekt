@@ -1,0 +1,32 @@
+/* index.css – nøytral base uten Vite-dark-mode og uten layout-påvirkning */
+
+:root {
+  /* Ikke sett color-scheme her – la appen styre */
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { text-decoration: none; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh; 
+}
+
+h1 { line-height: 1.2; }
+
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
