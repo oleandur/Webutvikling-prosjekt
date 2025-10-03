@@ -13,24 +13,24 @@ Ut på tur! er en applikasjon som skal hjelpe deg med å finne interessante ture
 
 ## Kjøring av applikasjonen:
 
-clone repoe lokalt
+clone repoet lokalt
 
     cd project2
-    npm ci
+    npm install
     npm run dev
     
 
->åpne så prosjektet i http://Localhost:5173/project2
+>åpne så prosjektet i http://localhost:5173/project2
 
 ## Fremtidig utvikling
 
-Mot de neste innelveringene kommer vi til å gjøre endringer på funksjonaliteten til applikasjonen. Vi kommer til å sørge for at de ulike knappene virker som de skal. Søkefunksjonaliteten skal fungere som tiltenkt. Når man klikker på en spesifik tur så skal man bli sent til en egen side med mer informasjon om den valgte turen. Vi kommer til å legge til en funksjonalitet som gjør at man kan merke turer man har gått.
+Mot de neste innleveringene kommer vi til å gjøre endringer på funksjonaliteten til applikasjonen. Vi kommer til å sørge for at de ulike knappene virker som de skal. Søkefunksjonaliteten skal fungere som tiltenkt. Når man klikker på en spesifikk tur så skal man bli sent til en egen side med mer informasjon om den valgte turen. Vi kommer til å legge til en funksjonalitet som gjør at man kan merke turer man har gått.
 
-Det kommer også til å skje endringer i kodestrukturen. Vi kommer til å forandre måten bildene hentes og er lagret på. Sånn det er gjort nå er kun får å vise brukeren hvordan det skal se ut på frontend. 
+Det kommer også til å skje endringer i kodestrukturen. Vi kommer til å forandre måten bildene hentes og er lagret på. Sånn det er gjort nå er kun for å vise brukeren hvordan det skal se ut på frontend. 
 
 ## Prosjektstruktur:
 
-Vi benyttet en struktur som gir oversikt og gjør navigasjon i prosjektet enkelt. Ved hjelp av mapper og undermapper er det enkelt å forstå hvor de ulike filene hører hjemme.
+Vi benyttet en struktur som gir oversikt og gjør navigasjon i prosjektet enkelt. Ved hjelp av mapper og undermapper er det enkelt å forstå hvor de ulike filene er plassert.
 
 ```
 public/
@@ -73,7 +73,7 @@ Her er hvilke data som blir lagt inn pr. element enn så lenge
     "id": #Nr,
     "navn": "#Navn",
     "lokasjon": "#Sted",
-    "turtype": "#type",
+    "turtype": "#Type",
     "info": {
       "lengde": "#Antall km",
       "høydemeter": "#Antall høydemeter",

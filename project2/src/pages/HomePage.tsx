@@ -7,8 +7,8 @@ export default function HomePage() {
     <>
       <header className="container">
         <section aria-labelledby="hero">
-          <h2 id="hero">Utforsk Norge!</h2>
-          <p className="tagline">Finn turer og hytter i hele landet</p>
+          <h2 id="hero">Ut på tur!</h2>
+          <p className="tagline">Finn turer i hele Norge</p>
 
         </section>
       </header>
@@ -66,7 +66,7 @@ export default function HomePage() {
       </main>
 
       <footer className="container">
-        <small>© {new Date().getFullYear()} Turfinder</small>
+        <small>{new Date().getFullYear()} Ut på tur!</small>
       </footer>
     </>
   );
