@@ -1,10 +1,12 @@
 import "../styles/global.css"
 import data from "../data/mock"
 import TripCard, { type Trip } from "../components/TripCard";
+import NavBar from "../components/NavBar"; 
 
 export default function HomePage() {
   return (
     <>
+          <NavBar />
       <header className="container">
         <section aria-labelledby="hero">
           <h2 id="hero">Ut på tur!</h2>
