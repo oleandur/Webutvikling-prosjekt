@@ -35,7 +35,7 @@ export const typeDefs = gql`
 
     # Liste med filtrering/paginering/sortering
     turer(
-      søk: String,
+      sok: String,
       type: TurType,
       vanskelighet: Vanskelighet,
       lokasjon: String,
@@ -143,7 +143,7 @@ export const resolvers = {
     async turer(
       _: any,
       {
-        søk,
+        sok,
         type,
         vanskelighet,
         lokasjon,
@@ -151,7 +151,7 @@ export const resolvers = {
         offset,
         sort,
       }: {
-        søk?: string;
+        sok?: string;
         type?: string;
         vanskelighet?: string;
         lokasjon?: string;
@@ -164,8 +164,8 @@ export const resolvers = {
       const where: string[] = [];
 
       // fulltekstsøk light (navn + lokasjon) med ILIKE
-      if (søk && søk.trim() !== "") {
-        params.push(`%${søk.trim()}%`);
+      if (sok && sok.trim() !== "") {
+        params.push(`%${sok.trim()}%`);
         where.push(`(navn ILIKE $${params.length} OR lokasjon ILIKE $${params.length})`);
       }
 
