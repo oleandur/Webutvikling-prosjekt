@@ -1,7 +1,3 @@
-import t from "../../public/bilder/sett1/besseggenLokasjon.png"
-import galdhøppiggen from "../../public/bilder/sett2/galdhøpiggenLokasjon.png"
-import hakkeset from "../../public/bilder/sett3/hakkesetLokasjon.png"
-import storeBjørn from "../../public/bilder/Sett4/storebjørnLokasjon.png"
 export default 
 [
   {
@@ -18,7 +14,7 @@ export default
     "bilder": {
       "lokasjon": "/bilder/lokasjon/jotunheimen.png",
       "sti": "/bilder/sett1/bessegen.png",
-      "galleri": t
+      "galleri": "/bilder/sett1/besseggenLokasjon.png"
     }
   },
   {
@@ -35,7 +31,7 @@ export default
     "bilder": {
       "lokasjon": "/bilder/lokasjon/jotunheimen.png",
       "sti": "/bilder/sett2/Galdhøpiggen.png",
-      "galleri": galdhøppiggen
+      "galleri": "/bilder/sett2/galdhøpiggenLokasjon.png"
     }
   },
   {
@@ -52,7 +48,7 @@ export default
     "bilder": {
       "lokasjon": "/bilder/lokasjon/Geilo.png",
       "sti": "/bilder/sett3/hakkeset.png",
-      "galleri": hakkeset
+      "galleri": "public/bilder/sett3/hakkesetLokasjon.png"
     }
   },
   {
@@ -69,7 +65,7 @@ export default
     "bilder": {
       "lokasjon": "/bilder/lokasjon/Geilo.png",
       "sti": "/bilder/sett3/hakkeset.png",
-      "galleri": storeBjørn
+      "galleri": "/bilder/Sett4/storebjørnLokasjon.png"
     }
   }
 ]
