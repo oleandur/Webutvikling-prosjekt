@@ -1,4 +1,3 @@
-import hakkeset from "../../public/bilder/sett3/hakkesetLokasjon.png";
 export default [
   {
     id: 1,
@@ -12,7 +11,6 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/jotunheimen.png",
       sti: "/bilder/sett1/bessegen.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/e/e5/Gjende_from_Besseggen.jpg",
@@ -30,7 +28,6 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/jotunheimen.png",
       sti: "/bilder/sett2/Galdhøpiggen.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/e/e4/Gipfel_Galdh%C3%B8piggen.jpg",
@@ -48,7 +45,6 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/Geilo.png",
       sti: "/bilder/sett3/hakkeset.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/c/c9/A_lot_of_White_-_Flickr_-_Graham_Grinner_Lewis.jpg",
@@ -66,7 +62,6 @@ export default [
     },
     vanskelighetsgrad: "Vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/Geilo.png",
       sti: "/bilder/sett3/hakkeset.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/6/60/Storebj%C3%B8rn_1992.jpg",
@@ -84,7 +79,6 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/lysefjorden.png",
       sti: "/bilder/sett5/preikestolen.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/8/87/Preikestolen_%28Pulpit_Rock%29_-_Norway_-_panoramio.jpg",
@@ -102,7 +96,6 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/romsdal.png",
       sti: "/bilder/sett6/romsdalseggen.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/0/09/Rauma%2C_Norway_-_panoramio_%2868%29.jpg",
@@ -120,10 +113,9 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/odda.png",
       sti: "/bilder/sett7/trolltunga.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/a/a6/Trolltunga_majesteisk_stikker_den_ut.JPG",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Trolltunga_2017.jpg/960px-Trolltunga_2017.jpg",
     },
   },
   {
@@ -138,7 +130,6 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/rjukan.png",
       sti: "/bilder/sett8/gaustatoppen.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/e/e3/Tinn_gaustatoppen_rjukan_IMG_0058.JPG",
@@ -156,10 +147,9 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/lysebotn.png",
       sti: "/bilder/sett9/kjerag.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/4/44/Kjeragbolten_Ovenifra.JPG",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Kjeragbolten_Ovenifra.JPG/960px-Kjeragbolten_Ovenifra.JPG",
     },
   },
   {
@@ -174,7 +164,6 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/lofoten.png",
       sti: "/bilder/sett10/reinebringen.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/d/d6/Fjellet_Reinebringen_i_h%C3%B8stfarger.jpg",
@@ -192,7 +181,6 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/dovrefjell.png",
       sti: "/bilder/sett11/snohetta.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/c/c3/Dovre_Sn%C3%B6heim_fjellstue_rk_116879_IMG_9133.JPG",
@@ -210,7 +198,6 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/sunnmore.png",
       sti: "/bilder/sett12/slogen.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/1/18/JaktaSlogen.jpg",
@@ -228,7 +215,6 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/sandnes.png",
       sti: "/bilder/sett13/bynuten.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/1/1d/View_from_Bynuten_to_Storatj%C3%B8rn.jpg",
@@ -246,10 +232,9 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/vesteralen.png",
       sti: "/bilder/sett14/dronningruta.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/b/bf/%C3%98ksnes%2C_Norway_2023-07-13_%2803%29.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/%C3%98ksnes%2C_Norway_2023-07-13_%2803%29.jpg/960px-%C3%98ksnes%2C_Norway_2023-07-13_%2803%29.jpg",
     },
   },
   {
@@ -264,7 +249,6 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/finse.png",
       sti: "/bilder/sett15/rallarvegen.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/f/fa/Langs_Rallarvegen_Rallarveien_2018_%280027%29.jpg",
@@ -282,7 +266,6 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/jostedalen.png",
       sti: "/bilder/sett16/nigardsbreen.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/8/81/Nigardsbreen_from_afar.jpg",
@@ -300,7 +283,6 @@ export default [
     },
     vanskelighetsgrad: "lett",
     bilder: {
-      lokasjon: "/bilder/lokasjon/nordkapp.png",
       sti: "/bilder/sett17/nordkapp.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/6/68/Cabo_Norte%2C_Noruega%2C_2019-09-03%2C_DD_16.jpg",
@@ -318,7 +300,6 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/jotunheimen.png",
       sti: "/bilder/sett18/besseggen_ski.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/7/7c/Bessh%C3%B8FromVeslfjellet.jpg",
@@ -336,7 +317,6 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/aurland.png",
       sti: "/bilder/sett19/aurlandsdalen.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/7/72/2001_07_05_Aurlandsdalen_fra_Gr%C3%B8nest%C3%B8lskleivane_mot_Aurdal.jpg",
@@ -354,7 +334,6 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/rondane.png",
       sti: "/bilder/sett21/rondane.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/9/93/Rondane_National_Park_Norway_%2896666715%29.jpeg",
@@ -372,7 +351,6 @@ export default [
     },
     vanskelighetsgrad: "lett",
     bilder: {
-      lokasjon: "/bilder/lokasjon/trondheim.png",
       sti: "/bilder/sett22/bynesheia.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/f/f8/Gr%C3%A5kallenFromStorheia.jpg",
@@ -390,7 +368,6 @@ export default [
     },
     vanskelighetsgrad: "lett",
     bilder: {
-      lokasjon: "/bilder/lokasjon/alesund.png",
       sti: "/bilder/sett23/sukkertoppen.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/b/b2/Sukkertoppen_2017a.jpg",
@@ -408,7 +385,6 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/hemsedal.png",
       sti: "/bilder/sett25/skogshorn.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/2/26/Skogshorn_sett_fra_s%C3%B8r-vest.jpg",
@@ -426,7 +402,6 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/senja.png",
       sti: "/bilder/sett26/keipen.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/5/53/Keipen_%282%29.jpg",
@@ -434,20 +409,19 @@ export default [
   },
   {
     id: 25,
-    navn: "Himakana (Lille Trolltunga)",
-    lokasjon: "Tysvær",
+    navn: "Trollhetta",
+    lokasjon: "Trollheimen",
     turtype: "fot",
     info: {
-      lengde: "4.2 km",
-      høydemeter: "309 Høydemeter",
-      tid: "2 timer",
+      lengde: "16.6 km",
+      høydemeter: "1182 Høydemeter",
+      tid: "9 timer",
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/tysver.png",
-      sti: "/bilder/sett27/himakana.png",
+      sti: "/bilder/sett27/Trollhetta.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/1/1e/Himakana_Tysvaer.jpg", /*bilde ikke funnet*/
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/TrollhettaFromSnota.jpg/960px-TrollhettaFromSnota.jpg",
     },
   },
   {
@@ -462,7 +436,6 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/bremanger.png",
       sti: "/bilder/sett28/hornelen.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/7/76/Hornelen_sea_cliff_Bremanger.jpg",
@@ -480,7 +453,6 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/lofoten.png",
       sti: "/bilder/sett29/ryten_kvalvika.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/1/18/View_towards_Ryten_and_Middagstinden_over_K%C3%A5kersundet_in_Flakstad%2C_Nordland%2C_Norway%2C_2022_June.jpg",
@@ -498,7 +470,6 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/hjorundfjorden.png",
       sti: "/bilder/sett30/saksa.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/7/7d/Saksa_from_%C3%98ye%2C_%C3%98rsta%2C_M%C3%B8re_og_Romsdal%2C_Norway%2C_2025_June.jpg",
@@ -516,7 +487,6 @@ export default [
     },
     vanskelighetsgrad: "lett",
     bilder: {
-      lokasjon: "/bilder/lokasjon/trondheim.png",
       sti: "/bilder/sett31/storheia.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/1/1d/Storheia_Trondheim.jpg",
@@ -534,10 +504,9 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/trollheimen.png",
       sti: "/bilder/sett32/gjevilvasskammen.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Innerdalst%C3%A5rnet_cows.jpg/330px-Innerdalst%C3%A5rnet_cows.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Innerdalst%C3%A5rnet_cows.jpg/960px-Innerdalst%C3%A5rnet_cows.jpg",
     },
   },
   {
@@ -552,10 +521,9 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/andoya.png",
       sti: "/bilder/sett33/matinden.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/0/0e/Matinden_Andoya.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/And%C3%B8ya_02.jpg/960px-And%C3%B8ya_02.jpg",
     },
   },
   {
@@ -570,10 +538,9 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/hardangervidda.png",
       sti: "/bilder/sett34/harteigen.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/9/9e/Harteigen.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/2/2a/H%C3%A5rteigen.jpg",
     },
   },
   {
@@ -588,10 +555,9 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/senja.png",
       sti: "/bilder/sett35/segla.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/3/3b/Segla_Senja.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/View_towards_Segla_from_ridge_at_Hesten_in_Senja%2C_Troms_og_Finnmark%2C_Norway%2C_2022_August.jpg/1024px-View_towards_Segla_from_ridge_at_Hesten_in_Senja%2C_Troms_og_Finnmark%2C_Norway%2C_2022_August.jpg",
     },
   },
   {
@@ -606,10 +572,9 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/sunnmore.png",
       sti: "/bilder/sett36/skarasalen_ski.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/8/88/Skarasalen_Sunnmore.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Sk%C3%A5rasalenFromEidskyrkja.jpg/960px-Sk%C3%A5rasalenFromEidskyrkja.jpg",
     },
   },
   {
@@ -624,10 +589,9 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/lyngen.png",
       sti: "/bilder/sett37/daltinden_ski.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/2/22/Daltinden_Lyngen.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Daltinden.jpg/960px-Daltinden.jpg",
     },
   },
   {
@@ -642,10 +606,9 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/valdres.png",
       sti: "/bilder/sett38/mjolkevegen.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/4/4a/Mjolkevegen_Valdres.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Lake_Helin_Vang_Valdres_Norway2.jpg/960px-Lake_Helin_Vang_Valdres_Norway2.jpg",
     },
   },
   {
@@ -660,10 +623,9 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/helgeland.png",
       sti: "/bilder/sett39/svartisen.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/3/37/Engabreen_Svartisen.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Engabreen_glacier_arm_of_Svartisen_seen_from_County_Road_17.jpg/960px-Engabreen_glacier_arm_of_Svartisen_seen_from_County_Road_17.jpg",
     },
   },
   {
@@ -678,10 +640,9 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/jondal.png",
       sti: "/bilder/sett40/folgefonna.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/7/76/Folgefonna_glacier.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Mountain_tops_of_Bl%C3%A5isen_from_northwest%2C_Narvik%2C_Nordland%2C_Norway%2C_2023_September.jpg/960px-Mountain_tops_of_Bl%C3%A5isen_from_northwest%2C_Narvik%2C_Nordland%2C_Norway%2C_2023_September.jpg",
     },
   },
   {
@@ -696,10 +657,9 @@ export default [
     },
     vanskelighetsgrad: "lett",
     bilder: {
-      lokasjon: "/bilder/lokasjon/lofoten.png",
       sti: "/bilder/sett41/litlhornet.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/1/15/Litlhornet_Lofoten.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Lisshornet_Kula_Heilhornet.jpg/960px-Lisshornet_Kula_Heilhornet.jpg",
     },
   },
   {
@@ -714,10 +674,9 @@ export default [
     },
     vanskelighetsgrad: "lett",
     bilder: {
-      lokasjon: "/bilder/lokasjon/alesund.png",
       sti: "/bilder/sett42/aksla.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/a/a9/Aksla_view_Alesund.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Aksla_-_%C3%85lesund%2C_Norway_2022-07-01.jpg/960px-Aksla_-_%C3%85lesund%2C_Norway_2022-07-01.jpg",
     },
   },
   {
@@ -732,10 +691,9 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/beitostolen.png",
       sti: "/bilder/sett43/bitihorn.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/d/d4/Bitihorn_Jotunheimen.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Bitihorn_22_%282%29.JPG/960px-Bitihorn_22_%282%29.JPG",
     },
   },
   {
@@ -750,10 +708,9 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/tysfjord.png",
       sti: "/bilder/sett44/stetind.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/8/8c/Stetind_National_Mountain_of_Norway.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/North_face_of_Stetinden%2C_Narvik%2C_Nordland%2C_Norway%2C_2023_September.jpg/960px-North_face_of_Stetinden%2C_Narvik%2C_Nordland%2C_Norway%2C_2023_September.jpg",
     },
   },
   {
@@ -768,10 +725,9 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/blefjell.png",
       sti: "/bilder/sett45/blefjell.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/3/34/Blefjell_summer.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Flesberg_Blefjell_1129m_raustbuaa_IMG_1486.jpg/960px-Flesberg_Blefjell_1129m_raustbuaa_IMG_1486.jpg",
     },
   },
   {
@@ -786,10 +742,9 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/sunndal.png",
       sti: "/bilder/sett46/kvanndalstind.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/4/46/Kvanndalstind_Sunndal.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Kvanndalstind_north_face.jpg/960px-Kvanndalstind_north_face.jpg",
     },
   },
   {
@@ -804,10 +759,9 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/lysefjorden.png",
       sti: "/bilder/sett47/florli.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/0/09/Florli_steps_Lysefjorden.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Fl%C3%B8rli_23_BG.jpg/500px-Fl%C3%B8rli_23_BG.jpg",
     },
   },
   {
@@ -822,10 +776,9 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/bergen.png",
       sti: "/bilder/sett48/rundemanen.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/d/d3/Rundemanen_Bergen.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Rundemanen%2C_Bergen.jpg/960px-Rundemanen%2C_Bergen.jpg",
     },
   },
   {
@@ -840,10 +793,9 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/nordmore.png",
       sti: "/bilder/sett49/tustnastabbene.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/f/f3/Tustnastabbene.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Tustna_mountains_1.JPG/960px-Tustna_mountains_1.JPG",
     },
   },
   {
@@ -858,10 +810,9 @@ export default [
     },
     vanskelighetsgrad: "vanskelig",
     bilder: {
-      lokasjon: "/bilder/lokasjon/hol.png",
       sti: "/bilder/sett50/hallingskarvet.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/b/bf/Hallingskarvet_National_Park.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Eastern_part_of_Hallingskarvet.jpg/960px-Eastern_part_of_Hallingskarvet.jpg",
     },
   },
   {
@@ -876,10 +827,9 @@ export default [
     },
     vanskelighetsgrad: "lett",
     bilder: {
-      lokasjon: "/bilder/lokasjon/utladalen.png",
       sti: "/bilder/sett51/vettisfossen.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/1/1f/Vettisfossen_Utladalen.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Vettisfossen_02.jpg/960px-Vettisfossen_02.jpg",
     },
   },
   {
@@ -894,10 +844,9 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/moreogromsdal.png",
       sti: "/bilder/sett52/blatind.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/9/9a/Blatind_Hareidlandet.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Bl%C3%A5tinden.JPG/960px-Bl%C3%A5tinden.JPG",
     },
   },
   {
@@ -912,28 +861,9 @@ export default [
     },
     vanskelighetsgrad: "middels",
     bilder: {
-      lokasjon: "/bilder/lokasjon/kvaloya.png",
       sti: "/bilder/sett53/blamannen.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/8/8c/Blamannen_Kvaloya.jpg",
-    },
-  },
-  {
-    id: 52,
-    navn: "Slogen vinterrute (ski)",
-    lokasjon: "Sunnmøre",
-    turtype: "ski",
-    info: {
-      lengde: "10 km",
-      høydemeter: "1550 Høydemeter",
-      tid: "6 timer",
-    },
-    vanskelighetsgrad: "vanskelig",
-    bilder: {
-      lokasjon: "/bilder/lokasjon/sunnmore.png",
-      sti: "/bilder/sett54/slogen_ski.png",
-      galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/b/b0/Slogen_Winter_Sunnmore.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Store_Bl%C3%A5mann_southeast_face_over_Kaldfjorden%2C_2012_March.jpg/960px-Store_Bl%C3%A5mann_southeast_face_over_Kaldfjorden%2C_2012_March.jpg",
     },
   },
 ];
