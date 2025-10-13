@@ -90,6 +90,29 @@ Her er hvilke data som blir lagt inn pr. element enn så lenge
   }
 ```
 
+## Database:
+
+Logg inn: psql -U appuser -d turdb -h 127.0.0.1 -W
+Legge til nye turer:
+```
+INSERT INTO tur (
+  id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid_min,
+  vanskelighetsgrad, bilder_lokasjon, bilder_sti, bilder_galleri
+)
+VALUES (
+    id,
+    navn,
+    lokasjon,
+    turtype,
+    lengde_km,
+    hoydemeter,
+    tid_min,
+    vanskelighetsgrad,
+    bilder_lokasjon,
+    bilder_sti,
+    bilder_galleri
+)
+```
 
 ## Arbeidsflyt:
 

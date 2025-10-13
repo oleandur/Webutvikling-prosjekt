@@ -52,7 +52,7 @@ export default function TripCard({
       <figure className="turkort_bildecontainer">
         <img
         className="turkort_bilde"
-        src={galleri}
+        src={galleri ?? ""}
         alt={`${navn} – illustrasjonsbilde`}
         loading="lazy"
         />
