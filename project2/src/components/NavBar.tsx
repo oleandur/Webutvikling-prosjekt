@@ -7,7 +7,7 @@ export default function NavBar() {
       <section className="navbar_container">
         <h1 className="navbar_brand">
           <Link to="/" aria-label="Gå til forsiden">
-            Turfinder
+            Ut på tur!
           </Link>
         </h1>
 

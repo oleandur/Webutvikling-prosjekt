@@ -72,6 +72,10 @@ export default function TripPage() {
       <NavBar />
 
       <main id="main" className="container">
+        <section className="turnavn">
+          <h1>{navn}</h1>
+        </section>
+
         {/* Bilde */}
         <section className="hero" aria-label="Hovedbilde">
           <figure className="hero_media">
@@ -93,58 +97,6 @@ export default function TripPage() {
               Dette er en {activityLabel(turtype).toLowerCase()} i {cap(lokasjon)}.
               Vurder vær og føre før avgang, og ta med nødvendig utstyr for sikker ferdsel.
             </p>
-
-            <section aria-labelledby="handlinger">
-              <h3 id="handlinger">Handlinger</h3>
-              <menu className="knapperad" aria-label="Hurtigvalg">
-                <li>
-                  <button
-                    type="button"
-                    className="knapp"
-                    onClick={() => alert("Lagt til i favoritter (demo).")}
-                  >
-                    ★ Legg til i favoritter
-                  </button>
-                </li>
-                <li>
-                  <a className="knapp sekundar" href="#anmeldelse">Skriv anmeldelse</a>
-                </li>
-              </menu>
-            </section>
-
-            <section aria-labelledby="anmeldelse-tittel" className="anmeldelse-blokk">
-              <h3 id="anmeldelse-tittel">Anmeldelse</h3>
-              <form
-                id="anmeldelse"
-                aria-describedby="anmeldelse-hint"
-                className="anmeldelse-skjema"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  alert("Takk for tilbakemeldingen! (demo)");
-                  (e.currentTarget as HTMLFormElement).reset();
-                }}
-              >
-                <p id="anmeldelse-hint" className="skjema-hint">
-                  Vurder turen fra 1–5 og skriv gjerne en kort kommentar.
-                </p>
-
-                <fieldset>
-                  <legend>Vurdering</legend>
-                  <label htmlFor="rating">Stjerner (1–5)</label>
-                  <input id="rating" name="rating" type="number" min={1} max={5} required aria-required="true" />
-                </fieldset>
-
-                <fieldset>
-                  <legend>Kommentar</legend>
-                  <label htmlFor="kommentar" className="sr-only">Kommentar</label>
-                  <textarea id="kommentar" name="kommentar" rows={5} placeholder="Hva syns du om turen?" />
-                </fieldset>
-
-                <p>
-                  <button type="submit" className="knapp">Send inn</button>
-                </p>
-              </form>
-            </section>
 
             <nav aria-label="Sekundær navigasjon" className="bunnnav">
               <ul className="knapperad">

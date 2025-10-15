@@ -53,8 +53,9 @@
 }
 .navbar_brand a {
   text-decoration: none;
-  color: var(--nb-fg);
+  color: black;
   font-weight: 700;
+
 }
 
 /* Nav-liste */
@@ -77,6 +78,7 @@
   text-decoration: none;
   line-height: 1;
   transition: background-color .15s ease, color .15s ease;
+  color: black;
 }
 
 .navbar_nav a:hover {

@@ -112,44 +112,6 @@ menu.knapperad {
   color: inherit;
 }
 
-/* Anmeldelse-blokk */
-.anmeldelse-blokk {
-  margin-top: 2rem;
-  background: var(--surface, #fff);
-  border: 1px solid rgba(0,0,0,0.06);
-  border-radius: 1rem;
-  padding: 1rem 1.25rem;
-  scroll-margin-top: calc(var(--nb-height, 64px) + 12px);
-}
-.skjema-hint {
-  margin-top: 0;
-  opacity: 0.8;
-  font-size: 0.95rem;
-}
-.anmeldelse-skjema fieldset {
-  border: none;
-  padding: 0;
-  margin: 0.75rem 0 0.5rem;
-}
-.anmeldelse-skjema label {
-  display: block;
-  margin-bottom: 0.25rem;
-  font-weight: 500;
-}
-.anmeldelse-skjema input[type="number"],
-.anmeldelse-skjema textarea {
-  width: 100%;
-  border-radius: 0.6rem;
-  border: 1px solid rgba(0,0,0,0.15);
-  padding: 0.6rem 0.7rem;
-  font: inherit;
-  background: #fff;
-}
-.anmeldelse-skjema textarea {
-  resize: vertical;
-  min-height: 120px;
-}
-
 /* Små detaljer */
 .breadcrumbs ol {
   display: flex;
@@ -164,4 +126,11 @@ menu.knapperad {
   padding: 0;
   color: var(--link, #5b34f2);
   cursor: pointer;
+}
+
+.turnavn h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  padding: 0;
+  color: #c65a2e;
 }
