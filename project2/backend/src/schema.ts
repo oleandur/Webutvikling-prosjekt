@@ -24,7 +24,6 @@ export const typeDefs = gql`
     hoydemeter: Int
     tidMin: Int
     vanskelighetsgrad: Vanskelighet!
-    bilderLokasjon: String
     bilderSti: String
     bilderGalleri: String
   }
@@ -56,7 +55,9 @@ export const typeDefs = gql`
       hoydemeter: Int,
       tidMin: Int,
       vanskelighetsgrad: Vanskelighet!,
+      bilderSti: String
       bilderGalleri: String
+      
     ): Tur!
 
     deleteTur(id: Int!): Boolean!
@@ -102,7 +103,6 @@ const mapRow = (r: any) => ({
   hoydemeter: r.hoydemeter,
   tidMin: r.tid_min,
   vanskelighetsgrad: fromDbVanske[r.vanskelighetsgrad] ?? "MODERAT",
-  bilderLokasjon: r.bilder_lokasjon,
   bilderSti: r.bilder_sti,
   bilderGalleri: r.bilder_galleri,
 });
@@ -130,7 +130,7 @@ export const resolvers = {
     async tur(_: any, { id }: { id: number }) {
       const sql = `
         SELECT id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid_min,
-               vanskelighetsgrad, bilder_lokasjon, bilder_sti, bilder_galleri
+               vanskelighetsgrad, bilder_sti, bilder_galleri
         FROM public.tur
         WHERE id = $1
         LIMIT 1`;
@@ -187,7 +187,7 @@ export const resolvers = {
       params.push(offset ?? 0);
 
       const sql = `
-        SELECT id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid_min, vanskelighetsgrad, bilder_lokasjon, bilder_sti, bilder_galleri
+        SELECT id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid_min, vanskelighetsgrad, bilder_sti, bilder_galleri
         FROM public.tur
         ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
         ORDER BY ${orderBy}
@@ -211,7 +211,6 @@ export const resolvers = {
         hoydemeter?: number;
         tidMin?: number;
         vanskelighetsgrad: string;
-        bilderLokasjon?: string;
         bilderSti?: string;
         bilderGalleri?: string;
       }
@@ -219,7 +218,7 @@ export const resolvers = {
       const sql = `
         INSERT INTO public.tur
           (id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid_min,
-           vanskelighetsgrad, bilder_lokasjon, bilder_sti, bilder_galleri)
+           vanskelighetsgrad, bilder_sti, bilder_galleri)
         VALUES
           ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
         ON CONFLICT (id) DO UPDATE SET
@@ -230,7 +229,6 @@ export const resolvers = {
           hoydemeter = EXCLUDED.hoydemeter,
           tid_min = EXCLUDED.tid_min,
           vanskelighetsgrad = EXCLUDED.vanskelighetsgrad,
-          bilder_lokasjon = EXCLUDED.bilder_lokasjon,
           bilder_sti = EXCLUDED.bilder_sti,
           bilder_galleri = EXCLUDED.bilder_galleri
         RETURNING *`;
@@ -244,7 +242,6 @@ export const resolvers = {
         args.hoydemeter ?? null,
         args.tidMin ?? null,
         toDbVanske[args.vanskelighetsgrad] ?? "moderat",
-        args.bilderLokasjon ?? null,
         args.bilderSti ?? null,
         args.bilderGalleri ?? null,
       ];

@@ -57,7 +57,6 @@ export default function HomePage() {
   bilder: {
     galleri: t.bilderGalleri ?? "",
     sti: t.bilderSti ?? "",
-    lokasjon: t.bilderLokasjon ?? "",
   },
 }));
 
