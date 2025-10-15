@@ -613,7 +613,7 @@ export default [
   },
   {
     id: 37,
-    navn: "Svartisen – Engabreen (brevandring)",
+    navn: "Svartisen – Engabreen",
     lokasjon: "Helgeland",
     turtype: "brevandring",
     info: {
@@ -625,7 +625,7 @@ export default [
     bilder: {
       sti: "/bilder/sett39/svartisen.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Engabreen_glacier_arm_of_Svartisen_seen_from_County_Road_17.jpg/960px-Engabreen_glacier_arm_of_Svartisen_seen_from_County_Road_17.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Parque_estatal_Chugach%2C_Alaska%2C_Estados_Unidos%2C_2017-08-22%2C_DD_77.jpg/960px-Parque_estatal_Chugach%2C_Alaska%2C_Estados_Unidos%2C_2017-08-22%2C_DD_77.jpg",
     },
   },
   {
@@ -642,7 +642,7 @@ export default [
     bilder: {
       sti: "/bilder/sett40/folgefonna.png",
       galleri:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Mountain_tops_of_Bl%C3%A5isen_from_northwest%2C_Narvik%2C_Nordland%2C_Norway%2C_2023_September.jpg/960px-Mountain_tops_of_Bl%C3%A5isen_from_northwest%2C_Narvik%2C_Nordland%2C_Norway%2C_2023_September.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Trimble_Glacier_1.jpg/960px-Trimble_Glacier_1.jpg",
     },
   },
   {
@@ -864,6 +864,601 @@ export default [
       sti: "/bilder/sett53/blamannen.png",
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Store_Bl%C3%A5mann_southeast_face_over_Kaldfjorden%2C_2012_March.jpg/960px-Store_Bl%C3%A5mann_southeast_face_over_Kaldfjorden%2C_2012_March.jpg",
+    },
+  },
+  {
+    id: 52,
+    navn: "Skarvheimen rundt",
+    lokasjon: "Aurland – Hol",
+    turtype: "ski",
+    info: {
+      lengde: "55 km",
+      høydemeter: "1500 Høydemeter",
+      tid: "2 dager",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett54/skarvheimen_ski.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/View_To_Otr%C3%B8vatnet_%2846847730%29.jpeg/960px-View_To_Otr%C3%B8vatnet_%2846847730%29.jpeg",
+    },
+  },
+  {
+    id: 53,
+    navn: "Hemsedalsfjellet",
+    lokasjon: "Hemsedal",
+    turtype: "ski",
+    info: {
+      lengde: "20 km",
+      høydemeter: "850 Høydemeter",
+      tid: "5 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett55/hemsedal_ski.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Hemsedal_%28120920710%29.jpg/960px-Hemsedal_%28120920710%29.jpg",
+    },
+  },
+  {
+    id: 54,
+    navn: "Glittertind vintertur",
+    lokasjon: "Jotunheimen",
+    turtype: "ski",
+    info: {
+      lengde: "18 km",
+      høydemeter: "1300 Høydemeter",
+      tid: "6 timer",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett56/glittertind_ski.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Glittertind1999.jpg/640px-Glittertind1999.jpg",
+    },
+  },
+  {
+    id: 55,
+    navn: "Hardangervidda tvers over",
+    lokasjon: "Haugastøl – Haukeliseter",
+    turtype: "ski",
+    info: {
+      lengde: "90 km",
+      høydemeter: "1900 Høydemeter",
+      tid: "4–5 dager",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett57/hardangervidda_ski.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Hardangervidda_at_wintertime.jpg/960px-Hardangervidda_at_wintertime.jpg",
+    },
+  },
+  {
+    id: 56,
+    navn: "Sjusjøen – Nordseter rundtur",
+    lokasjon: "Lillehammer",
+    turtype: "ski",
+    info: {
+      lengde: "32 km",
+      høydemeter: "500 Høydemeter",
+      tid: "4 timer",
+    },
+    vanskelighetsgrad: "lett",
+    bilder: {
+      sti: "/bilder/sett58/sjusjoen.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Sjusjoen._Sevenlakes._Norway._%285291274968%29.jpg/960px-Sjusjoen._Sevenlakes._Norway._%285291274968%29.jpg",
+    },
+  },
+  {
+    id: 57,
+    navn: "Lyngsdalen topptur",
+    lokasjon: "Lyngen",
+    turtype: "ski",
+    info: {
+      lengde: "10 km",
+      høydemeter: "1200 Høydemeter",
+      tid: "5 timer",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett59/lyngsdalen_ski.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Stortinden_%28G%C3%A1rjelg%C3%A1isi%29_from_the_northwest%2C_2012_March%2C_2012_March_%28wider%29.jpg/960px-Stortinden_%28G%C3%A1rjelg%C3%A1isi%29_from_the_northwest%2C_2012_March%2C_2012_March_%28wider%29.jpg",
+    },
+  },
+  {
+    id: 58,
+    navn: "Rondvassbu – Peer Gynt-hytta",
+    lokasjon: "Rondane",
+    turtype: "ski",
+    info: {
+      lengde: "28 km",
+      høydemeter: "700 Høydemeter",
+      tid: "6 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett60/rondvassbu_ski.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Dirt_road_leading_to_wooden_cabins%2C_Rondane_National_Park%2C_Norway_%28PPL1-Corrected%29_%28approx._GPS_location%29_julesvernex2.jpg/960px-Dirt_road_leading_to_wooden_cabins%2C_Rondane_National_Park%2C_Norway_%28PPL1-Corrected%29_%28approx._GPS_location%29_julesvernex2.jpg",
+    },
+  },
+  {
+    id: 59,
+    navn: "Sylan rundt",
+    lokasjon: "Tydal",
+    turtype: "ski",
+    info: {
+      lengde: "65 km",
+      høydemeter: "1600 Høydemeter",
+      tid: "3 dager",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett61/sylan_ski.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Mountains_in_Sylan%2C_Sweden_in_the_Sunset_in_Winter.jpg/960px-Mountains_in_Sylan%2C_Sweden_in_the_Sunset_in_Winter.jpg",
+    },
+  },
+  {
+    id: 60,
+    navn: "Kystruta Helgeland",
+    lokasjon: "Brønnøysund – Sandnessjøen",
+    turtype: "sykkel",
+    info: {
+      lengde: "120 km",
+      høydemeter: "900 Høydemeter",
+      tid: "2–3 dager",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett62/helgeland_sykkel.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Helgeland_coast.jpg/960px-Helgeland_coast.jpg",
+    },
+  },
+  {
+    id: 61,
+    navn: "Numedalruten",
+    lokasjon: "Kongsberg – Geilo",
+    turtype: "sykkel",
+    info: {
+      lengde: "93 km",
+      høydemeter: "1350 Høydemeter",
+      tid: "2 dager",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett63/numedal_sykkel.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Hallingskarvet_Prestholtskarvet_10.jpg/960px-Hallingskarvet_Prestholtskarvet_10.jpg",
+    },
+  },
+  {
+    id: 62,
+    navn: "Setesdalsruta",
+    lokasjon: "Evje – Hovden",
+    turtype: "sykkel",
+    info: {
+      lengde: "147 km",
+      høydemeter: "2100 Høydemeter",
+      tid: "3 dager",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett64/setesdal_sykkel.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Landscape_Setesdal_-_2_%282705360655%29.jpg/960px-Landscape_Setesdal_-_2_%282705360655%29.jpg",
+    },
+  },
+  {
+    id: 63,
+    navn: "Telemarkskanalen rundt",
+    lokasjon: "Dalen – Lunde",
+    turtype: "sykkel",
+    info: {
+      lengde: "105 km",
+      høydemeter: "1300 Høydemeter",
+      tid: "2 dager",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett65/telemark_sykkel.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Vr%C3%A5lstad_i_Telemark..JPG/960px-Vr%C3%A5lstad_i_Telemark..JPG",
+    },
+  },
+  {
+    id: 64,
+    navn: "Jotunheimvegen",
+    lokasjon: "Skåbu – Bygdin",
+    turtype: "sykkel",
+    info: {
+      lengde: "45 km",
+      høydemeter: "900 Høydemeter",
+      tid: "1 dag",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett66/jotunheimvegen.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Jotunheimvegen.jpg/960px-Jotunheimvegen.jpg",
+    },
+  },
+  {
+    id: 65,
+    navn: "Nordsjørittet traseen",
+    lokasjon: "Egersund – Sandnes",
+    turtype: "sykkel",
+    info: {
+      lengde: "91 km",
+      høydemeter: "1150 Høydemeter",
+      tid: "1 dag",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett67/nordsjorittet.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Vannbassengane.jpg/960px-Vannbassengane.jpg",
+    },
+  },
+  {
+    id: 66,
+    navn: "Tour de Dovre",
+    lokasjon: "Dovrefjell",
+    turtype: "sykkel",
+    info: {
+      lengde: "130 km",
+      høydemeter: "1800 Høydemeter",
+      tid: "2 dager",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett68/tourdedovre.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Grimsdalen_Rondane_Dovre_Innlandet_Norway_%282004.06.28%29.jpg/960px-Grimsdalen_Rondane_Dovre_Innlandet_Norway_%282004.06.28%29.jpg",
+    },
+  },
+  {
+    id: 67,
+    navn: "Buarbreen",
+    lokasjon: "Odda, Hardanger",
+    turtype: "brevandring",
+    info: {
+      lengde: "6 km",
+      høydemeter: "600 Høydemeter",
+      tid: "3–4 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett69/buarbreen.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Buerbreen_2.jpg/597px-Buerbreen_2.jpg",
+    },
+  },
+  {
+    id: 68,
+    navn: "Tverrådalskyrkja",
+    lokasjon: "Breheimen nasjonalpark",
+    turtype: "fot",
+    info: {
+      lengde: "15 km",
+      høydemeter: "1500 Høydemeter",
+      tid: "8 timer",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett70/tverradalskyrkja.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Tverr%C3%A5dalskyrkja_02.jpg/960px-Tverr%C3%A5dalskyrkja_02.jpg",
+    },
+  },
+  {
+    id: 69,
+    navn: "Rondslottet",
+    lokasjon: "Rondane",
+    turtype: "fot",
+    info: {
+      lengde: "20 km",
+      høydemeter: "1000 Høydemeter",
+      tid: "7 timer",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett71/rondslottet.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Rondslottet_01.JPG/960px-Rondslottet_01.JPG",
+    },
+  },
+  {
+    id: 70,
+    navn: "Heilhornet",
+    lokasjon: "Bindal",
+    turtype: "fot",
+    info: {
+      lengde: "11 km",
+      høydemeter: "1058 Høydemeter",
+      tid: "5–6 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett72/heilhornet.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Heilhornet.jpg/960px-Heilhornet.jpg",
+    },
+  },
+  {
+    id: 71,
+    navn: "Litlefjellet",
+    lokasjon: "Romsdalen",
+    turtype: "fot",
+    info: {
+      lengde: "1.5 km",
+      høydemeter: "150 Høydemeter",
+      tid: "1 time",
+    },
+    vanskelighetsgrad: "lett",
+    bilder: {
+      sti: "/bilder/sett73/litlefjellet.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Vengetindene_as_seen_from_Litlefjellet_over_Vengedalen%2C_M%C3%B8re_og_Romsdal%2C_Norway_in_2013_June.jpg/960px-Vengetindene_as_seen_from_Litlefjellet_over_Vengedalen%2C_M%C3%B8re_og_Romsdal%2C_Norway_in_2013_June.jpg",
+    },
+  },
+  {
+    id: 72,
+    navn: "Fannaråken",
+    lokasjon: "Jotunheimen",
+    turtype: "fot",
+    info: {
+      lengde: "10 km",
+      høydemeter: "1000 Høydemeter",
+      tid: "6 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett74/fannaraken.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Fannar%C3%A5ki_%26_Fannar%C3%A5kbreen_from_the_northeast%2C_2011_August.jpg/960px-Fannar%C3%A5ki_%26_Fannar%C3%A5kbreen_from_the_northeast%2C_2011_August.jpg",
+    },
+  },
+  {
+    id: 73,
+    navn: "Skålatårnet",
+    lokasjon: "Loen",
+    turtype: "fot",
+    info: {
+      lengde: "16 km",
+      høydemeter: "1848 Høydemeter",
+      tid: "7–9 timer",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett75/skala.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Sk%C3%A5la_01.jpg/960px-Sk%C3%A5la_01.jpg",
+    },
+  },
+  {
+    id: 74,
+    navn: "Austerdalsisen",
+    lokasjon: "Nigardsbreen nasjonalpark",
+    turtype: "brevandring",
+    info: {
+      lengde: "9 km",
+      høydemeter: "200 Høydemeter",
+      tid: "3 timer",
+    },
+    vanskelighetsgrad: "lett",
+    bilder: {
+      sti: "/bilder/sett76/austerdalsisen.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/14_2024_Sogn_og_Fjordane_55.jpg/960px-14_2024_Sogn_og_Fjordane_55.jpg",
+    },
+  },
+  {
+    id: 75,
+    navn: "Varden Moldepanoramaet",
+    lokasjon: "Molde",
+    turtype: "fot",
+    info: {
+      lengde: "3 km",
+      høydemeter: "100 Høydemeter",
+      tid: "1 time",
+    },
+    vanskelighetsgrad: "lett",
+    bilder: {
+      sti: "/bilder/sett77/varden_molde.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Valley_view_westwards_from_Varden_in_Molde%2C_M%C3%B8re_og_Romsdal%2C_Norway%2C_2025_May.jpg/960px-Valley_view_westwards_from_Varden_in_Molde%2C_M%C3%B8re_og_Romsdal%2C_Norway%2C_2025_May.jpg",
+    },
+  },
+  {
+    id: 76,
+    navn: "Treriksrøysa",
+    lokasjon: "Kautokeino",
+    turtype: "fot",
+    info: {
+      lengde: "22 km",
+      høydemeter: "200 Høydemeter",
+      tid: "6 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett78/treriksroysa.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Kolmen_valtakunnan_rajapyykki_-_September_2013.jpg/960px-Kolmen_valtakunnan_rajapyykki_-_September_2013.jpg",
+    },
+  },
+  {
+    id: 77,
+    navn: "Fjærlandsbreen",
+    lokasjon: "Sogndal",
+    turtype: "brevandring",
+    info: {
+      lengde: "8 km",
+      høydemeter: "400 Høydemeter",
+      tid: "4 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett79/fjaerlandsbreen.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Sogndal_B%C3%B8yabreen_lub_2025-07-29_img03.jpg/960px-Sogndal_B%C3%B8yabreen_lub_2025-07-29_img03.jpg",
+    },
+  },
+  {
+    id: 78,
+    navn: "Røldalsfjellet",
+    lokasjon: "Røldal",
+    turtype: "ski",
+    info: {
+      lengde: "18 km",
+      høydemeter: "900 Høydemeter",
+      tid: "5 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett80/roldal_ski.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/R%C3%B8ldal_on_far_side_of_the_lake..jpg/960px-R%C3%B8ldal_on_far_side_of_the_lake..jpg",
+    },
+  },
+  {
+    id: 79,
+    navn: "Kjerna",
+    lokasjon: "Efjord",
+    turtype: "fot",
+    info: {
+      lengde: "6 km",
+      høydemeter: "400 Høydemeter",
+      tid: "3 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett81/kjerna.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Valletindan_from_S%C3%B8rstraumen_Bridge%2C_Nordland%2C_Norway_in_2012_October.jpg/960px-Valletindan_from_S%C3%B8rstraumen_Bridge%2C_Nordland%2C_Norway_in_2012_October.jpg",
+    },
+  },
+  {
+    id: 80,
+    navn: "Briksdalsbreen",
+    lokasjon: "Olden",
+    turtype: "brevandring",
+    info: {
+      lengde: "6 km",
+      høydemeter: "300 Høydemeter",
+      tid: "2 timer",
+    },
+    vanskelighetsgrad: "lett",
+    bilder: {
+      sti: "/bilder/sett82/briksdalsbreen.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/d/d4/Briksdalsbreen_2010.jpg",
+    },
+  },
+  {
+    id: 81,
+    navn: "Dovre – Grimsdalshytta sykkelrute",
+    lokasjon: "Dovrefjell",
+    turtype: "sykkel",
+    info: {
+      lengde: "45 km",
+      høydemeter: "900 Høydemeter",
+      tid: "1 dag",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett83/grimsdalen_sykkel.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/a/a3/Grimsdalen_Rondane_Dovre_Innlandet_Norway_%282004.06.28%29.jpg",
+    },
+  },
+  {
+    id: 82,
+    navn: "Norangsdalen",
+    lokasjon: "Sunnmøre",
+    turtype: "sykkel",
+    info: {
+      lengde: "35 km",
+      høydemeter: "600 Høydemeter",
+      tid: "3 timer",
+    },
+    vanskelighetsgrad: "lett",
+    bilder: {
+      sti: "/bilder/sett84/norangsdalen.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/f/f4/Norangsdalen_2017.jpg",
+    },
+  },
+  {
+    id: 83,
+    navn: "Holmenkollen – Kikut",
+    lokasjon: "Oslo",
+    turtype: "ski",
+    info: {
+      lengde: "22 km",
+      høydemeter: "450 Høydemeter",
+      tid: "3–4 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett85/holmenkollen_kikut.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/f/fc/Nordmarka_skiing.jpg",
+    },
+  },
+  {
+    id: 84,
+    navn: "Rødøyfjellet",
+    lokasjon: "Rødøy, Helgeland",
+    turtype: "fot",
+    info: {
+      lengde: "5 km",
+      høydemeter: "440 Høydemeter",
+      tid: "2 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett86/rodoyfjellet.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/e/e1/R%C3%B8d%C3%B8ya_view.jpg",
+    },
+  },
+  {
+    id: 85,
+    navn: "Tronfjell",
+    lokasjon: "Alvdal",
+    turtype: "fot",
+    info: {
+      lengde: "8 km",
+      høydemeter: "900 Høydemeter",
+      tid: "3–4 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett87/tronfjell.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/7/79/Tronfjell_Alvdal.jpg",
+    },
+  },
+  {
+    id: 86,
+    navn: "Lifjell rundt",
+    lokasjon: "Bø i Telemark",
+    turtype: "fot",
+    info: {
+      lengde: "20 km",
+      høydemeter: "1000 Høydemeter",
+      tid: "6 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett88/lifjell.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/a/a2/Lifjell_B%C3%B8_Telemark.jpg",
     },
   },
 ];
