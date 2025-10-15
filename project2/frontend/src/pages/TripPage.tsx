@@ -61,7 +61,7 @@ export default function TripPage() {
     turtype,
     info: { lengde, tid, høydemeter },
     vanskelighetsgrad,
-    bilder: { galleri, lokasjon: lokasjonsbilde, sti },
+    bilder: { galleri, sti },
   } = trip;
 
   const vanskelighetEtikett =
@@ -81,7 +81,7 @@ export default function TripPage() {
           <figure className="hero_media">
             <img
               className="hero_img"
-              src={galleri || sti || lokasjonsbilde}
+              src={galleri || sti}
               alt={`${navn} – illustrasjonsbilde`}
               loading="eager"
             />

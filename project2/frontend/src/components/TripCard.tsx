@@ -8,7 +8,6 @@ type TripInfo = {
 };
 
 type TripImages = {
-  lokasjon: string;
   sti: string;
   galleri: string;
 };
