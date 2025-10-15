@@ -1,0 +1,117 @@
+:root {
+  --nb-bg: var(--surface, #ffffff);
+  --nb-fg: var(--text, #111318);
+  --nb-muted: #6b7280;
+  --nb-brand: var(--brand, #0a7);
+  --nb-border: rgba(0,0,0,0.08);
+  --nb-hover: rgba(0,0,0,0.04);
+  --nb-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  --nb-radius: 12px;
+  --nb-fontsize: 0.9375rem;
+  --nb-height: 64px;
+  --nb-pad-x: 12px;
+  --nb-gap: 18px;
+  --nb-maxw: 1100px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nb-bg: #0b0e12;
+    --nb-fg: #e7e9ee;
+    --nb-muted: #a3a9b6;
+    --nb-border: rgba(255,255,255,0.08);
+    --nb-hover: rgba(255,255,255,0.06);
+    --nb-shadow: 0 2px 10px rgba(0,0,0,0.35);
+  }
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--nb-bg);
+  color: var(--nb-fg);
+  border-bottom: 1px solid var(--nb-border);
+  box-shadow: var(--nb-shadow);
+  backdrop-filter: saturate(140%) blur(6px);
+}
+
+.navbar_container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nb-height);
+  max-width: var(--nb-maxw);
+  margin-inline: auto;
+  padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+}
+
+.navbar_brand {
+  font-size: 1rem;
+  letter-spacing: 0.2px;
+  margin: 0;
+}
+.navbar_brand a {
+  text-decoration: none;
+  color: black;
+  font-weight: 700;
+
+}
+
+/* Nav-liste */
+.navbar_nav ul {
+  display: flex;
+  align-items: center;
+  gap: var(--nb-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--nb-fontsize);
+}
+
+.navbar_nav a {
+  position: relative;
+  display: inline-block;
+  padding: 6px var(--nb-pad-x);
+  border-radius: 8px;
+  color: var(--nb-fg);
+  text-decoration: none;
+  line-height: 1;
+  transition: background-color .15s ease, color .15s ease;
+  color: black;
+}
+
+.navbar_nav a:hover {
+  background: var(--nb-hover);
+}
+
+/* Aktiv indikator: tynn underline med offset */
+.navbar_nav a.active {
+  color: var(--nb-brand);
+}
+.navbar_nav a.active::after {
+  content: "";
+  position: absolute;
+  left: var(--nb-pad-x);
+  right: var(--nb-pad-x);
+  bottom: -8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nb-brand);
+}
+
+/* Fokusstil (WCAG) */
+.navbar_nav a:focus-visible,
+.navbar_brand a:focus-visible {
+  outline: 2px solid var(--nb-brand);
+  outline-offset: 3px;
+}
+
+/* Kompakt på veldig små skjermer */
+@media (max-width: 520px) {
+  :root { --nb-gap: 10px; --nb-pad-x: 10px; }
+  .navbar_container { height: 48px; }
+  .navbar_brand { font-size: .95rem; }
+  .navbar_nav a { padding: 6px var(--nb-pad-x); }
+  .navbar_nav a.active::after { bottom: -7px; }
+}
