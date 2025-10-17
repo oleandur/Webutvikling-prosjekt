@@ -4,16 +4,16 @@ import { pool } from "./db.js";
 /**
  * GraphQL-skjema tilpasset tabellen:
  *   tur(id PK, navn TEXT, lokasjon TEXT, turtype TEXT,
- *       lengde_km NUMERIC, hoydemeter INT, tid_min INT,
+ *       lengde_km NUMERIC, hoydemeter INT, tid TEXT,
  *       vanskelighetsgrad ENUM('lett','moderat','vanskelig'),
- *       bilder_lokasjon TEXT, bilder_sti TEXT, bilder_galleri TEXT)
+ *       bilder_sti TEXT, bilder_galleri TEXT)
  */
 
 export const typeDefs = gql`
   # NB: GraphQL enum-navn må være ASCII og UPPERCASE
-  enum TurType { FOT SKI SYKKEL ANNET }
+  enum TurType { FOT SKI SYKKEL BREVANDRING ANNET }
   enum Vanskelighet { LETT MODERAT VANSKELIG }
-  enum TurSort { LENGDE_ASC LENGDE_DESC TID_ASC TID_DESC HOYDE_ASC HOYDE_DESC NAVN_ASC NAVN_DESC }
+  enum TurSort { LENGDE_ASC LENGDE_DESC HOYDE_ASC HOYDE_DESC NAVN_ASC NAVN_DESC }
 
   type Tur {
     id: ID!
@@ -22,9 +22,8 @@ export const typeDefs = gql`
     turtype: TurType!
     lengdeKm: Float
     hoydemeter: Int
-    tidMin: Int
+    tid: String
     vanskelighetsgrad: Vanskelighet!
-    bilderLokasjon: String
     bilderSti: String
     bilderGalleri: String
   }
@@ -54,8 +53,9 @@ export const typeDefs = gql`
       turtype: TurType!,
       lengdeKm: Float,
       hoydemeter: Int,
-      tidMin: Int,
+      tid: String,
       vanskelighetsgrad: Vanskelighet!,
+      bilderSti: String,
       bilderGalleri: String
     ): Tur!
 
@@ -63,13 +63,14 @@ export const typeDefs = gql`
   }
 `;
 
-/*Enum-mapping mellom DB (lowercase/no, txt) og GraphQL (UPPERCASE)*/
+/* Enum-mapping mellom DB (lowercase/no, txt) og GraphQL (UPPERCASE) */
 
 const toDbTurtype: Record<string, string> = {
   FOT: "fot",
   SKI: "ski",
   SYKKEL: "sykkel",
   ANNET: "annet",
+  BREVANDRING: "brevandring"
 };
 
 const fromDbTurtype: Record<string, string> = {
@@ -77,6 +78,7 @@ const fromDbTurtype: Record<string, string> = {
   ski: "SKI",
   sykkel: "SYKKEL",
   annet: "ANNET",
+  brevandring: "BREVANDRING"
 };
 
 const toDbVanske: Record<string, string> = {
@@ -91,7 +93,7 @@ const fromDbVanske: Record<string, string> = {
   vanskelig: "VANSKELIG",
 };
 
-/*Row → GraphQL*/
+/* Row → GraphQL */
 
 const mapRow = (r: any) => ({
   id: r.id,
@@ -100,21 +102,18 @@ const mapRow = (r: any) => ({
   turtype: fromDbTurtype[r.turtype] ?? "ANNET",
   lengdeKm: r.lengde_km !== null ? Number(r.lengde_km) : null,
   hoydemeter: r.hoydemeter,
-  tidMin: r.tid_min,
+  tid: r.tid,
   vanskelighetsgrad: fromDbVanske[r.vanskelighetsgrad] ?? "MODERAT",
-  bilderLokasjon: r.bilder_lokasjon,
   bilderSti: r.bilder_sti,
   bilderGalleri: r.bilder_galleri,
 });
 
-/*Hjelpere*/
+/* Hjelpere */
 
 function sortToSql(sort?: string): string {
   switch (sort) {
     case "LENGDE_ASC": return "lengde_km ASC NULLS LAST";
     case "LENGDE_DESC": return "lengde_km DESC NULLS LAST";
-    case "TID_ASC": return "tid_min ASC NULLS LAST";
-    case "TID_DESC": return "tid_min DESC NULLS LAST";
     case "HOYDE_ASC": return "hoydemeter ASC NULLS LAST";
     case "HOYDE_DESC": return "hoydemeter DESC NULLS LAST";
     case "NAVN_DESC": return "navn DESC";
@@ -123,14 +122,14 @@ function sortToSql(sort?: string): string {
   }
 }
 
-/* Resolvers*/
+/* Resolvers */
 
 export const resolvers = {
   Query: {
     async tur(_: any, { id }: { id: number }) {
       const sql = `
-        SELECT id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid_min,
-               vanskelighetsgrad, bilder_lokasjon, bilder_sti, bilder_galleri
+        SELECT id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid,
+               vanskelighetsgrad, bilder_sti, bilder_galleri
         FROM public.tur
         WHERE id = $1
         LIMIT 1`;
@@ -187,7 +186,7 @@ export const resolvers = {
       params.push(offset ?? 0);
 
       const sql = `
-        SELECT id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid_min, vanskelighetsgrad, bilder_lokasjon, bilder_sti, bilder_galleri
+        SELECT id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid, vanskelighetsgrad, bilder_sti, bilder_galleri
         FROM public.tur
         ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
         ORDER BY ${orderBy}
@@ -209,28 +208,26 @@ export const resolvers = {
         turtype: string;
         lengdeKm?: number;
         hoydemeter?: number;
-        tidMin?: number;
+        tid?: string;
         vanskelighetsgrad: string;
-        bilderLokasjon?: string;
         bilderSti?: string;
         bilderGalleri?: string;
       }
     ) {
       const sql = `
         INSERT INTO public.tur
-          (id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid_min,
-           vanskelighetsgrad, bilder_lokasjon, bilder_sti, bilder_galleri)
+          (id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid,
+           vanskelighetsgrad, bilder_sti, bilder_galleri)
         VALUES
-          ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+          ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
         ON CONFLICT (id) DO UPDATE SET
           navn = EXCLUDED.navn,
           lokasjon = EXCLUDED.lokasjon,
           turtype = EXCLUDED.turtype,
           lengde_km = EXCLUDED.lengde_km,
           hoydemeter = EXCLUDED.hoydemeter,
-          tid_min = EXCLUDED.tid_min,
+          tid = EXCLUDED.tid,
           vanskelighetsgrad = EXCLUDED.vanskelighetsgrad,
-          bilder_lokasjon = EXCLUDED.bilder_lokasjon,
           bilder_sti = EXCLUDED.bilder_sti,
           bilder_galleri = EXCLUDED.bilder_galleri
         RETURNING *`;
@@ -242,9 +239,8 @@ export const resolvers = {
         toDbTurtype[args.turtype] ?? "annet",
         args.lengdeKm ?? null,
         args.hoydemeter ?? null,
-        args.tidMin ?? null,
+        args.tid ?? null,
         toDbVanske[args.vanskelighetsgrad] ?? "moderat",
-        args.bilderLokasjon ?? null,
         args.bilderSti ?? null,
         args.bilderGalleri ?? null,
       ];
@@ -252,5 +248,7 @@ export const resolvers = {
       const { rows } = await pool.query(sql, params);
       return mapRow(rows[0]);
     },
+
+    
   },
 };
