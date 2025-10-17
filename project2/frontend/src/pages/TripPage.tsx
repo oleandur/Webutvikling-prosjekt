@@ -126,8 +126,7 @@ export default function TripPage() {
     bilder: { galleri, sti } = {},
   } = trip;
 
-  const vanskelighetEtikett =
-    vanskelighetsgrad === cap(vanskelighetsgrad);
+  const vanskelighetEtikett = cap(vanskelighetsgrad);
 
   return (
     <>

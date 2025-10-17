@@ -17,7 +17,7 @@ export type Trip = {
   id: number;
   navn: string;
   lokasjon?: string;
-  turtype: "fot" | "ski" | "sykkel" | string;
+  turtype: "fot" | "ski" | "sykkel" | "brevandring" | string;
   info?: TripInfo;
   vanskelighetsgrad: "lett" | "middels" | "vanskelig" | string;
   bilder?: TripImages;
@@ -76,7 +76,8 @@ export default function TripCard({ trip }:
               <li className="turkort_metaItem" title={difficultyLabel}>
                 <span className="turkort_metaIcon" aria-hidden="true">{difficultyIcon}</span>
                 <span className="turkort_metaText">
-                  {difficultyLabel === `${difficultyLabel} tur`}
+                  {/* {difficultyLabel === "Svært vanskelig" ? "Svært krevende tur" : `${difficultyLabel} tur`} */}
+                  {`${difficultyLabel} tur`}
                 </span>
               </li>
               <li className="turkort_metaItem" title={`Tid ${tid}`}>
