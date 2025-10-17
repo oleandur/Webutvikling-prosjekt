@@ -1,0 +1,196 @@
+import "../styles/global.css"
+import TripCard, { type Trip } from "../components/TripCard";
+import { useLazyQuery } from "@apollo/client/";
+import { useState, useEffect } from "react";
+import { GET_TURER } from "../graphql/queries";
+import NavBar from "../components/NavBar"; 
+
+type TurType = "FOT" | "SKI" | "SYKKEL" | "BREVANDRING";
+type Vanskelighet = "LETT" | "MODERAT" | "VANSKELIG";
+type TurSort =
+  | "LENGDE_ASC" | "LENGDE_DESC"
+  | "TID_ASC"    | "TID_DESC"
+  | "HOYDE_ASC"  | "HOYDE_DESC"
+  | "NAVN_ASC"   | "NAVN_DESC";
+
+
+export default function HomePage() {
+
+  const [q, setQ] = useState("");
+  const [type, setType] = useState<TurType | undefined>();
+  const [vanskelighet, setVanskelighet] = useState<Vanskelighet | undefined>();
+  const [lokasjon, setLokasjon] = useState<string | undefined>();
+  const [sort, setSort] = useState<TurSort>("NAVN_ASC");
+  const [, setOffset] = useState(0);
+  const pageSize = 20;
+  const [loadTurer,{ data, loading, error}] = useLazyQuery(GET_TURER, {
+    fetchPolicy: "cache-and-network",
+  });
+  
+  useEffect(() => {
+    loadTurer({
+      variables: {
+        first: pageSize,
+        offset: 0,
+        sort: "NAVN_ASC",
+      },
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+
+function mapVanske(v?: string): "lett" | "middels" | "vanskelig" {
+    switch (v) {
+      case "LETT": return "lett";
+      case "MODERAT": return "middels";
+      case "VANSKELIG": return "vanskelig";
+      default: return "middels";
+    }
+}
+
+  function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setOffset(0);
+    loadTurer({
+      variables: {
+        sok: q || undefined,
+        type,
+        vanskelighet,
+        lokasjon: lokasjon || undefined,
+        first: pageSize,
+        offset: 0,
+        sort,
+      },
+    });
+  }
+
+  function clearFilters() {
+    setQ("");
+    setType(undefined);
+    setVanskelighet(undefined);
+    setLokasjon(undefined);
+    setSort("NAVN_ASC");
+    setOffset(0);
+    loadTurer({
+      variables: { first: pageSize, offset: 0, sort: "NAVN_ASC" },
+    });
+  }
+
+  const trips: Trip[] = (data?.turer ?? []).map((t: any) => ({
+    id: Number(t.id),
+    navn: t.navn,
+    lokasjon: t.lokasjon ?? "",
+    turtype: (t.turtype ?? "ANNET").toString().toLowerCase(),
+    info: {
+      lengde: t.lengdeKm != null ? `${t.lengdeKm} km` : "–",
+      tid: t.tid != null ? t.tid : "–",
+      høydemeter: t.hoydemeter != null ? `${t.hoydemeter} hm` : "–",
+    },
+    vanskelighetsgrad: mapVanske(t.vanskelighetsgrad),
+    bilder: {
+      galleri: t.bilderGalleri ?? "",
+      sti: t.bilderSti ?? "",
+    },
+  }));
+
+
+  return (
+    <>
+          <NavBar />
+      <header className="container">
+        <section aria-labelledby="hero">
+          <p className="tagline">Finn turer i hele Norge</p>
+
+        </section>
+      </header>
+      <h1 className="sr-only">Turfinder</h1>
+
+        <nav aria-label="Primær">
+          <form role="search" aria-label="Søk etter tur" className="searchbar" onSubmit={onSubmit}>
+            <label htmlFor="q" className="sr-only">Hvor vil du på tur?</label>
+
+            <input
+              id="q"
+              type="search"
+              placeholder="Hvor vil du på tur?"
+              className="search-input"
+              autoComplete="off"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+            />
+            <button type="submit" className="search-submit" aria-label="Søk">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" strokeWidth="2" stroke="currentColor" fill="none" />
+                    <path d="M20 20l-3.5-3.5" strokeWidth="2" stroke="currentColor" fill="none" />
+                </svg>
+                <span className="sr-only">Søk</span>
+            </button>
+          </form>
+        </nav>
+
+      <main id="main" className="container">
+        
+
+        <section aria-labelledby="filters-title">
+          <h3 id="filters-title">Tilpass søket for turforslag</h3>
+
+          {/* Filter-”chips” */}
+          <menu className="filters" aria-label="Filtre">
+            <li>
+              <select className="chip" value={type ?? ""} onChange={(e) => setType((e.target.value || undefined) as TurType | undefined)}>
+                <option value="">Alle typer</option>
+                <option value="FOT">Fottur</option>
+                <option value="SKI">Skitur</option>
+                <option value="SYKKEL">Sykkeltur</option>
+                <option value="BREVANDRING">Brevandring</option>
+              </select>
+            </li>
+            <li>
+              <select className="chip" value={vanskelighet ?? ""} onChange={(e) => setVanskelighet((e.target.value || undefined) as Vanskelighet | undefined)}>
+                <option value="">Alle vanskelighetsgrader</option>
+                <option value="LETT">Lett</option>
+                <option value="MODERAT">Middels</option>
+                <option value="VANSKELIG">Vanskelig</option>
+              </select>
+            </li>
+            <li>
+              <input className="chip" placeholder="Lokasjon" value={lokasjon ?? ""} onChange={(e) => setLokasjon(e.target.value || undefined)} />
+            </li>
+            <li>
+              <select className="chip" value={sort} onChange={(e) => setSort(e.target.value as TurSort)}>
+                <option value="NAVN_ASC">Navn ↑</option>
+                <option value="NAVN_DESC">Navn ↓</option>
+                <option value="LENGDE_ASC">Lengde ↑</option>
+                <option value="LENGDE_DESC">Lengde ↓</option>
+                <option value="HOYDE_ASC">Høyde ↑</option>
+                <option value="HOYDE_DESC">Høyde ↓</option>
+              </select>
+            </li>
+            <li>
+              <button type="button" className="chip" onClick={clearFilters}>Tøm filtre</button>
+            </li>
+          </menu>
+
+          <p className="results-info" role="status" aria-live="polite">
+            {loading ? "Laster turer..." : error ? "Kunne ikke laste turer." : `Viser ${(data?.turer ?? []).length} turer`}
+          </p>
+        </section>
+
+        <section aria-labelledby="results">
+          <h3 id="results" className="sr-only">Resultater</h3>
+          <ul className="cards-list" aria-label="Liste av TurCards" aria-live="polite">
+            
+            {trips.map((trip) => (
+              <TripCard key={trip.id} trip={trip} />
+            ))}
+          </ul>
+        </section>
+      </main>
+
+      <footer className="container">
+        <small>{new Date().getFullYear()} Ut på tur!</small>
+      </footer>
+    </>
+  );
+}

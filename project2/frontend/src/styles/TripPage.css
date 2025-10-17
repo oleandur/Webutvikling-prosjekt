@@ -1,0 +1,136 @@
+/* Container og topptekst */
+.topptekst {
+  margin-block: 0.5rem 1rem;
+}
+
+/* Hero */
+.hero {
+  margin-block: 0.75rem 1.5rem;
+  margin-top: 0.5rem;
+}
+.hero_media {
+  display: block;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+.hero_img {
+  width: 100%;
+  height: clamp(220px, 45vw, 420px);
+  object-fit: cover;
+  display: block;
+}
+
+/* Innholdsgrid */
+.innholdsgrid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+  align-items: start;
+  margin-block: 1rem 2rem;
+}
+
+.hovedinnhold > h2 {
+  margin-block: 0 0.5rem;
+}
+
+/* Fakta-panel (sticky på desktop) */
+.fakta-panel {
+  background: var(--surface, #fff);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 1rem;
+  padding: 1.25rem 1.25rem 1rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  position: relative;
+}
+@media (min-width: 960px) {
+  .innholdsgrid {
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  }
+  .fakta-panel {
+    position: sticky;
+    top: 1.25rem; /* under header */
+    top: calc(var(--nb-height, 64px) + 12px) /* under navbar + litt luft */;
+  }
+}
+
+/* Fakta-liste (dt/dd par i to kolonner) */
+.fakta-liste {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0.5rem 0 0;
+}
+.fakta-liste dt {
+  font-weight: 600;
+  opacity: 0.85;
+}
+.fakta-liste dd {
+  margin: 0;
+}
+
+/* Knapperad og bunnnav */
+.knapperad {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.5rem 0 0;
+}
+
+menu.knapperad {
+  display: flex;
+}
+
+.knapperad > li { margin: 0; }
+
+.bunnnav {
+  margin-top: 1.5rem;
+}
+
+/* Knappestiler (bruker eksisterende variabler hvis du har) */
+.knapp, .knapp.sekundar {
+  display: inline-flex;  
+  font: inherit;
+  border-radius: 0.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.knapp {
+  background: var(--brand, #0a7);
+  color: #fff;
+}
+.knapp:hover {
+  filter: brightness(0.95);
+}
+.knapp.sekundar {
+  background: #fff;
+  border-color: rgba(0,0,0,0.12);
+  color: inherit;
+}
+
+/* Små detaljer */
+.breadcrumbs ol {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem 0;
+}
+.linklike {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--link, #5b34f2);
+  cursor: pointer;
+}
+
+.turnavn h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  padding: 0;
+  color: #c65a2e;
+}
