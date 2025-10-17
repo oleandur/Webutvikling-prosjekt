@@ -49,22 +49,6 @@ backend/
         index.ts
         schema.ts
 frontend/
-    public/
-        bilder/
-                lokasjon/
-                    geilo.png
-                    jotunheimen.png
-                sett1/
-                    besseggen.png
-                    besseggenLokasjon.png
-                sett2/
-                    galdhøpiggen.png
-                    galdhøpiggenLokasjon.png
-                sett3/
-                    hakkeset.png
-                    hakksetLokasjon.png
-                Sett4/
-                    storebjørnLokasjon.png
     src/
         components/
             NavBar.tsx
