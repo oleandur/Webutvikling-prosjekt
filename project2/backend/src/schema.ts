@@ -56,8 +56,6 @@ export const typeDefs = gql`
       hoydemeter: Int,
       tidMin: Int,
       vanskelighetsgrad: Vanskelighet!,
-      bilderLokasjon: String,
-      bilderSti: String,
       bilderGalleri: String
     ): Tur!
 
@@ -189,8 +187,7 @@ export const resolvers = {
       params.push(offset ?? 0);
 
       const sql = `
-        SELECT id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid_min,
-               vanskelighetsgrad, bilder_lokasjon, bilder_sti, bilder_galleri
+        SELECT id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid_min, vanskelighetsgrad, bilder_lokasjon, bilder_sti, bilder_galleri
         FROM public.tur
         ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
         ORDER BY ${orderBy}

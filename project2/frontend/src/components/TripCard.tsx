@@ -2,24 +2,25 @@ import { Link } from "react-router-dom";
 import "../styles/TripCard.css";
 
 type TripInfo = {
-  lengde: string;
-  høydemeter: string;
-  tid: string;
+  lengde?: string;
+  høydemeter?: string;
+  tid?: string;
 };
 
 type TripImages = {
-  sti: string;
-  galleri: string;
+  lokasjon?: string;
+  sti?: string;
+  galleri?: string;
 };
 
 export type Trip = {
   id: number;
   navn: string;
-  lokasjon: string;
+  lokasjon?: string;
   turtype: "fot" | "ski" | "sykkel" | string;
-  info: TripInfo;
+  info?: TripInfo;
   vanskelighetsgrad: "lett" | "middels" | "vanskelig" | "svært vanskelig" | string;
-  bilder: TripImages;
+  bilder?: TripImages;
 };
 
 type TripCardProps = {
@@ -30,13 +31,17 @@ export default function TripCard({ trip }:
   TripCardProps) {
   const {
     id,
-    navn,
-    lokasjon,
-    turtype,
-    info: { lengde, tid },
-    vanskelighetsgrad,
-    bilder: { galleri },
+    navn = "",
+    lokasjon = "",
+    turtype = "fot",
+    info,
+    vanskelighetsgrad = "middels",
+    bilder,
   } = trip;
+
+  const lengde = info?.lengde ?? "–";
+  const tid = info?.tid ?? "–";
+  const galleri = bilder?.galleri ?? "";
 
   const difficultyLabel = capitalize(vanskelighetsgrad);
   const regionLabel = capitalize(lokasjon);
