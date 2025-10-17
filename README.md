@@ -29,7 +29,7 @@ clone repoet lokalt
 ## Utvikling
 
 I denne innlevering har vi implementert database med interaksjoner, lagt til TripPage, og utvidet datasettet.
-Vi har fått lagt til funksjonalitet til knappene som endrer hvilke datasett som skal bli vist, for eksempel så kan brukeren nå filtrere turene basert på type tur eller vanskelighetsgrad. Det store søkefeltet fungerer også ved at den viser turer som har blitt skrevet inn i søkefeltet. 
+Vi har fått lagt til funksjonalitet til knappene som endrer hvilke datasett som skal bli vist, for eksempel så kan brukeren nå filtrere turene basert på type tur eller vanskelighetsgrad. Det store søkefeltet fungerer også ved at den viser turer som har blitt skrevet inn i søkefeltet. For at filter skal funke er brukeren enn så lenge tvunget til å trykke på søkeknappen i søkefeltet for at visnings listen skal bli oppdatert.
 Brukeren kan nå trykke på turene for å komme til en side som gir mer informasjon om turen. Ved å trykke på "Ut på tur!" i headeren eller "flere turer" knappen vil brukeren havne på starten av hovedsiden, hvis brukeren trykker på "<- Tilbake" knappen vil brukeren havne på samme sted brukeren hadde vært på hovedsiden.
 
 Videre har vi endret bildene, før så hadde vi lastet opp bilder som applikasjonen brukte nå har vi heller valgt å bruke URL'er for å få tak i bildene, alle bildene som blir nå brukt er hentet fra wikimedia. 
