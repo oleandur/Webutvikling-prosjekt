@@ -1,5 +1,4 @@
 import "../styles/global.css"
-import data from "../data/mock"
 import TripCard, { type Trip } from "../components/TripCard";
 import { useQuery } from "@apollo/client/";
 import { useState, useEffect } from "react";
@@ -52,36 +51,25 @@ export default function HomePage() {
   });
 
   const trips: Trip[] = (data?.turer ?? []).map((t: any) => ({
-  id: Number(t.id),
-  navn: t.navn,
-  lokasjon: t.lokasjon ?? "",
-  // GraphQL gir UPPERCASE enum: FOT/SKI/SYKKEL/ANNET → TripCard vil ha lowercase norsk
-  turtype: (t.turtype ?? "ANNET").toString().toLowerCase(), // "fot" | "ski" | "sykkel" | "annet"
+    id: Number(t.id),
+    navn: t.navn,
+    lokasjon: t.lokasjon ?? "",
+    
+    turtype: (t.turtype ?? "ANNET").toString().toLowerCase(), 
+    
+    info: {
+      lengde: t.lengdeKm != null ? `${t.lengdeKm} km` : "–",
+      tid: t.tid != null ? (t.tid) : "–",
+      høydemeter: t.hoydemeter != null ? `${t.hoydemeter} hm` : "–",
+    },
+    vanskelighetsgrad: mapVanske(t.vanskelighetsgrad),
 
-  // TripCard forventer nested info med strenger (ikke tall)
-  info: {
-    lengde: t.lengdeKm != null ? `${t.lengdeKm} km` : "–",
-    tid: t.tid != null ? (t.tid) : "–",
-    // (du har også høydemeter i typen – legg til hvis du bruker det i kortet)
-    høydemeter: t.hoydemeter != null ? `${t.hoydemeter} hm` : "–",
-  },
-
-  // GraphQL gir LETT/MODERAT/VANSKELIG → TripCard vil ha "lett" | "middels" | "vanskelig" | "svært vanskelig"
-  vanskelighetsgrad: mapVanske(t.vanskelighetsgrad),
-
-  // TripCard forventer nested bilder med norske feltnavn
-  bilder: {
-    galleri: t.bilderGalleri ?? "",
-    sti: t.bilderSti ?? "",
-  },
+    bilder: {
+      galleri: t.bilderGalleri ?? "",
+      sti: t.bilderSti ?? "",
+    },
 }));
 
-/* function formatTid(min: number) {
-  if (min < 60) return `${min} min`;
-  const h = Math.floor(min / 60);
-  const m = min % 60;
-  return m ? `${h} t ${m} min` : `${h} t`;
-} */
 
 function mapVanske(v?: string): "lett" | "middels" | "vanskelig" {
   switch (v) {

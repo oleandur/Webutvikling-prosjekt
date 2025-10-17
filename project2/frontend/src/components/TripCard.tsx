@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 import "../styles/TripCard.css";
 
-type TripInfo = {
+export type TripInfo = {
   lengde?: string;
   høydemeter?: string;
   tid?: string;
 };
 
-type TripImages = {
+export type TripImages = {
   lokasjon?: string;
   sti?: string;
   galleri?: string;
@@ -19,7 +19,7 @@ export type Trip = {
   lokasjon?: string;
   turtype: "fot" | "ski" | "sykkel" | string;
   info?: TripInfo;
-  vanskelighetsgrad: "lett" | "middels" | "vanskelig" | "svært vanskelig" | string;
+  vanskelighetsgrad: "lett" | "middels" | "vanskelig" | string;
   bilder?: TripImages;
 };
 
@@ -76,7 +76,7 @@ export default function TripCard({ trip }:
               <li className="turkort_metaItem" title={difficultyLabel}>
                 <span className="turkort_metaIcon" aria-hidden="true">{difficultyIcon}</span>
                 <span className="turkort_metaText">
-                  {difficultyLabel === "Svært vanskelig" ? "Svært krevende tur" : `${difficultyLabel} tur`}
+                  {difficultyLabel === `${difficultyLabel} tur`}
                 </span>
               </li>
               <li className="turkort_metaItem" title={`Tid ${tid}`}>
