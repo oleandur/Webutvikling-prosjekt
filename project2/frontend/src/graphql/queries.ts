@@ -25,7 +25,7 @@ export const GET_TURER = gql`
       turtype
       lengdeKm
       hoydemeter
-      tidMin
+      tid
       vanskelighetsgrad
       bilderGalleri
     }

@@ -45,7 +45,7 @@ export default function HomePage() {
   // TripCard forventer nested info med strenger (ikke tall)
   info: {
     lengde: t.lengdeKm != null ? `${t.lengdeKm} km` : "–",
-    tid: t.tidMin != null ? formatTid(t.tidMin) : "–",
+    tid: t.tid != null ? (t.tid) : "–",
     // (du har også høydemeter i typen – legg til hvis du bruker det i kortet)
     høydemeter: t.hoydemeter != null ? `${t.hoydemeter} hm` : "–",
   },
@@ -60,12 +60,12 @@ export default function HomePage() {
   },
 }));
 
-function formatTid(min: number) {
+/* function formatTid(min: number) {
   if (min < 60) return `${min} min`;
   const h = Math.floor(min / 60);
   const m = min % 60;
   return m ? `${h} t ${m} min` : `${h} t`;
-}
+} */
 
 function mapVanske(v?: string): "lett" | "middels" | "vanskelig" {
   switch (v) {
@@ -163,8 +163,6 @@ function mapVanske(v?: string): "lett" | "middels" | "vanskelig" {
                 <option value="NAVN_DESC">Navn ↓</option>
                 <option value="LENGDE_ASC">Lengde ↑</option>
                 <option value="LENGDE_DESC">Lengde ↓</option>
-                <option value="TID_ASC">Tid ↑</option>
-                <option value="TID_DESC">Tid ↓</option>
                 <option value="HOYDE_ASC">Høyde ↑</option>
                 <option value="HOYDE_DESC">Høyde ↓</option>
               </select>
