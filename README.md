@@ -4,7 +4,7 @@ Ut på tur! er en applikasjon som skal hjelpe deg med å finne interessante ture
 
 ## Innhold:
 - [Kjøring av applikasjonen](#kjøring-av-applikasjonen)
-- [Utvikling] (#Utvikling)
+- [Utvikling](#Utvikling)
 - [Fremtidig utvikling](#fremtidig-utvikling)
 - [Prosjektstruktur](#prosjektstruktur)
 - [Backend](#backend)
@@ -16,12 +16,6 @@ Ut på tur! er en applikasjon som skal hjelpe deg med å finne interessante ture
 
 clone repoet lokalt
 
-    cd project2
-    cd backend
-    npm install
-    npm run dev
-
-I en ny terminal:
     cd project2
     cd frontend
     npm install
@@ -42,8 +36,7 @@ Videre har vi endret bildene, før så hadde vi lastet opp bilder som applikasjo
 
 ## Fremtidig utvikling
 
-Mot de neste innleveringene kommer vi til å legge til og endre litt av funksjonalitetn til applikasjonen. Vi kommer til å legge til "Favoritter" og "Om" siden som enten viser hvilke turer du har favorittisert eller litt ekstra informasjon om applikasjonen. Videre skal vi implementere en form for brukergenerert data som skal bli lagret, f.eks. Anmeldelser for tur eller en rating. Koden og enkelte egenskaper skal også forandres slik at applikasjonen blir mer bærekraftig. Tester kommer til å bli implementert slik at vi vet at både komponenter og applikasjonen i sin heltet virker som den skal. 
-
+Mot de neste innleveringene kommer vi til å legge til og endre litt av funksjonalitetn til applikasjonen. Vi kommer til å legge til "Favoritter" og "Om" siden som enten viser hvilke turer du har favorittisert eller litt ekstra informasjon om applikasjonen. Videre skal vi implementere en form for brukergenerert data som skal bli lagret, f.eks. Anmeldelser for tur eller en rating. Koden og enkelte egenskaper skal også forandres slik at applikasjonen blir mer bærekraftig. Tester kommer til å bli implementert slik at vi vet at både komponenter og applikasjonen i sin heltet virker som den skal. Lokasjon feltet i filter skal vi endre for å forbedre funksjonaliteten.
 
 ## Prosjektstruktur:
 
@@ -79,6 +72,10 @@ frontend/
         data/
             datamock.json
             mock.tsx
+        graphql/
+            queries.ts
+        lib/
+            apolleClients.ts
         pages/
             ErrorPage.tsx
             HomePage.tsx
