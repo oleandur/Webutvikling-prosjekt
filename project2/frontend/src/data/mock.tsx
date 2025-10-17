@@ -1784,4 +1784,123 @@ export default [
         "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Finland_Norway_border_cairn_307a_in_Finnmark_01.jpg/960px-Finland_Norway_border_cairn_307a_in_Finnmark_01.jpg",
     },
   },
+  {
+    id: 106,
+    navn: "Fanaråken",
+    lokasjon: "Jotunheimen",
+    turtype: "ski",
+    info: {
+      lengde: "7 km",
+      høydemeter: "725 Høydemeter",
+      tid: "4 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett109/fanaraken.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Fannar%C3%A5ki.jpg/960px-Fannar%C3%A5ki.jpg",
+    },
+  },
+  {
+    id: 107,
+    navn: "Festvågtinden",
+    lokasjon: "Lofoten",
+    turtype: "fot",
+    info: {
+      lengde: "7 km",
+      høydemeter: "540 Høydemeter",
+      tid: "3 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett110/festvatinden.png",
+      galleri:
+        "https://turblogg.midnattsola.com/wp-content/uploads/2022/01/131f19b8-fd57-4e68-a4e6-895bf0f174f4-1148x574.jpg",
+    },
+  },
+  {
+    id: 108,
+    navn: "Store Austanbotntind",
+    lokasjon: "Jotunheimen",
+    turtype: "ski",
+    info: {
+      lengde: "11 km",
+      høydemeter: "1350 Høydemeter",
+      tid: "7 timer",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett111/store_austanbotntind.png",
+      galleri:
+        "https://turtagro.no/wp-content/uploads/2021/12/Austabotntind-3-Foto-Bente-Hybertsen-1.jpg",
+    },
+  },
+  {
+    id: 109,
+    navn: "Nordskottraversen",
+    lokasjon: "Steigen",
+    turtype: "fot",
+    info: {
+      lengde: "7 km",
+      høydemeter: "800 Høydemeter",
+      tid: "3 timer",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett112/nordskottraversen.png",
+      galleri:
+        "https://nordlandturselskap.no/wp-content/uploads/2020/05/Nordskottraversen-Steigen-3-600x400.jpg",
+    },
+  },
+  {
+    id: 110,
+    navn: "Loftet",
+    lokasjon: "Jotunheimen",
+    turtype: "ski",
+    info: {
+      lengde: "6 km",
+      høydemeter: "1200 Høydemeter",
+      tid: "5 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett113/loftet.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Loftet_mountain_in_Jotunheimen_National_Park.jpg/960px-Loftet_mountain_in_Jotunheimen_National_Park.jpg",
+    },
+  },
+  {
+    id: 111,
+    navn: "Store Dyrhaugstind",
+    lokasjon: "Jotunheimen",
+    turtype: "ski",
+    info: {
+      lengde: "6 km",
+      høydemeter: "1300 Høydemeter",
+      tid: "4 timer",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett114/store_dyrhaugstind.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/JOV_0145.jpg/960px-JOV_0145.jpg",
+    },
+  },
+  {
+    id: 112,
+    navn: "Store Ringstind",
+    lokasjon: "Jotunheimen",
+    turtype: "ski",
+    info: {
+      lengde: "7 km",
+      høydemeter: "1100 Høydemeter",
+      tid: "6 timer",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett115/store_ringstind.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Store_Ringstind_%284957259307%29.jpg/960px-Store_Ringstind_%284957259307%29.jpg",
+    },
+  },
 ];
