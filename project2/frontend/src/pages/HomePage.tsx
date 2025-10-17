@@ -1,7 +1,7 @@
 import "../styles/global.css"
 import data from "../data/mock"
 import TripCard, { type Trip } from "../components/TripCard";
-import { useQuery } from "@apollo/client";
+import { useQuery } from "@apollo/client/";
 import { useState, useEffect } from "react";
 import { GET_TURER } from "../graphql/queries";
 
@@ -12,6 +12,7 @@ type TurSort =
   | "TID_ASC"    | "TID_DESC"
   | "HOYDE_ASC"  | "HOYDE_DESC"
   | "NAVN_ASC"   | "NAVN_DESC";
+import NavBar from "../components/NavBar"; 
 
 export default function HomePage() {
 
@@ -119,6 +120,7 @@ function mapVanske(v?: string): "lett" | "middels" | "vanskelig" {
 
   return (
     <>
+          <NavBar />
       <header className="container">
         <section aria-labelledby="hero">
           <h2 id="hero">Ut på tur!</h2>

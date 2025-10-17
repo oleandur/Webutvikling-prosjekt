@@ -1,15 +1,27 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import './styles/global.css'
-import App from './App.tsx'
-import { ApolloProvider } from '@apollo/client/react'
-import { apolloClient } from './lib/apolloClient.ts'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import "./styles/global.css";
+import { ApolloProvider } from "@apollo/client/react";
+import { apolloClient } from "./lib/apolloClient.ts";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import TripPage from "./pages/TripPage";
+import ErrorPage from "./pages/ErrorPage";
 
-createRoot(document.getElementById('root')!).render(
+const router = createBrowserRouter(
+  [
+    { path: "/", element: <HomePage />, errorElement: <ErrorPage /> },
+    { path: "/tur/:id", element: <TripPage />, errorElement: <ErrorPage /> },
+    { path: "*", element: <ErrorPage statusCode={404} /> },
+  ],
+  { basename: "/project2" }
+);
+
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ApolloProvider client={apolloClient}>
-      <App />
+      <RouterProvider router={router} />
     </ApolloProvider>
-  </StrictMode>,
-)
+  </StrictMode>
+);
