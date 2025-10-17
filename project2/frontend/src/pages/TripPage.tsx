@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import "../styles/global.css";
 import "../styles/TripPage.css";
 
-import type { Trip, TripImages, TripInfo } from "../components/TripCard";
+import type { Trip } from "../components/TripCard";
 import NavBar from "../components/NavBar";
 import { useQuery } from "@apollo/client";
 import { GET_TUR } from "../graphql/queries";

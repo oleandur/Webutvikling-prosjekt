@@ -21,7 +21,7 @@ export default function HomePage() {
   const [vanskelighet, setVanskelighet] = useState<Vanskelighet | undefined>();
   const [lokasjon, setLokasjon] = useState<string | undefined>();
   const [sort, setSort] = useState<TurSort>("NAVN_ASC");
-  const [offset, setOffset] = useState(0);
+  const [, setOffset] = useState(0);
   const pageSize = 20;
   const [loadTurer,{ data, loading, error}] = useLazyQuery(GET_TURER, {
     fetchPolicy: "cache-and-network",
