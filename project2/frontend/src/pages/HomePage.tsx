@@ -2,7 +2,7 @@ import "../styles/global.css"
 import data from "../data/mock"
 import TripCard, { type Trip } from "../components/TripCard";
 import { useQuery } from "@apollo/client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { GET_TURER } from "../graphql/queries";
 
 type TurType = "FOT" | "SKI" | "SYKKEL" | "ANNET";
@@ -33,6 +33,21 @@ export default function HomePage() {
       sort,
     },
     fetchPolicy: "cache-and-network",
+  });
+
+  useEffect(() => {
+    if (!refetch) {
+      return;
+    }
+    refetch({
+      søk: q || undefined,
+      type,
+      vanskelighet,
+      lokasjon: lokasjon || undefined,
+      first: pageSize,
+      offset,
+      sort,
+    });
   });
 
   const trips: Trip[] = (data?.turer ?? []).map((t: any) => ({
@@ -147,12 +162,19 @@ function mapVanske(v?: string): "lett" | "middels" | "vanskelig" {
           <menu className="filters" aria-label="Filtre">
             <li>
               <select className="chip" value={type ?? ""} onChange={(e) => setType((e.target.value || undefined) as TurType | undefined)}>
-                
+                <option value="">Alle typer</option>
+                <option value="FOT">Fottur</option>
+                <option value="SKI">Skitur</option>
+                <option value="SYKKEL">Sykkeltur</option>
+                <option value="ANNET">Annet</option>
               </select>
             </li>
             <li>
               <select className="chip" value={vanskelighet ?? ""} onChange={(e) => setVanskelighet((e.target.value || undefined) as Vanskelighet | undefined)}>
-                
+                <option value="">Alle vanskelighetsgrader</option>
+                <option value="LETT">Lett</option>
+                <option value="MODERAT">Middels</option>
+                <option value="VANSKELIG">Vanskelig</option>
               </select>
             </li>
             <li>
