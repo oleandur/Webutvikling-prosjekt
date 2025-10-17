@@ -4,6 +4,7 @@ Ut på tur! er en applikasjon som skal hjelpe deg med å finne interessante ture
 
 ## Innhold:
 - [Kjøring av applikasjonen](#kjøring-av-applikasjonen)
+- [Utvikling] (#Utvikling)
 - [Fremtidig utvikling](#fremtidig-utvikling)
 - [Prosjektstruktur](#prosjektstruktur)
 - [Backend](#backend)
@@ -16,6 +17,13 @@ Ut på tur! er en applikasjon som skal hjelpe deg med å finne interessante ture
 clone repoet lokalt
 
     cd project2
+    cd backend
+    npm install
+    npm run dev
+
+I en ny terminal:
+    cd project2
+    cd frontend
     npm install
     npm run dev
     
@@ -23,6 +31,10 @@ clone repoet lokalt
 >åpne så prosjektet i http://localhost:5173/project2
 
 >lenke til VM: http://it2810-27.idi.ntnu.no/project2/
+
+## Utvikling
+
+I denne innlevering har vi implementert database
 
 ## Fremtidig utvikling
 
@@ -35,35 +47,44 @@ Det kommer også til å skje endringer i kodestrukturen. Vi kommer til å forand
 Vi benyttet en struktur som gir oversikt og gjør navigasjon i prosjektet enkelt. Ved hjelp av mapper og undermapper er det enkelt å forstå hvor de ulike filene er plassert.
 
 ```
-public/
-    bilder/
-            lokasjon/
-                geilo.png
-                jotunheimen.png
-            sett1/
-                besseggen.png
-                besseggenLokasjon.png
-            sett2/
-                galdhøpiggen.png
-                galdhøpiggenLokasjon.png
-            sett3/
-                hakkeset.png
-                hakksetLokasjon.png
-            Sett4/
-                storebjørnLokasjon.png
-src/
-    components/
-        TripCard.tsx
-
-    pages/
-        HomePage.tsx
-    data/
-        datamock.json
-        mock.tsx
-    styles/
-        global.css
-        TripCard.css
-        
+backend/
+    src/
+        db.ts
+        index.ts
+        schema.ts
+frontend/
+    public/
+        bilder/
+                lokasjon/
+                    geilo.png
+                    jotunheimen.png
+                sett1/
+                    besseggen.png
+                    besseggenLokasjon.png
+                sett2/
+                    galdhøpiggen.png
+                    galdhøpiggenLokasjon.png
+                sett3/
+                    hakkeset.png
+                    hakksetLokasjon.png
+                Sett4/
+                    storebjørnLokasjon.png
+    src/
+        components/
+            NavBar.tsx
+            TripCard.tsx
+        data/
+            datamock.json
+            mock.tsx
+        pages/
+            ErrorPage.tsx
+            HomePage.tsx
+            TripPage.tsx
+        styles/
+            global.css
+            Navbar.css
+            TripCard.css
+            TripPage.tsx
 ```
 
 
@@ -83,7 +104,6 @@ Her er hvilke data som blir lagt inn pr. element enn så lenge
     },
     "vanskelighetsgrad": "#Lett, medium, vanskelig eller ekstra vanskelig",
     "bilder": {
-      "lokasjon": "#Hvor bildet er lagret",
       "sti": "#Hvor bildet er lagret",
       "galleri": "#Hvor bildet er lagret"
     }
@@ -108,7 +128,6 @@ VALUES (
     hoydemeter,
     tid_min,
     vanskelighetsgrad,
-    bilder_lokasjon,
     bilder_sti,
     bilder_galleri
 )
@@ -128,6 +147,7 @@ I dette prosjektet har vi brukt generativ KI, i form av CHATGPT, som et støttev
 - **Oppsett og installasjon**: Veiledning i oppstart og få hjelp til prosjektstruktur (Vite, React, TypeScript).  
 - **Kodeforslag:** Foreslag til boilerplate og eksempelkomponenter, som vi tilpasset og videreutviklet selv (komponenter).  
 - **Feilsøking:** Forklaringer på feilmeldinger og tips til hvordan vi kunne løse dem.
+- **Datasett:** brukte KI for å generere ~100 datasett til databasen. 
 
 All bruk av KI er manuelt gjennomgått, tilpasset og kvalitetssikret av oss før det ble tatt inn i prosjektet. Dette sikret at vi forstod hva som ble gjort, og at løsningen var korrekt, tilgjengelig og i tråd med kravene til prosjektet. 
 
