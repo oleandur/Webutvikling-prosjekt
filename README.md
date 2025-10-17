@@ -36,7 +36,7 @@ Videre har vi endret bildene, før så hadde vi lastet opp bilder som applikasjo
 
 ## Fremtidig utvikling
 
-Mot de neste innleveringene kommer vi til å legge til og endre litt av funksjonalitetn til applikasjonen. Vi kommer til å legge til "Favoritter" og "Om" siden som enten viser hvilke turer du har favorittisert eller litt ekstra informasjon om applikasjonen. Videre skal vi implementere en form for brukergenerert data som skal bli lagret, f.eks. Anmeldelser for tur eller en rating. Koden og enkelte egenskaper skal også forandres slik at applikasjonen blir mer bærekraftig. Tester kommer til å bli implementert slik at vi vet at både komponenter og applikasjonen i sin heltet virker som den skal. Lokasjon feltet i filter skal vi endre for å forbedre funksjonaliteten.
+Mot de neste innleveringene kommer vi til å legge til og endre litt av funksjonaliteten til applikasjonen. Vi kommer til å legge til "Favoritter" og "Om" sidene som enten viser hvilke turer du har favorittisert eller litt ekstra informasjon om applikasjonen. Videre skal vi implementere en form for brukergenerert data som skal bli lagret, f.eks. Anmeldelser for tur eller ratings. Koden og enkelte egenskaper skal også forandres slik at applikasjonen blir mer bærekraftig. Tester kommer til å bli implementert slik at vi vet at både komponenter og applikasjonen i sin heltet virker som den skal. Lokasjon feltet i filter skal vi endre for å forbedre funksjonaliteten.
 
 ## Prosjektstruktur:
 
@@ -84,37 +84,14 @@ Her er hvilke data som blir lagt inn pr. element enn så lenge
     "info": {
       "lengde": "#Antall km",
       "høydemeter": "#Antall høydemeter",
-      "tid": "#Antall timer"
+      "tid": "#Antall timer/dager"
     },
-    "vanskelighetsgrad": "#Lett, medium, vanskelig eller ekstra vanskelig",
+    "vanskelighetsgrad": "#Lett, Medium, Vanskelig",
     "bilder": {
       "sti": "#Hvor bildet er lagret",
       "galleri": "#URL lenke"
     }
   }
-```
-
-## Database:
-
-Logg inn: psql -U appuser -d turdb -h 127.0.0.1 -W
-Legge til nye turer:
-```
-INSERT INTO tur (
-  id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid,
-  vanskelighetsgrad, bilder_sti, bilder_galleri
-)
-VALUES (
-    id,
-    navn,
-    lokasjon,
-    turtype,
-    lengde_km,
-    hoydemeter,
-    tid,
-    vanskelighetsgrad,
-    bilder_sti,
-    bilder_galleri
-)
 ```
 
 ## Arbeidsflyt:
