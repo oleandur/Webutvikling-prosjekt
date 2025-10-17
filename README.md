@@ -4,6 +4,7 @@ Ut på tur! er en applikasjon som skal hjelpe deg med å finne interessante ture
 
 ## Innhold:
 - [Kjøring av applikasjonen](#kjøring-av-applikasjonen)
+- [Utvikling](#Utvikling)
 - [Fremtidig utvikling](#fremtidig-utvikling)
 - [Prosjektstruktur](#prosjektstruktur)
 - [Backend](#backend)
@@ -16,6 +17,7 @@ Ut på tur! er en applikasjon som skal hjelpe deg med å finne interessante ture
 clone repoet lokalt
 
     cd project2
+    cd frontend
     npm install
     npm run dev
     
@@ -24,46 +26,49 @@ clone repoet lokalt
 
 >lenke til VM: http://it2810-27.idi.ntnu.no/project2/
 
+## Utvikling
+
+I denne innlevering har vi implementert database med interaksjoner, lagt til TripPage, og utvidet datasettet.
+Vi har fått lagt til funksjonalitet til knappene som endrer hvilke datasett som skal bli vist, for eksempel så kan brukeren nå filtrere turene basert på type tur eller vanskelighetsgrad. Det store søkefeltet fungerer også ved at den viser turer som har blitt skrevet inn i søkefeltet. 
+Brukeren kan nå trykke på turene for å komme til en side som gir mer informasjon om turen. Ved å trykke på "Ut på tur!" i headeren eller "flere turer" knappen vil brukeren havne på starten av hovedsiden, hvis brukeren trykker på "<- Tilbake" knappen vil brukeren havne på samme sted brukeren hadde vært på hovedsiden.
+
+Videre har vi endret bildene, før så hadde vi lastet opp bilder som applikasjonen brukte nå har vi heller valgt å bruke URL'er for å få tak i bildene, alle bildene som blir nå brukt er hentet fra wikimedia. 
+
 ## Fremtidig utvikling
 
-Mot de neste innleveringene kommer vi til å gjøre endringer på funksjonaliteten til applikasjonen. Vi kommer til å sørge for at de ulike knappene virker som de skal. Søkefunksjonaliteten skal fungere som tiltenkt. Når man klikker på en spesifikk tur så skal man bli sent til en egen side med mer informasjon om den valgte turen. Vi kommer til å legge til en funksjonalitet som gjør at man kan merke turer man har gått.
-
-Det kommer også til å skje endringer i kodestrukturen. Vi kommer til å forandre måten bildene hentes og er lagret på. Sånn det er gjort nå er kun for å vise brukeren hvordan det skal se ut på frontend. 
+Mot de neste innleveringene kommer vi til å legge til og endre litt av funksjonalitetn til applikasjonen. Vi kommer til å legge til "Favoritter" og "Om" siden som enten viser hvilke turer du har favorittisert eller litt ekstra informasjon om applikasjonen. Videre skal vi implementere en form for brukergenerert data som skal bli lagret, f.eks. Anmeldelser for tur eller en rating. Koden og enkelte egenskaper skal også forandres slik at applikasjonen blir mer bærekraftig. Tester kommer til å bli implementert slik at vi vet at både komponenter og applikasjonen i sin heltet virker som den skal. Lokasjon feltet i filter skal vi endre for å forbedre funksjonaliteten.
 
 ## Prosjektstruktur:
 
 Vi benyttet en struktur som gir oversikt og gjør navigasjon i prosjektet enkelt. Ved hjelp av mapper og undermapper er det enkelt å forstå hvor de ulike filene er plassert.
 
 ```
-public/
-    bilder/
-            lokasjon/
-                geilo.png
-                jotunheimen.png
-            sett1/
-                besseggen.png
-                besseggenLokasjon.png
-            sett2/
-                galdhøpiggen.png
-                galdhøpiggenLokasjon.png
-            sett3/
-                hakkeset.png
-                hakksetLokasjon.png
-            Sett4/
-                storebjørnLokasjon.png
-src/
-    components/
-        TripCard.tsx
-
-    pages/
-        HomePage.tsx
-    data/
-        datamock.json
-        mock.tsx
-    styles/
-        global.css
-        TripCard.css
-        
+backend/
+    src/
+        db.ts
+        index.ts
+        schema.ts
+frontend/
+    src/
+        components/
+            NavBar.tsx
+            TripCard.tsx
+        data/
+            datamock.json
+            mock.tsx
+        graphql/
+            queries.ts
+        lib/
+            apolleClients.ts
+        pages/
+            ErrorPage.tsx
+            HomePage.tsx
+            TripPage.tsx
+        styles/
+            global.css
+            Navbar.css
+            TripCard.css
+            TripPage.tsx
 ```
 
 
@@ -83,9 +88,8 @@ Her er hvilke data som blir lagt inn pr. element enn så lenge
     },
     "vanskelighetsgrad": "#Lett, medium, vanskelig eller ekstra vanskelig",
     "bilder": {
-      "lokasjon": "#Hvor bildet er lagret",
       "sti": "#Hvor bildet er lagret",
-      "galleri": "#Hvor bildet er lagret"
+      "galleri": "#URL lenke"
     }
   }
 ```
@@ -96,8 +100,8 @@ Logg inn: psql -U appuser -d turdb -h 127.0.0.1 -W
 Legge til nye turer:
 ```
 INSERT INTO tur (
-  id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid_min,
-  vanskelighetsgrad, bilder_lokasjon, bilder_sti, bilder_galleri
+  id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid,
+  vanskelighetsgrad, bilder_sti, bilder_galleri
 )
 VALUES (
     id,
@@ -106,9 +110,8 @@ VALUES (
     turtype,
     lengde_km,
     hoydemeter,
-    tid_min,
+    tid,
     vanskelighetsgrad,
-    bilder_lokasjon,
     bilder_sti,
     bilder_galleri
 )
@@ -128,6 +131,7 @@ I dette prosjektet har vi brukt generativ KI, i form av CHATGPT, som et støttev
 - **Oppsett og installasjon**: Veiledning i oppstart og få hjelp til prosjektstruktur (Vite, React, TypeScript).  
 - **Kodeforslag:** Foreslag til boilerplate og eksempelkomponenter, som vi tilpasset og videreutviklet selv (komponenter).  
 - **Feilsøking:** Forklaringer på feilmeldinger og tips til hvordan vi kunne løse dem.
+- **Datasett:** brukte KI for å generere ~100 datasett til databasen. 
 
 All bruk av KI er manuelt gjennomgått, tilpasset og kvalitetssikret av oss før det ble tatt inn i prosjektet. Dette sikret at vi forstod hva som ble gjort, og at løsningen var korrekt, tilgjengelig og i tråd med kravene til prosjektet. 
 
