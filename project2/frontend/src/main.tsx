@@ -8,11 +8,13 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import TripPage from "./pages/TripPage";
 import ErrorPage from "./pages/ErrorPage";
+import AboutPage from "./pages/AboutPage.tsx";
 
 const router = createBrowserRouter(
   [
     { path: "/", element: <HomePage />, errorElement: <ErrorPage /> },
     { path: "/tur/:id", element: <TripPage />, errorElement: <ErrorPage /> },
+    {path: "/om", element: <AboutPage />, errorElement: <ErrorPage />},
     { path: "*", element: <ErrorPage statusCode={404} /> },
   ],
   { basename: "/project2" }
