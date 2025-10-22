@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery } from "@apollo/client";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { LOGIN, REGISTER, ME } from "../graphql/auth";
+import NavBar from "../components/NavBar";
 
 type Mode = "login" | "register";
 
@@ -59,6 +60,8 @@ export default function AuthPage() {
   }
 
   return (
+    <>
+    <NavBar />
     <main className="container" style={{ maxWidth: 560, marginTop: "2rem" }}>
       <header style={{ marginBottom: "1rem" }}>
         <h1 style={{ margin: 0 }}>{title}</h1>
@@ -172,5 +175,7 @@ export default function AuthPage() {
         </p>
       </form>
     </main>
+    </>
   );
 }
+
