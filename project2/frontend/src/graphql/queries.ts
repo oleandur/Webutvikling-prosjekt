@@ -6,9 +6,9 @@ export const GET_TURER = gql`
     $type: TurType
     $vanskelighet: Vanskelighet
     $lokasjon: String
-    $first: Int = 50
-    $offset: Int = 0
-    $sort: TurSort = NAVN_ASC
+    $first: Int
+    $offset: Int
+    $sort: TurSort
   ) {
     turer(
       sok: $sok
@@ -28,6 +28,7 @@ export const GET_TURER = gql`
       tid
       vanskelighetsgrad
       bilderGalleri
+      bilderSti
     }
   }
 `;
