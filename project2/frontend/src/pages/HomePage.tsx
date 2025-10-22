@@ -13,14 +13,24 @@ type TurSort =
   | "HOYDE_ASC"  | "HOYDE_DESC"
   | "NAVN_ASC"   | "NAVN_DESC";
 
+  const STORAGE_KEY = "turfinder:filters";
 
 export default function HomePage() {
 
-  const [q, setQ] = useState("");
-  const [type, setType] = useState<TurType | undefined>();
-  const [vanskelighet, setVanskelighet] = useState<Vanskelighet | undefined>();
-  const [lokasjon, setLokasjon] = useState<string | undefined>();
-  const [sort, setSort] = useState<TurSort>("NAVN_ASC");
+  const saved = (() => { 
+    if (typeof window === "undefined") return {}; 
+    try {
+      return JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "{}"); } 
+    catch {
+       return {}; 
+      } 
+    })();
+
+  const [q, setQ] = useState(saved.q ?? "");
+  const [type, setType] = useState<TurType | undefined>(saved.type);
+  const [vanskelighet, setVanskelighet] = useState<Vanskelighet | undefined>(saved.vanskelighet);
+  const [lokasjon, setLokasjon] = useState<string | undefined>(saved.lokasjon);
+  const [sort, setSort] = useState<TurSort>(saved.sort ?? "NAVN_ASC");
   const [, setOffset] = useState(0);
   const pageSize = 20;
   const [loadTurer,{ data, loading, error}] = useLazyQuery(GET_TURER, {
@@ -28,8 +38,17 @@ export default function HomePage() {
   });
   
   useEffect(() => {
+    const toSave = { q, type, vanskelighet, lokasjon, sort };
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+  }, [q, type, vanskelighet, lokasjon, sort]);
+
+  useEffect(() => {
     loadTurer({
       variables: {
+        sok: q || undefined,
+        type,
+        vanskelighet,
+        lokasjon: lokasjon || undefined,
         first: pageSize,
         offset: 0,
         sort: "NAVN_ASC",
@@ -71,6 +90,7 @@ function mapVanske(v?: string): "lett" | "middels" | "vanskelig" {
     setLokasjon(undefined);
     setSort("NAVN_ASC");
     setOffset(0);
+    sessionStorage.removeItem(STORAGE_KEY);
     loadTurer({
       variables: { first: pageSize, offset: 0, sort: "NAVN_ASC" },
     });

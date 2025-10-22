@@ -1,7 +1,11 @@
 import { Link, NavLink } from "react-router-dom";
 import "../styles/NavBar.css";
+import { ME } from "../graphql/auth";
+import { useQuery } from "@apollo/client";
+
 
 export default function NavBar() {
+  const { data } = useQuery(ME);
   return (
     <header className="navbar" role="banner">
       <section className="navbar_container">
@@ -27,6 +31,18 @@ export default function NavBar() {
               <NavLink to="/om" className={({ isActive }) => isActive ? "active" : undefined}>
                 Om
               </NavLink>
+            </li>
+            <li>
+              {data?.me ? (
+                <NavLink to="/" className = {({isActive}) => isActive ? "active" : undefined}>
+                User
+                </NavLink>
+              ) : (
+                
+                <NavLink to="/auth" className = {({isActive}) => isActive ? "active" : undefined}>
+                Login
+                </NavLink>
+              )}
             </li>
           </ul>
         </nav>
