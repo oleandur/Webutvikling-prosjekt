@@ -1,6 +1,6 @@
 
 import { pool } from "./db.js";
-import { getUserById, mapRow, signJwt, sortToSql, toDbTurtype, toDbVanske } from "./schema.js";
+import { getUserById, mapReview, mapRow, signJwt, sortToSql, toDbTurtype, toDbVanske, toIso } from "./schema.js";
 
 import argon2 from "argon2";
 
@@ -42,7 +42,7 @@ export const resolvers = {
       const params: any[] = [];
       const where: string[] = [];
 
-      // fulltekstsøk light (navn + lokasjon) med ILIKE
+      
       if (sok && sok.trim() !== "") {
         params.push(`%${sok.trim()}%`);
         where.push(`(navn ILIKE $${params.length} OR lokasjon ILIKE $${params.length})`);
@@ -77,13 +77,35 @@ export const resolvers = {
       const { rows } = await pool.query(sql, params);
       return rows.map(mapRow);
     }, 
+    async reviewsByTur(_: any, { turId, first, offset }: any) {
+      const { rows } = await pool.query(
+        `SELECT r.*,
+                u.email AS user_email, u.display_name AS user_display_name, u.created_at AS user_created_at
+         FROM public.tur_review r
+         JOIN public.users u ON u.id = r.user_id
+         WHERE r.tur_id = $1
+         ORDER BY r.created_at DESC
+         LIMIT $2 OFFSET $3`,
+        [turId, first ?? 20, offset ?? 0]
+      );
+      return rows.map(mapReview);
+    },
+    async turRating(_: any, { turId }: any) {
+      const { rows } = await pool.query(
+        `SELECT COUNT(*)::int AS count, AVG(rating)::float AS average
+         FROM public.tur_review
+         WHERE tur_id = $1`,
+        [turId]
+      );
+      return { turId, count: rows[0].count, average: rows[0].average };
+    },
 
     me: async (_: any, __: any, ctx: any) => (ctx.userId ? getUserById(ctx.userId) : null),
 
   },
 
   Mutation: {
-    // Upsert (INSERT ... ON CONFLICT DO UPDATE)
+    
     async upsertTur(
       _: any,
       args: {
@@ -173,6 +195,39 @@ export const resolvers = {
     },
 
     logout: async (_: any, __: any, ctx: any) => (ctx.clearAuthCookie(), true),
+    
+
+    async upsertReview(_: any, { turId, rating, melding }: any, ctx: any) {
+      if (!ctx.userId) throw new Error("Krever innlogging");
+      if (rating < 1 || rating > 5) throw new Error("Rating må være 1–5");
+
+      const { rows } = await pool.query(
+        `INSERT INTO public.tur_review (tur_id, user_id, melding, rating)
+         VALUES ($1, $2, $3, $4)
+         ON CONFLICT (tur_id, user_id)
+         DO UPDATE SET
+           melding = EXCLUDED.melding,
+           rating = EXCLUDED.rating,
+           updated_at = now()
+         RETURNING id, tur_id, user_id, melding, rating, created_at, updated_at`,
+        [turId, ctx.userId, melding ?? null, rating]
+      );
+
+      const r = rows[0];
+
+      
+      const user = await getUserById(ctx.userId);
+
+      return {
+        id: r.id,
+        turId: r.tur_id,
+        melding: r.melding,
+        rating: r.rating,
+        createdAt: toIso(r.created_at),
+        updatedAt: toIso(r.updated_at),
+        user,
+      };
+    },
     
   },
 };
