@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "../styles/TripCard.css";
+import FavouriteButton from "./FavouriteButton";
 
 export type TripInfo = {
   lengde?: string;
@@ -46,7 +47,7 @@ export default function TripCard({ trip }:
   const difficultyLabel = capitalize(vanskelighetsgrad);
   const regionLabel = capitalize(lokasjon);
   const activityIcon = getActivityIcon(turtype);
-  const difficultyIcon = "⛷️"; // placeholder
+  const difficultyIcon = getActivityIcon(vanskelighetsgrad);
 
   return (
     <li className="cards-list_item">
@@ -66,7 +67,25 @@ export default function TripCard({ trip }:
           </figure>
 
           <section className="turkort_innhold">
-            <p className="turkort_region">{regionLabel}</p>
+            <menu
+              className="turkort_actions"
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: ".5rem",
+                listStyle: "none",
+                padding: 0,
+                margin: 0,
+              }}
+            >
+              <li>
+                <p className="turkort_region">{regionLabel}</p>
+              </li>
+              <li>
+                <FavouriteButton trip={trip} />
+              </li>
+            </menu>
 
             <h3 id={`trip-${id}-title`} className="turkort_tittel">
               {navn}
@@ -76,7 +95,6 @@ export default function TripCard({ trip }:
               <li className="turkort_metaItem" title={difficultyLabel}>
                 <span className="turkort_metaIcon" aria-hidden="true">{difficultyIcon}</span>
                 <span className="turkort_metaText">
-                  {/* {difficultyLabel === "Svært vanskelig" ? "Svært krevende tur" : `${difficultyLabel} tur`} */}
                   {`${difficultyLabel} tur`}
                 </span>
               </li>
