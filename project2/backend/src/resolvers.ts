@@ -77,6 +77,51 @@ export const resolvers = {
       const { rows } = await pool.query(sql, params);
       return rows.map(mapRow);
     }, 
+    
+    async turerCount(
+    _: any,
+    {
+      sok,
+      type,
+      vanskelighet,
+      lokasjon,
+    }: {
+      sok?: string;
+      type?: string;
+      vanskelighet?: string;
+      lokasjon?: string;
+    }
+  ) {
+    const params: any[] = [];
+    const where: string[] = [];
+
+    if (sok && sok.trim() !== "") {
+      params.push(`%${sok.trim()}%`);
+      where.push(
+        `(navn ILIKE $${params.length} OR lokasjon ILIKE $${params.length})`
+      );
+    }
+    if (type) {
+      params.push(toDbTurtype[type]);
+      where.push(`turtype = $${params.length}`);
+    }
+    if (vanskelighet) {
+      params.push(toDbVanske[vanskelighet]);
+      where.push(`vanskelighetsgrad = $${params.length}`);
+    }
+    if (lokasjon && lokasjon.trim() !== "") {
+      params.push(lokasjon.trim());
+      where.push(`lower(lokasjon) = lower($${params.length})`);
+    }
+
+    const sql = `
+    SELECT COUNT(*)::int AS c
+    FROM public.tur
+    ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
+  `;
+    const { rows } = await pool.query(sql, params);
+    return rows[0]?.c ?? 0;
+  },
 
     me: async (_: any, __: any, ctx: any) => (ctx.userId ? getUserById(ctx.userId) : null),
 

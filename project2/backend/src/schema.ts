@@ -51,6 +51,13 @@ export const typeDefs = gql`
     ): [Tur!]!
 
     me: User
+
+    turerCount(
+      sok: String
+      type: TurType
+      vanskelighet: Vanskelighet
+      lokasjon: String
+    ): Int!
   }
 
   type Mutation {
