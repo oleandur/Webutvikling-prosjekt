@@ -7,6 +7,8 @@ import type { Trip } from "../components/TripCard";
 import NavBar from "../components/NavBar";
 import { useQuery } from "@apollo/client";
 import { GET_TUR } from "../graphql/queries";
+import { ME } from "../graphql/auth";
+import ReviewsSection from "../components/ReviewsSection";
 
 function cap(s: string): string {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
@@ -41,6 +43,9 @@ export default function TripPage() {
   const { id } = useParams();
   const navigate = useNavigate();
 
+  const { data: meData } = useQuery(ME);
+
+  const turId = id ? Number(id) : undefined;
   const { data, loading, error } = useQuery(GET_TUR, {
     variables: { id },
     skip: !id,
@@ -205,6 +210,7 @@ export default function TripPage() {
               <dd>{cap(lokasjon ?? "")}</dd>
             </dl>
           </aside>
+          <ReviewsSection turId={trip.id} />
         </article>
       </main>
 

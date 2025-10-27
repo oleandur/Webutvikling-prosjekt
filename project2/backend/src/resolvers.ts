@@ -1,6 +1,6 @@
 
 import { pool } from "./db.js";
-import { getUserById, mapReview, mapRow, signJwt, sortToSql, toDbTurtype, toDbVanske } from "./schema.js";
+import { getUserById, mapReview, mapRow, signJwt, sortToSql, toDbTurtype, toDbVanske, toIso } from "./schema.js";
 
 import argon2 from "argon2";
 
@@ -169,7 +169,7 @@ Tur: {
 
 
   Mutation: {
-    // Upsert (INSERT ... ON CONFLICT DO UPDATE)
+    
     async upsertTur(
       _: any,
       args: {
@@ -297,6 +297,39 @@ Tur: {
     },
 
     logout: async (_: any, __: any, ctx: any) => (ctx.clearAuthCookie(), true),
+    
+
+    async upsertReview(_: any, { turId, rating, melding }: any, ctx: any) {
+      if (!ctx.userId) throw new Error("Krever innlogging");
+      if (rating < 1 || rating > 5) throw new Error("Rating må være 1–5");
+
+      const { rows } = await pool.query(
+        `INSERT INTO public.tur_review (tur_id, user_id, melding, rating)
+         VALUES ($1, $2, $3, $4)
+         ON CONFLICT (tur_id, user_id)
+         DO UPDATE SET
+           melding = EXCLUDED.melding,
+           rating = EXCLUDED.rating,
+           updated_at = now()
+         RETURNING id, tur_id, user_id, melding, rating, created_at, updated_at`,
+        [turId, ctx.userId, melding ?? null, rating]
+      );
+
+      const r = rows[0];
+
+      
+      const user = await getUserById(ctx.userId);
+
+      return {
+        id: r.id,
+        turId: r.tur_id,
+        melding: r.melding,
+        rating: r.rating,
+        createdAt: toIso(r.created_at),
+        updatedAt: toIso(r.updated_at),
+        user,
+      };
+    },
     
   },
 };
