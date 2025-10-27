@@ -1,3 +1,5 @@
+import "../styles/Pagination.css";
+
 type Props = {
   currentPage: number;
   totalPages: number | null;
@@ -22,7 +24,7 @@ export default function Pagination({
   const atLast = totalPages != null ? currentPage >= totalPages : false;
 
   return (
-    <nav className="Pagination-control" aria-label="Paginering">
+    <nav className="Pagination-control" aria-label="Side-navigasjon for søkeresultater">
       <button
         className="chip"
         onClick={onFirst}

@@ -169,20 +169,11 @@ export default function HomePage() {
   const totalPages =
     totalCount != null ? Math.max(1, Math.ceil(totalCount / pageSize)) : null;
 
-  function goFirst() {
-    setPage(1);
-  }
-  function goPrev() {
-    setPage((p) => Math.max(1, p - 1));
-  }
   function goNext() {
     setPage((p) => {
       if (totalPages) return Math.min(totalPages, p + 1);
       return p + 1;
     });
-  }
-  function goLast() {
-    if (totalPages) setPage(totalPages);
   }
 
   const trips: Trip[] = (data?.turer ?? []).map((t: any) => ({
@@ -352,10 +343,10 @@ export default function HomePage() {
             currentPage={page}
             totalPages={totalPages}
             isLoading={loading || loadingCount}
-            onFirst={goFirst}
-            onPrev={goPrev}
+            onFirst={() => setPage(1)}
+            onPrev={() => setPage((p) => Math.max(1, p - 1))}
             onNext={goNext}
-            onLast={goLast}
+            onLast={() => {if (totalPages) setPage(totalPages)}}
           />
         </section>
       </main>
