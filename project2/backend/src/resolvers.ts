@@ -82,9 +82,8 @@ Tur: {
     const limitIndex = params.push(first ?? 50);
     const offsetIndex = params.push(offset ?? 0);
 
-    // Når innlogget → join mot favoritter
     if (ctx.userId) {
-      const userIndex = params.push(ctx.userId); // på slutten
+      const userIndex = params.push(ctx.userId);
       const sql = `
         SELECT t.id, t.navn, t.lokasjon, t.turtype, t.lengde_km, t.hoydemeter, t.tid,
                t.vanskelighetsgrad, t.bilder_sti, t.bilder_galleri,
@@ -97,6 +96,17 @@ Tur: {
         LIMIT $${limitIndex} OFFSET $${offsetIndex}`;
       const { rows } = await pool.query(sql, params);
       return rows.map(mapRow);
+    } else {
+        
+    const sql = `
+        SELECT t.id, t.navn, t.lokasjon, t.turtype, t.lengde_km, t.hoydemeter, t.tid,
+               t.vanskelighetsgrad, t.bilder_sti, t.bilder_galleri
+        FROM public.tur t
+        ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
+        ORDER BY ${orderBy}
+        LIMIT $${limitIndex} OFFSET $${offsetIndex}`;
+      const { rows } = await pool.query(sql, params);
+      return rows.map(r => ({ ...mapRow(r), isFavourite: false }));
     }
     },
     async reviewsByTur(_: any, { turId, first, offset }: any) {
