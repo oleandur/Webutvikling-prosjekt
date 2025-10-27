@@ -82,6 +82,13 @@ export const typeDefs = gql`
     myFavouriteTrips(first: Int = 50, offset: Int = 0): [Tur!]!
     myFavourites(first: Int = 50, offset: Int = 0): [Favourite!]! # om dere også vil ha “rå” favoritter
 
+
+    turerCount(
+      sok: String
+      type: TurType
+      vanskelighet: Vanskelighet
+      lokasjon: String
+    ): Int!
   }
 
   type Mutation {
