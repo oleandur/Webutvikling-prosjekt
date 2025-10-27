@@ -68,3 +68,16 @@
 .review_text { margin: 0; line-height: 1.45; color: #333; }
 
 .review_footer { display: flex; justify-content: flex-end; }
+
+.user_actionsRight { margin-left: auto; }
+
+.knapp.fare {
+  background: #ef4444;
+  color: #fff;
+  border: 1px solid rgba(0,0,0,.06);
+}
+.knapp.fare[disabled],
+.knapp.fare[aria-busy="true"] {
+  opacity: .7;
+  cursor: not-allowed;
+}

@@ -1,19 +1,33 @@
-import { useLazyQuery, useQuery } from "@apollo/client";
+import { useLazyQuery, useQuery, useMutation, useApolloClient } from "@apollo/client";
 import { Link, useNavigate } from "react-router-dom";
 import NavBar from "../components/NavBar";
-import { ME } from "../graphql/auth";
+import { ME, LOGOUT } from "../graphql/auth";
 import { MY_REVIEWS } from "../graphql/user";
 import "../styles/UserPage.css";
 
 export default function UserPage() {
   const navigate = useNavigate();
+  const client = useApolloClient();
+
   const { data: meData, loading, error } = useQuery(ME, { fetchPolicy: "cache-and-network" });
 
-  const [loadReviews, { data: revData, loading: loadingReviews, called }] =
+  const [loadReviews, { data: revData, loading: loadingReviews, called, error: reviewsError }] =
     useLazyQuery(MY_REVIEWS, {
       variables: { first: 20, offset: 0 },
       fetchPolicy: "cache-and-network",
     });
+
+  const [doLogout, { loading: loggingOut }] = useMutation(LOGOUT, {
+    onCompleted: async () => {
+      await client.clearStore();
+      navigate("/", { replace: true });
+    },
+    onError: () => {
+      alert("Kunne ikke logge ut akkurat nå. Prøv igjen.");
+    },
+  });
+
+  const user = meData?.me;
 
   if (loading) {
     return (
@@ -36,8 +50,6 @@ export default function UserPage() {
     );
   }
 
-  const user = meData?.me;
-
   return (
     <>
       <NavBar />
@@ -55,7 +67,6 @@ export default function UserPage() {
             <section className="user_card" aria-labelledby="user-title">
               <header className="user_header">
                 <span className="user_avatar" aria-hidden="true">
-                  {/* enkel placeholder-logo – bytt ut senere */}
                   <span className="user_avatarEmoji">👤</span>
                 </span>
                 <div className="user_identity">
@@ -82,6 +93,17 @@ export default function UserPage() {
                     ← Tilbake
                   </button>
                 </li>
+                <li className="user_actionsRight">
+                  <button
+                    className="knapp fare"
+                    type="button"
+                    onClick={() => doLogout()}
+                    disabled={loggingOut}
+                    aria-busy={loggingOut}
+                  >
+                    {loggingOut ? "Logger ut…" : "Logg ut"}
+                  </button>
+                </li>
               </menu>
             </section>
 
@@ -91,8 +113,9 @@ export default function UserPage() {
                 <h2 id="user-reviews-title">Mine omtaler</h2>
 
                 {loadingReviews && <p>Laster omtaler…</p>}
+                {reviewsError && <p>Kunne ikke hente omtaler: {String(reviewsError.message)}</p>}
 
-                {!loadingReviews && (revData?.myReviews?.length ?? 0) === 0 && (
+                {!loadingReviews && !reviewsError && (revData?.myReviews?.length ?? 0) === 0 && (
                   <p>Du har ikke skrevet noen omtaler ennå.</p>
                 )}
 
@@ -105,7 +128,10 @@ export default function UserPage() {
                         </span>
                         <small className="review_date">
                           <time dateTime={r.createdAt}>
-                            {new Date(r.createdAt).toLocaleString()}
+                            {new Date(r.createdAt).toLocaleString("nb-NO", {
+                              dateStyle: "medium",
+                              timeStyle: "short",
+                            })}
                           </time>
                         </small>
                       </header>
