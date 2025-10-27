@@ -10,12 +10,14 @@ import TripPage from "./pages/TripPage";
 import ErrorPage from "./pages/ErrorPage";
 import AboutPage from "./pages/AboutPage.tsx";
 import AuthPage from "./pages/AuthPage.tsx";
+import FavouritePage from "./pages/FavouritePage.tsx";
 
 const router = createBrowserRouter(
   [
     { path: "/", element: <HomePage />, errorElement: <ErrorPage /> },
     { path: "/auth", element: <AuthPage />, errorElement: <ErrorPage />},
     { path: "/tur/:id", element: <TripPage />, errorElement: <ErrorPage /> },
+    { path: "/favoritter", element: <FavouritePage />, errorElement: <ErrorPage />},
     {path: "/om", element: <AboutPage />, errorElement: <ErrorPage />},
     { path: "*", element: <ErrorPage statusCode={404} /> },
     

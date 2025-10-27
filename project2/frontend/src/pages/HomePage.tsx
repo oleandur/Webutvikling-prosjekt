@@ -191,6 +191,7 @@ export default function HomePage() {
       galleri: t.bilderGalleri ?? "",
       sti: t.bilderSti ?? "",
     },
+    isFavourite: Boolean(t.isFavourite),
   }));
 
   return (

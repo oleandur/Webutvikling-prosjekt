@@ -29,6 +29,7 @@ export const GET_TURER = gql`
       vanskelighetsgrad
       bilderGalleri
       bilderSti
+      isFavourite
     }
   }
 `;
@@ -47,6 +48,7 @@ export const GET_TUR = gql`
       vanskelighetsgrad
       bilderGalleri
       bilderSti
+      isFavourite
     }
   }
 `;
