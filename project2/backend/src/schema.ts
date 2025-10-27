@@ -29,12 +29,21 @@ export const typeDefs = gql`
     vanskelighetsgrad: Vanskelighet!
     bilderSti: String
     bilderGalleri: String
+    isFavourite: Boolean! 
+  }
+
+  
+    
+  type Favourite {
+    turId: Int!
+    addedAt: String!
   }
   
   type User { id: ID!, email: String!, displayName: String, createdAt: String! }
   input RegisterInput { email: String!, password: String!, displayName: String }
   type AuthPayload { user: User! }
 
+  
   type Review {
     id: ID!
     turId: Int!
@@ -69,6 +78,10 @@ export const typeDefs = gql`
 
     reviewsByTur(turId: Int!, first: Int = 20, offset: Int = 0): [Review!]!
     turRating(turId: Int!): TurRatingSummary!
+
+    myFavouriteTrips(first: Int = 50, offset: Int = 0): [Tur!]!
+    myFavourites(first: Int = 50, offset: Int = 0): [Favourite!]! # om dere også vil ha “rå” favoritter
+
   }
 
   type Mutation {
@@ -93,6 +106,10 @@ export const typeDefs = gql`
 
     upsertReview(turId: Int!, rating: Int!, melding: String): Review!
     deleteMyReview(turId: Int!): Boolean!
+
+    addFavourite(turId: Int!): Boolean!
+    removeFavourite(turId: Int!): Boolean!
+    toggleFavourite(turId: Int!): Boolean!
   }
 `;
 
@@ -187,3 +204,4 @@ export const mapReview = (r: any) => ({
     createdAt: toIso(r.user_created_at),
   },
 });
+
