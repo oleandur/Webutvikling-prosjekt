@@ -22,6 +22,7 @@ export type Trip = {
   info?: TripInfo;
   vanskelighetsgrad: "lett" | "middels" | "vanskelig" | string;
   bilder?: TripImages;
+  isFavourite?: boolean;
 };
 
 type TripCardProps = {
