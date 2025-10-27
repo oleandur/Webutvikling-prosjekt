@@ -29,11 +29,35 @@ export const typeDefs = gql`
     vanskelighetsgrad: Vanskelighet!
     bilderSti: String
     bilderGalleri: String
+    isFavourite: Boolean! 
+  }
+
+  
+    
+  type Favourite {
+    turId: Int!
+    addedAt: String!
   }
   
   type User { id: ID!, email: String!, displayName: String, createdAt: String! }
   input RegisterInput { email: String!, password: String!, displayName: String }
   type AuthPayload { user: User! }
+
+  
+  type Review {
+    id: ID!
+    turId: Int!
+    user: User!
+    melding: String
+    rating: Int!
+    createdAt: String!
+    updatedAt: String!
+  }
+  type TurRatingSummary {
+    turId: Int!
+    count: Int!
+    average: Float
+  }
 
   type Query {
     # Hent én tur på id
@@ -51,6 +75,20 @@ export const typeDefs = gql`
     ): [Tur!]!
 
     me: User
+
+    reviewsByTur(turId: Int!, first: Int = 20, offset: Int = 0): [Review!]!
+    turRating(turId: Int!): TurRatingSummary!
+
+    myFavouriteTrips(first: Int = 50, offset: Int = 0): [Tur!]!
+    myFavourites(first: Int = 50, offset: Int = 0): [Favourite!]! # om dere også vil ha “rå” favoritter
+
+
+    turerCount(
+      sok: String
+      type: TurType
+      vanskelighet: Vanskelighet
+      lokasjon: String
+    ): Int!
   }
 
   type Mutation {
@@ -72,6 +110,13 @@ export const typeDefs = gql`
     register(input: RegisterInput!): AuthPayload!
     login(email: String!, password: String!): AuthPayload!
     logout: Boolean!
+
+    upsertReview(turId: Int!, rating: Int!, melding: String): Review!
+    deleteMyReview(turId: Int!): Boolean!
+
+    addFavourite(turId: Int!): Boolean!
+    removeFavourite(turId: Int!): Boolean!
+    toggleFavourite(turId: Int!): Boolean!
   }
 `;
 
@@ -149,4 +194,21 @@ export async function getUserById(id: string) {
 export function signJwt(uid: string) {
   return jwt.sign({ uid }, JWT_SECRET, { expiresIn: "7d" });
 }
+
+export const toIso = (v: any) => new Date(v).toISOString();
+
+export const mapReview = (r: any) => ({
+  id: r.id,
+  turId: r.tur_id,
+  melding: r.melding,
+  rating: r.rating,
+  createdAt: toIso(r.created_at),
+  updatedAt: toIso(r.updated_at),
+  user: {
+    id: r.user_id,
+    email: r.user_email,
+    displayName: r.user_display_name,
+    createdAt: toIso(r.user_created_at),
+  },
+});
 

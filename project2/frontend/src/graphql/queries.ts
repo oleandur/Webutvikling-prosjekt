@@ -29,6 +29,7 @@ export const GET_TURER = gql`
       vanskelighetsgrad
       bilderGalleri
       bilderSti
+      isFavourite
     }
   }
 `;
@@ -47,6 +48,23 @@ export const GET_TUR = gql`
       vanskelighetsgrad
       bilderGalleri
       bilderSti
+      isFavourite
     }
+  }
+`;
+
+export const GET_TURER_COUNT = gql`
+  query GetTurerCount(
+    $sok: String
+    $type: TurType
+    $vanskelighet: Vanskelighet
+    $lokasjon: String
+  ) {
+    turerCount(
+      sok: $sok
+      type: $type
+      vanskelighet: $vanskelighet
+      lokasjon: $lokasjon
+    )
   }
 `;

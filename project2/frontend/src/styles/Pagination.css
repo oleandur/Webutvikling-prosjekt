@@ -1,0 +1,10 @@
+.Pagination-control{
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.chip.is-loading {
+  opacity: 0.6;
+  cursor: wait;
+}

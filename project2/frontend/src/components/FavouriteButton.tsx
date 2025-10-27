@@ -1,37 +1,85 @@
-import { useEffect, useState } from "react";
-import { isFavourite, addFavourite, removeFavourite } from "../lib/favourites";
+import { useEffect, useMemo, useState } from "react";
+import { useMutation, useQuery } from "@apollo/client";
+import { useNavigate } from "react-router-dom";
+import { ME } from "../graphql/auth";
+import { TOGGLE_FAVOURITE, GET_MY_FAVOURITE_TRIPS } from "../graphql/favourite";
+import { isFavourite, addFavourite, removeFavourite } from "../lib/favourites"; // local fallback ok
 import type { Trip } from "./TripCard";
 
-type Props = {
-  trip: Trip;
-};
+type Props = { trip: Trip };
+
 export default function FavouriteButton({ trip }: Props) {
-  const [fav, setFav] = useState(false);
+  const navigate = useNavigate();
+  const { data: meData } = useQuery(ME);
+  const loggedIn = !!meData?.me;
 
-  useEffect(() => {
-    setFav(isFavourite(trip.id));
-  }, [trip.id]);
+  const initialFav = useMemo(
+    () => (typeof trip.isFavourite === "boolean" ? trip.isFavourite : isFavourite(trip.id)),
+    [trip.id, trip.isFavourite]
+  );
+  const [fav, setFav] = useState<boolean>(initialFav);
+  useEffect(() => { setFav(initialFav); }, [initialFav]);
 
-  function toggle(e: React.MouseEvent) {
+  const [toggleFavourite] = useMutation(TOGGLE_FAVOURITE, {
+    variables: { turId: trip.id },
+    optimisticResponse: { toggleFavourite: !fav },
+    update(cache) {
+      const id = cache.identify({ __typename: "Tur", id: String(trip.id) });
+      if (id) {
+        cache.modify({
+          id,
+          fields: {
+            isFavourite(prev: boolean | undefined) {
+              return !(prev ?? fav);
+            },
+          },
+        });
+      }
+      try {
+        cache.updateQuery(
+          { query: GET_MY_FAVOURITE_TRIPS, variables: { first: 50, offset: 0 } },
+          (data: any) => {
+            if (!data) return data;
+            const exists = data.myFavouriteTrips?.some((t: any) => Number(t.id) === trip.id);
+            const nowFav = !(trip.isFavourite ?? fav);
+            if (nowFav && !exists) {
+              return { ...data, myFavouriteTrips: [ { ...trip, isFavourite: true }, ...data.myFavouriteTrips ] };
+            }
+            if (!nowFav && exists) {
+              return { ...data, myFavouriteTrips: data.myFavouriteTrips.filter((t: any) => Number(t.id) !== trip.id) };
+            }
+            return data;
+          }
+        );
+      } catch {}
+    },
+    onError() { setFav((x) => !x); },
+  });
+
+  async function onClick(e: React.MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
-    if (fav) {
-      removeFavourite(trip.id);
-      setFav(false);
-    } else {
-      addFavourite(trip);
-      setFav(true);
+
+    if (loggedIn) {
+      setFav((x) => !x);   // optimistic UI
+      await toggleFavourite();
+      return;
     }
+
+    // fallback – localStorage
+    if (fav) { removeFavourite(trip.id); setFav(false); }
+    else { addFavourite(trip); setFav(true); }
   }
-  
+
   return (
     <button
       type="button"
       className="chip"
-      onClick={toggle}
+      onClick={onClick}
       aria-pressed={fav}
       aria-label={fav ? "Fjern fra favoritter" : "Legg til i favoritter"}
-      title={fav ? "Fjern fra favoritter" : "Legg til i favoritter"}
+      title={loggedIn ? (fav ? "Fjern fra favoritter" : "Legg til i favoritter")
+                      : (fav ? "Fjern lokal favoritt" : "Legg til lokal favoritt")}
     >
       {fav ? "⭐ Favoritt" : "☆ Favoritt"}
     </button>
