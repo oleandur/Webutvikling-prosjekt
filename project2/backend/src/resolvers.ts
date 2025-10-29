@@ -210,6 +210,24 @@ Tur: {
 
     me: async (_: any, __: any, ctx: any) => (ctx.userId ? getUserById(ctx.userId) : null),
 
+    async myReviews(_: any, { first = 20, offset = 0 }: any, ctx: any) {
+    if (!ctx.userId) throw new Error("Krever innlogging");
+
+    const { rows } = await pool.query(
+        `SELECT r.*,
+                u.email AS user_email,
+                u.display_name AS user_display_name,
+                u.created_at AS user_created_at
+        FROM public.tur_review r
+        JOIN public.users u ON u.id = r.user_id
+        WHERE r.user_id = $1
+        ORDER BY r.created_at DESC
+        LIMIT $2 OFFSET $3`,
+        [ctx.userId, first, offset]
+    );
+
+    return rows.map(mapReview);
+    },
   },
 
 

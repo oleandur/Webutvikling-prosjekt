@@ -13,6 +13,7 @@ import AuthPage from "./pages/AuthPage.tsx";
 
 import UserPage from "./pages/UserPage.tsx";
 import FavouritePage from "./pages/FavouritePage.tsx";
+import ListPage from "./pages/ListPage.tsx";
 
 
 const router = createBrowserRouter(
@@ -23,6 +24,7 @@ const router = createBrowserRouter(
     { path: "/tur/:id", element: <TripPage />, errorElement: <ErrorPage /> },
     { path: "/favoritter", element: <FavouritePage />, errorElement: <ErrorPage />},
     {path: "/om", element: <AboutPage />, errorElement: <ErrorPage />},
+    { path: "/liste", element: <ListPage />, errorElement: <ErrorPage />},
     { path: "*", element: <ErrorPage statusCode={404} /> },
     
   ],
