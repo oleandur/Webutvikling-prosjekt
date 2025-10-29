@@ -62,7 +62,7 @@ export default function HomePage() {
         <ActivitiesSection
           activities={[
             { key: "FOT", label: "Fottur" },
-            { key: "SYKKEL", label: "Terrengsykling" },
+            { key: "SYKKEL", label: "Sykling" },
             { key: "SKI", label: "Skitur" },
             { key: "BREVANDRING", label: "Brevandring"}
           ]}
@@ -100,9 +100,9 @@ export default function HomePage() {
 
     <article className="community-stat">
       <h3 className="community-stat-number">{stats.kilometer.toLocaleString("no-NO")}+</h3>
-      <p className="community-stat-label">logget kilometere</p>
+      <p className="community-stat-label">kilometere</p>
       <p className="community-stat-text">
-        Naviger deg rundt og 
+        Naviger deg rundt alle turene
       </p>
     </article>
 
