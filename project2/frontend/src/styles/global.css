@@ -1,6 +1,6 @@
 :root{
-  /* Bakgrunn og grunnpalett */
-  --bg:#f6f8fb;
+  
+  --bg:#f7f3ee;
   --surface:#ffffff;
   --text:#0e1116;
   --muted:#667085;
@@ -8,10 +8,14 @@
   --shadow:0 1px 2px rgba(2,6,23,.04), 0 10px 20px rgba(2,6,23,.08);
   --background-color: var(--bg);
 
-  --accent:#0b5168;
-  --accent-700:#093f51;
-  --accent-soft:#eaf3ff;
-  --accent-soft-border:#cfe0ff;
+  --accent:#9a4221;/* #c65a2e */;
+  --accent-700:#9a4221;
+  --accent-soft:#f7eae4;
+  --accent-soft-border:#e8d2c8;
+
+  --brand:#9a4221; /* #c65a2e */;        /* oransje hovedfarge */
+  --brand-700:#9a4221;
+  --brand-50:#fff0e9;
 }
 
 /* Grunnstil */
@@ -199,3 +203,5 @@ body{
   place-items: initial !important;
   min-height:auto !important;
 }
+
+.section__title { letter-spacing: .2px; }

@@ -33,6 +33,11 @@ export default function NavBar() {
               </NavLink>
             </li>
             <li>
+              <NavLink to="/liste" className = {({isActive}) => isActive ? "active" : undefined}>
+                Liste
+                </NavLink>
+            </li>
+            <li>
               {data?.me ? (
                 <NavLink to="/user" className = {({isActive}) => isActive ? "active" : undefined}>
                 User
