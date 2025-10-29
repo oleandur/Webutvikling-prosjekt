@@ -74,7 +74,7 @@ nav[aria-label="Primær"]{ padding:0; }
   border:1px solid var(--border);
   background:var(--surface);
   border-radius:999px;
-  padding: 0 3.5rem 0 1rem;         
+  padding:0 3.5rem 0 1rem;         
   font-size:1rem;
   color:var(--text);
   box-shadow:var(--shadow);
@@ -85,8 +85,8 @@ nav[aria-label="Primær"]{ padding:0; }
 .search-submit{
   position: absolute;
   top: 50%;
-  right: .6rem;
-  transform: translateY(1px) scale(.98);
+  transform: translateY(-50%);
+  right: .5rem;
   display: inline-grid;
   place-items: center;
   width: 2.5rem;
@@ -97,7 +97,6 @@ nav[aria-label="Primær"]{ padding:0; }
   color: var(--accent);
   cursor: pointer;
   box-shadow: 0 1px 1px rgba(0,0,0,.03);
-  transition: transform .06s ease, box-shadow .15s ease, filter .15s ease;
 }
 
 .search-submit:hover{
@@ -105,7 +104,7 @@ nav[aria-label="Primær"]{ padding:0; }
 }
 
 .search-submit:active{
-  transform: translateY(1px) scale(.98);
+  transform: translateY(-50%) scale(.98);
 }
 
 :where(a,button,input):focus-visible{
