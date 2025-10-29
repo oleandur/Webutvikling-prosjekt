@@ -1,0 +1,85 @@
+import "../styles/global.css";
+import { useMemo } from "react";
+import NavBar from "../components/NavBar";
+import TripCard from "../components/TripCard";
+import Pagination from "../components/Pagination";
+import Filters from "../components/Filters";
+import { useFilterState } from "../hooks/useFilterState";
+import { useTurer } from "../hooks/useTurer";
+
+export default function HomePage() {
+  const filters = useFilterState("turfinder:filters");
+  const { getApplied, clearFilters } = filters;
+
+  const {
+    trips,
+    loading,
+    error,
+    totalPages,
+    page,
+    setPage,
+    goNext,
+    setApplied,
+  } = useTurer(getApplied());
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setPage(1);
+    setApplied(getApplied());
+  }
+
+  function handleClear() {
+    const reset = clearFilters();
+    setPage(1);
+    setApplied(reset);
+  }
+
+  const resultsText = useMemo(() => {
+    if (loading) return "Laster turer...";
+    if (error) return "Kunne ikke laste turer.";
+    return `Viser ${trips.length} turer`;
+  }, [loading, error, trips.length]);
+
+  return (
+    <>
+      <NavBar />
+      <header className="container">
+        <section aria-labelledby="hero">
+          <p className="tagline">Finn turer i hele Norge</p>
+        </section>
+      </header>
+
+      <main id="main" className="container">
+        <Filters
+          filters={filters}
+          resultsText={resultsText}
+          onSubmit={handleSubmit}
+          onClear={handleClear}
+        />
+
+        <section aria-labelledby="results">
+          <h3 id="results" className="sr-only">Resultater</h3>
+          <ul className="cards-list" aria-label="Liste av TurCards" aria-live="polite">
+            {trips.map((trip) => (
+              <TripCard key={trip.id} trip={trip} />
+            ))}
+          </ul>
+
+          <Pagination
+            currentPage={page}
+            totalPages={totalPages}
+            isLoading={loading}
+            onFirst={() => setPage(1)}
+            onPrev={() => setPage((p) => Math.max(1, p - 1))}
+            onNext={goNext}
+            onLast={() => totalPages && setPage(totalPages)}
+          />
+        </section>
+      </main>
+
+      <footer className="container">
+        <small>{new Date().getFullYear()} Ut på tur!</small>
+      </footer>
+    </>
+  );
+}
