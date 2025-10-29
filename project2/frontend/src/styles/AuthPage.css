@@ -37,7 +37,7 @@ main.container_Auth > header h1 {
   --accent-soft-border:#cfe0ff;
 }
 .chip_Auth:hover{ filter:brightness(.98); }
-.chip_Auth:active{ transform:translateY(-50%) scale(.98); }
+.chip_Auth:active{ transform: translateY(1px) scale(.98); }
 
 main.container_Auth > header p {
   color: #667085 !important; 

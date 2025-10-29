@@ -60,7 +60,7 @@
   filter:brightness(.98);
 }
 
-.section-nav a :active{ transform:translateY(-50%) scale(.98); }
+.section-nav a :active{ transform: translateY(1px) scale(.98); }
 
 /* Seksjoner */
 section h2 {

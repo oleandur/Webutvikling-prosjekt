@@ -113,7 +113,7 @@ menu.knapperad {
   filter:brightness(.98); 
 }
 .knapp:active{
-  transform:translateY(-50%) scale(.98);
+  transform: translateY(1px) scale(.98); 
 }
 
 /* Små detaljer */
