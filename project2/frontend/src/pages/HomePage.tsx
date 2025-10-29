@@ -7,20 +7,17 @@ import ActivitiesSection from "../components/ActivitiesSection";
 import { useMemo, useRef } from "react";
 import { useNavigate, createSearchParams } from "react-router-dom";
 
+import { GET_SITE_STATS } from "../graphql/queries";
+import { useQuery } from "@apollo/client";
+
 const FALLBACK_HERO =
   "https://images.unsplash.com/photo-1470770903676-69b98201ea1c?q=80&w=2400&auto=format&fit=crop";
 
 export default function HomePage() {
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
-  const stats = useMemo(
-    () => ({
-      turer: 105,
-      kilometer: 210, // 2,1 mrd
-      brukere: 100
-    }),
-    []
-  );
+  const { data } = useQuery(GET_SITE_STATS);
+  const stats = data?.siteStats ?? { turer: 0, brukere: 0, kilometer: 0 };
 
   return (
     <>

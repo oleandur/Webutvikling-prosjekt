@@ -58,6 +58,12 @@ export const typeDefs = gql`
     count: Int!
     average: Float
   }
+  
+  type SiteStats {
+    turer: Int!
+    brukere: Int!
+    kilometer: Float! 
+  }
 
   type Query {
     # Hent én tur på id
@@ -89,6 +95,8 @@ export const typeDefs = gql`
       vanskelighet: Vanskelighet
       lokasjon: String
     ): Int!
+
+    siteStats: SiteStats!
   }
 
   type Mutation {

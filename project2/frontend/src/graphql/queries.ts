@@ -68,3 +68,13 @@ export const GET_TURER_COUNT = gql`
     )
   }
 `;
+
+export const GET_SITE_STATS = gql`
+  query SiteStats {
+    siteStats {
+      turer
+      brukere
+      kilometer
+    }
+  }
+`;
