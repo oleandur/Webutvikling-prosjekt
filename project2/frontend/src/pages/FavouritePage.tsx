@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import "../styles/global.css";
 import NavBar from "../components/NavBar";
 import TripCard, { type Trip } from "../components/TripCard";
+import Footer from "../components/Footer";
 import { useQuery } from "@apollo/client";
 import { ME } from "../graphql/auth";
 
@@ -107,9 +108,7 @@ export default function FavouritePage() {
         )}
       </main>
 
-      <footer className="container">
-        <small>{new Date().getFullYear()} Ut på tur!</small>
-      </footer>
+      <Footer/>
     </>
   );
 }
