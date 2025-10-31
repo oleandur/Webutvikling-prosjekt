@@ -19,15 +19,25 @@ Hvis du ønsker å kjøre applikasjonen lokalt og ikke i VM kan du følge disse 
 
 clone repoet lokalt
 
+I forntend hvis det ikke er en allerede må du lage en .env fil innholdet skal være dette (frontend/.env):
+```env
+VITE_GRAPHQL_URL=http://localhost:3001/graphql
+```
+Lag en .env direkte i backend som har dette innholdet (backend/.env):
+```env
+PORT=3001
+DATABASE_URL=postgresql://appuser:passord@it2810-27.idi.ntnu.no:5432/turdb
+CORS-ORIGIN=http://localhost:5173
+NODE_ENV=development`
+```
+videre følger du disse stegene i en terminal
+
     cd project2
     cd frontend
     npm install
     npm run dev
 
-Applikasjonen vil da kjøre frontend lokalt, mens backend fortsatt kjører på VM, og frontend kobler seg automatisk mot den.
-
-Hvis du vil at backend også skal være lokalt
-Oppdater .env til .env-example filen
+i en ny terminal kjører du disse stegene
 
     cd backend
     npm install
