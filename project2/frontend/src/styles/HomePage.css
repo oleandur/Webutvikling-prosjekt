@@ -1,4 +1,3 @@
-
 /* --- HERO --- */
 .hero { overflow: visible; }
 
@@ -69,6 +68,7 @@
   margin-left: auto;
   margin-right: auto;
   text-align: center;
+  margin-top: 1rem;
 }
 
 /* Hvis du bruker en egen blokk rett under hero */

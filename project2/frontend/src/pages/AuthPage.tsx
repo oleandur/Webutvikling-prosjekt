@@ -3,6 +3,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { LOGIN, REGISTER, ME } from "../graphql/auth";
 import NavBar from "../components/NavBar";
+import "../styles/AuthPage.css";
 import Footer from "../components/Footer";
 
 type Mode = "login" | "register";
@@ -63,7 +64,7 @@ export default function AuthPage() {
   return (
     <>
     <NavBar />
-    <main className="container" style={{ maxWidth: 560, marginTop: "2rem" }}>
+    <main className="container_Auth" style={{ maxWidth: 560, marginTop: "2rem" }}>
       <header style={{ marginBottom: "1rem" }}>
         <h1 style={{ margin: 0 }}>{title}</h1>
         <p style={{ color: "#666", marginTop: ".5rem" }}>
@@ -75,7 +76,7 @@ export default function AuthPage() {
 
       <form onSubmit={onSubmit} aria-describedby="form-help" noValidate>
         <fieldset style={{ border: 0, padding: 0, margin: "0 0 1rem" }}>
-          <legend className="sr-only">E-post</legend>
+          <legend className="sr-only_Auth">E-post</legend>
           <label htmlFor="email">E-post</label>
           <input
             id="email"
@@ -90,7 +91,7 @@ export default function AuthPage() {
 
         {mode === "register" && (
           <fieldset style={{ border: 0, padding: 0, margin: "0 0 1rem" }}>
-            <legend className="sr-only">Visningsnavn</legend>
+            <legend className="sr-only_Auth">Visningsnavn</legend>
             <label htmlFor="displayName">
               Visningsnavn <span style={{ color: "#888" }}>(valgfritt)</span>
             </label>
@@ -106,7 +107,7 @@ export default function AuthPage() {
         )}
 
         <fieldset style={{ border: 0, padding: 0, margin: "0 0 1rem" }}>
-          <legend className="sr-only">Passord</legend>
+          <legend className="sr-only_Auth">Passord</legend>
           <label htmlFor="password">Passord</label>
           <input
             id="password"
@@ -122,7 +123,7 @@ export default function AuthPage() {
 
         {mode === "register" && (
           <fieldset style={{ border: 0, padding: 0, margin: "0 0 1rem" }}>
-            <legend className="sr-only">Gjenta passord</legend>
+            <legend className="sr-only_Auth">Gjenta passord</legend>
             <label htmlFor="confirm">Gjenta passord</label>
             <input
               id="confirm"
@@ -146,13 +147,13 @@ export default function AuthPage() {
         {/* Handlingsknapper uten <div> */}
         <menu type="toolbar" style={{ display: "flex", gap: ".75rem", padding: 0, marginTop: "1rem", listStyle: "none" }}>
           <li>
-            <button className="chip" type="submit" disabled={busy}>
+            <button className="chip_Auth" type="submit" disabled={busy}>
               {busy ? "Sender..." : title}
             </button>
           </li>
           <li>
             <button
-              className="chip"
+              className="chip_Auth"
               type="button"
               onClick={() => {
                 setMode((m) => (m === "login" ? "register" : "login"));
@@ -165,7 +166,7 @@ export default function AuthPage() {
             </button>
           </li>
           <li>
-            <Link to="/" className="chip" aria-label="Avbryt og gå til forsiden">
+            <Link to="/" className="chip_Auth" aria-label="Avbryt og gå til forsiden">
               Avbryt
             </Link>
           </li>

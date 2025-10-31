@@ -51,7 +51,10 @@ export default function FavouritePage() {
 
       <main id="main" className="container">
         <header className="page-header" style={{ marginTop: "1rem", marginBottom: "1rem" }}>
-          <h1>Favoritter</h1>
+          <h1 className="section__title">Favoritter</h1>
+          <p className="subtitle">
+              Se dine tur favoritter!
+            </p>
           <p className="results-info" role="status" aria-live="polite">
             {loadingMe || (loggedIn && loading)
               ? "Laster favoritter…"

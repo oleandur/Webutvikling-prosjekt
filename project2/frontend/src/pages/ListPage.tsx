@@ -148,7 +148,10 @@ export default function ListPage() {
         <NavBar />
 
         <main id="main" className="container">
-            <h1 className="section__title" style={{marginTop: "1rem"}}>Liste</h1>
+            <h1 className="section__title" style={{marginTop: "1rem"}}>Turer</h1>
+            <p className="subtitle">
+              Søk og filtrer blant alle våre turer!
+            </p>
 
             {/* Søk + filtre */}
             <form role="search" aria-label="Søk etter tur" className="searchbar" onSubmit={onSubmit}>

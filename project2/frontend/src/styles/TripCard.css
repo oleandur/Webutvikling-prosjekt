@@ -108,8 +108,8 @@
 }
 .fav:hover{ transform: translateY(-1px); }
 .fav[data-active="true"]{
-  background: var(--brand); color:#fff; border-color: transparent;
-  box-shadow: 0 10px 22px rgba(234,109,66,.35);
+  background: gold; color:#fff; border-color: transparent;
+  box-shadow: 0 10px 22px gold;
   animation: fav-pop .16s ease-out;
 }
 @keyframes fav-pop{ 50%{ transform: scale(1.08); } }
