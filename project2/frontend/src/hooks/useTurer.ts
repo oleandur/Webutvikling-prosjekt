@@ -21,7 +21,6 @@ export type FiltersState = {
   q: string;
   type: TurType | undefined;
   vanskelighet: Vanskelighet | undefined;
-  lokasjon: string | undefined;
   sort: TurSort;
 };
 
@@ -51,7 +50,6 @@ export function useTurer(initialFilters: FiltersState) {
         sok: applied.q || undefined,
         type: applied.type,
         vanskelighet: applied.vanskelighet,
-        lokasjon: applied.lokasjon || undefined,
         first: PAGE_SIZE,
         offset,
         sort: applied.sort,
@@ -63,7 +61,6 @@ export function useTurer(initialFilters: FiltersState) {
         sok: applied.q || undefined,
         type: applied.type,
         vanskelighet: applied.vanskelighet,
-        lokasjon: applied.lokasjon || undefined,
       },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -82,7 +79,6 @@ export function useTurer(initialFilters: FiltersState) {
       (data?.turer ?? []).map((t: any) => ({
         id: Number(t.id),
         navn: t.navn,
-        lokasjon: t.lokasjon ?? "",
         turtype: (t.turtype ?? "ANNET").toString().toLowerCase(),
         info: {
           lengde: t.lengdeKm != null ? `${t.lengdeKm} km` : "–",

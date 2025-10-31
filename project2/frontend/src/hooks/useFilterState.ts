@@ -5,7 +5,6 @@ export type FilterValues = {
   q: string;
   type: TurType | undefined;
   vanskelighet: Vanskelighet | undefined;
-  lokasjon: string | undefined;
   sort: TurSort;
 };
 
@@ -24,19 +23,16 @@ export function useFilterState(storageKey = "turfinder:filters") {
   const [vanskelighet, setVanskelighet] = useState<Vanskelighet | undefined>(
     saved.vanskelighet
   );
-  const [lokasjon, setLokasjon] = useState<string | undefined>(saved.lokasjon);
   const [sort, setSort] = useState<TurSort>(saved.sort ?? "NAVN_ASC");
 
   const [activeQ, setActiveQ] = useState<string>(saved.activeQ ?? "");
   const [activeFilters, setActiveFilters] = useState<{
     type?: TurType;
     vanskelighet?: Vanskelighet;
-    lokasjon?: string;
     sort: TurSort;
   }>({
     type: saved.activeFilters?.type,
     vanskelighet: saved.activeFilters?.vanskelighet,
-    lokasjon: saved.activeFilters?.lokasjon,
     sort: saved.activeFilters?.sort ?? "NAVN_ASC",
   });
 
@@ -45,26 +41,16 @@ export function useFilterState(storageKey = "turfinder:filters") {
       q,
       type,
       vanskelighet,
-      lokasjon,
       sort,
       activeQ,
       activeFilters,
     };
     sessionStorage.setItem(storageKey, JSON.stringify(toSave));
-  }, [
-    q,
-    type,
-    vanskelighet,
-    lokasjon,
-    sort,
-    activeQ,
-    activeFilters,
-    storageKey,
-  ]);
+  }, [q, type, vanskelighet, sort, activeQ, activeFilters, storageKey]);
 
   const getDraft = useCallback(() => {
-    return { q, type, vanskelighet, lokasjon, sort, activeQ, activeFilters };
-  }, [q, type, vanskelighet, lokasjon, sort, activeQ, activeFilters]);
+    return { q, type, vanskelighet, sort, activeQ, activeFilters };
+  }, [q, type, vanskelighet, sort, activeQ, activeFilters]);
 
   const getActiveCombo = useCallback(() => {
     return {
@@ -72,7 +58,6 @@ export function useFilterState(storageKey = "turfinder:filters") {
       type: saved.activeFilters?.type ?? activeFilters.type,
       vanskelighet:
         saved.activeFilters?.vanskelighet ?? activeFilters.vanskelighet,
-      lokasjon: saved.activeFilters?.lokasjon ?? activeFilters.lokasjon,
       sort: saved.activeFilters?.sort ?? activeFilters.sort,
     };
   }, [saved.activeQ, activeFilters]);
@@ -83,25 +68,22 @@ export function useFilterState(storageKey = "turfinder:filters") {
     setActiveFilters({
       type,
       vanskelighet,
-      lokasjon,
       sort,
     });
-  }, [q, type, vanskelighet, lokasjon, sort]);
+  }, [q, type, vanskelighet, sort]);
 
   const activateFiltersOnly = useCallback(() => {
     setActiveFilters({
       type,
       vanskelighet,
-      lokasjon,
       sort,
     });
-  }, [type, vanskelighet, lokasjon, sort]);
+  }, [type, vanskelighet, sort]);
 
   const clearFilters = useCallback(() => {
     setQ("");
     setType(undefined);
     setVanskelighet(undefined);
-    setLokasjon(undefined);
     setSort("NAVN_ASC");
     sessionStorage.removeItem(storageKey);
 
@@ -109,7 +91,6 @@ export function useFilterState(storageKey = "turfinder:filters") {
     setActiveFilters({
       type: undefined,
       vanskelighet: undefined,
-      lokasjon: undefined,
       sort: "NAVN_ASC",
     });
 
@@ -117,7 +98,6 @@ export function useFilterState(storageKey = "turfinder:filters") {
       q: "",
       type: undefined,
       vanskelighet: undefined,
-      lokasjon: undefined,
       sort: "NAVN_ASC" as TurSort,
     } satisfies FilterValues;
   }, [storageKey]);
@@ -129,8 +109,6 @@ export function useFilterState(storageKey = "turfinder:filters") {
     setType,
     vanskelighet,
     setVanskelighet,
-    lokasjon,
-    setLokasjon,
     sort,
     setSort,
 

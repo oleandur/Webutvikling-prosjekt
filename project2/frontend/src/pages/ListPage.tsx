@@ -7,9 +7,19 @@ import Filters from "../components/Filters";
 import { useFilterState } from "../hooks/useFilterState";
 import { useTurer } from "../hooks/useTurer";
 
-export default function HomePage() {
+export default function ListPage() {
   const filters = useFilterState("turfinder:filters");
-  const { getApplied, clearFilters } = filters;
+
+  const {
+    q,
+    type,
+    vanskelighet,
+    sort,
+    getActiveCombo,
+    activateQOnly,
+    activateFiltersOnly,
+    clearFilters,
+  } = filters;
 
   const {
     trips,
@@ -20,12 +30,39 @@ export default function HomePage() {
     setPage,
     goNext,
     setApplied,
-  } = useTurer(getApplied());
+  } = useTurer(getActiveCombo());
 
-  function handleSubmit(e: React.FormEvent) {
+  function handleSearchSubmit(e: React.FormEvent) {
     e.preventDefault();
     setPage(1);
-    setApplied(getApplied());
+
+    activateQOnly();
+
+    const nextApplied = {
+      q,
+      type,
+      vanskelighet,
+      sort,
+    };
+
+    setApplied(nextApplied);
+  }
+
+  function handleFilterSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setPage(1);
+
+
+    activateFiltersOnly();
+
+    const nextApplied = {
+      q: filters.activeQ || "",
+      type,
+      vanskelighet,
+      sort,
+    };
+
+    setApplied(nextApplied);
   }
 
   function handleClear() {
@@ -53,13 +90,20 @@ export default function HomePage() {
         <Filters
           filters={filters}
           resultsText={resultsText}
-          onSubmit={handleSubmit}
+          onSearchSubmit={handleSearchSubmit}
+          onFilterSubmit={handleFilterSubmit}
           onClear={handleClear}
         />
 
         <section aria-labelledby="results">
-          <h3 id="results" className="sr-only">Resultater</h3>
-          <ul className="cards-list" aria-label="Liste av TurCards" aria-live="polite">
+          <h3 id="results" className="sr-only">
+            Resultater
+          </h3>
+          <ul
+            className="cards-list"
+            aria-label="Liste av TurCards"
+            aria-live="polite"
+          >
             {trips.map((trip) => (
               <TripCard key={trip.id} trip={trip} />
             ))}
