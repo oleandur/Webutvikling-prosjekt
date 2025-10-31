@@ -36,7 +36,7 @@ Videre har vi endret bildene, før så hadde vi lastet opp bilder som applikasjo
 
 ## Fremtidig utvikling
 
-Mot de neste innleveringene kommer vi til å legge til og endre litt av funksjonaliteten til applikasjonen. Vi kommer til å legge til "Favoritter" og "Om" sidene som enten viser hvilke turer du har favorittisert eller litt ekstra informasjon om applikasjonen. Videre skal vi implementere en form for brukergenerert data som skal bli lagret, f.eks. Anmeldelser for tur eller ratings. Koden og enkelte egenskaper skal også forandres slik at applikasjonen blir mer bærekraftig. Tester kommer til å bli implementert slik at vi vet at både komponenter og applikasjonen i sin heltet virker som den skal. Lokasjon feltet i filter skal vi endre for å forbedre funksjonaliteten.
+ Tester kommer til å bli implementert slik at vi vet at både komponenter og applikasjonen i sin heltet virker som den skal.
 
 ## Prosjektstruktur:
 
@@ -47,28 +47,57 @@ backend/
     src/
         db.ts
         index.ts
+        resolvers.ts
         schema.ts
 frontend/
     src/
         components/
+            ActivitiesSection.tsx
+            FavouriteButton.tsx
+            Filters.tsx
+            Footer.tsx
             NavBar.tsx
+            Pagination.tsx
+            ReviewsSection.tsx
             TripCard.tsx
         data/
-            datamock.json
-            mock.tsx
+            datamock.json  -> Kun for å illustrer
+            mock.tsx       -> Kun for å illustrer
         graphql/
+            auth.ts
+            favourite.ts
             queries.ts
+            reviews.ts
+            user.ts
+        hooks/
+            useFilterState.ts
+            useTurer.ts
         lib/
             apolleClients.ts
+            favourites.ts
         pages/
+            AboutPage.tsx
+            AuthPage.tsx
             ErrorPage.tsx
+            FavouritePage.tsx
             HomePage.tsx
+            ListPage.tsx
             TripPage.tsx
+            UserPage.tsx
         styles/
+            AboutPage.css
+            ActivitiesSection.css
+            AuthPage.css
+            Footer.css
             global.css
+            HomePage.css
             Navbar.css
+            Pagination.css
             TripCard.css
-            TripPage.tsx
+            TripPage.css
+            UserPage.css
+        utils/
+            turUtils.ts
 ```
 
 
