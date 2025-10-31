@@ -64,6 +64,7 @@ export default function TripCard({ trip }:
               src={galleri}
               alt={`${navn} – illustrasjonsbilde`}
               loading="lazy"
+              decoding="async"
             />
           </figure>
 

@@ -109,6 +109,7 @@
 .fav:hover{ transform: translateY(-1px); }
 .fav[data-active="true"]{
   background: gold; color:#fff; border-color: transparent;
+  color: black;
   box-shadow: 0 10px 22px gold;
   animation: fav-pop .16s ease-out;
 }

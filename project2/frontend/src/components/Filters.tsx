@@ -85,27 +85,29 @@ export default function Filters({
       </nav>
 
       <section aria-labelledby="filters-title">
-        <h3 id="filters-title">Tilpass søket for turforslag</h3>
+        <h2 id="filters-title">Tilpass søket for turforslag</h2>
         <form onSubmit={onFilterSubmit}>
           <menu className="filters" aria-label="Filtre">
             <li>
               <select
                 className="chip"
+                aria-label="Velg turtype"
                 value={type ?? ""}
                 onChange={(e) =>
                   setType((e.target.value || undefined) as TurType | undefined)
                 }
               >
-                <option value="">Alle typer</option>
-                <option value="FOT">Fottur</option>
-                <option value="SKI">Skitur</option>
-                <option value="SYKKEL">Sykkeltur</option>
-                <option value="BREVANDRING">Brevandring</option>
+                <option value="" aria-label="Alle typer">Alle typer</option>
+                <option value="FOT"  aria-label="Fottur">Fottur</option>
+                <option value="SKI" aria-label="Skitur">Skitur</option>
+                <option value="SYKKEL" aria-label="Sykkeltur">Sykkeltur</option>
+                <option value="BREVANDRING" aria-label="Brevandring">Brevandring</option>
               </select>
             </li>
             <li>
               <select
                 className="chip"
+                aria-label="Velg Vanskelighetsgrad"
                 value={vanskelighet ?? ""}
                 onChange={(e) =>
                   setVanskelighet(
@@ -122,6 +124,7 @@ export default function Filters({
             <li>
               <select
                 className="chip"
+                aria-label="Sorter etter"
                 value={sort}
                 onChange={(e) => setSort(e.target.value as TurSort)}
               >

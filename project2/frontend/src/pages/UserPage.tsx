@@ -58,7 +58,7 @@ export default function UserPage() {
       <main className="container user">
         {!user ? (
           <section aria-labelledby="user-not-logged">
-            <h1 id="user-not-logged">Bruker</h1>
+            <h2 id="user-not-logged">Bruker</h2>
             <p>Du må være innlogget for å se denne siden.</p>
             <p><Link className="knapp" to="/auth?mode=login">Logg inn</Link></p>
           </section>
@@ -71,9 +71,9 @@ export default function UserPage() {
                   <span className="user_avatarEmoji">👤</span>
                 </span>
                 <div className="user_identity">
-                  <h1 id="user-title" className="user_name">
+                  <h2 id="user-title" className="user_name">
                     {user.displayName ?? user.email}
-                  </h1>
+                  </h2>
                   <p className="user_email">{user.email}</p>
                 </div>
               </header>
