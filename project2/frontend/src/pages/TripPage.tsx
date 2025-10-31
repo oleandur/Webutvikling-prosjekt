@@ -9,6 +9,7 @@ import { useQuery } from "@apollo/client";
 import { GET_TUR } from "../graphql/queries";
 import { ME } from "../graphql/auth";
 import ReviewsSection from "../components/ReviewsSection";
+import Footer from "../components/Footer";
 
 function cap(s: string): string {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
@@ -214,9 +215,7 @@ export default function TripPage() {
         </article>
       </main>
 
-      <footer className="container">
-        <small>{new Date().getFullYear()} Ut på tur!</small>
-      </footer>
+      <Footer/>
     </>
   );
 }
