@@ -4,6 +4,7 @@ import "../styles/ActivitiesSection.css";
 
 import NavBar from "../components/NavBar";
 import ActivitiesSection from "../components/ActivitiesSection";
+import Footer from "../components/Footer";
 import { useMemo, useRef } from "react";
 import { useNavigate, createSearchParams } from "react-router-dom";
 
@@ -23,17 +24,18 @@ export default function HomePage() {
     <>
       <NavBar />
 
-      {/* HERO */}
-      <header className="hero container">
-        <section
-          className="hero-wrap hero-bleed"
-          aria-labelledby="hero-title"
-          style={{ backgroundImage: `url(${FALLBACK_HERO})` }}
-        >
-          <div className="hero-overlay" />
-          <div className="hero-inner">
-            <h1 id="hero-title">Finn din natur</h1>
-            <p className="tagline">Finn turer i hele Norge</p>
+      <main>
+        {/* HERO */}
+        <section className="hero container" aria-label="Hero">
+          <section
+            className="hero-wrap hero-bleed"
+            aria-labelledby="hero-title"
+            style={{ backgroundImage: `url(${FALLBACK_HERO})` }}
+          >
+            <div className="hero-overlay" />
+            <div className="hero-inner">
+              <h1 id="hero-title">Finn din natur</h1>
+              <p className="tagline">Finn turer i hele Norge</p>
 
             <form role="search" aria-label="Søk etter tur" className="searchbar hero-search"
               onSubmit={(e)=> {e.preventDefault(); const q = (inputRef.current?.value ?? "").trim();
@@ -54,7 +56,7 @@ export default function HomePage() {
             </form>
           </div>
         </section>
-      </header>
+      </section>
 
       {/* ACTIVITIES */}
       <section className="container section">
@@ -75,28 +77,28 @@ export default function HomePage() {
         />
       </section>
 
-      <section className="community-stats section" aria-labelledby="community-stats-title">
-  <h2 id="community-stats-title" className="section-title">
-    Tall fra fellesskapet
-  </h2>
+        <section className="community-stats section" aria-labelledby="community-stats-title">
+          <h2 id="community-stats-title" className="section-title">
+            Tall fra fellesskapet
+          </h2>
 
-  <section className="community-stats-grid">
+          <section className="community-stats-grid">
 
-    <article className="community-stat">
-      <h3 className="community-stat-number">{stats.turer.toLocaleString("no-NO")}+</h3>
-      <p className="community-stat-label">turer</p>
-      <p className="community-stat-text">
-        Utforsk uforventet perler, tilogmed i din egen bakgård 
-      </p>
-    </article>
+            <article className="community-stat">
+              <h3 className="community-stat-number">{stats.turer.toLocaleString("no-NO")}+</h3>
+              <p className="community-stat-label">turer</p>
+              <p className="community-stat-text">
+                Utforsk uforventet perler, tilogmed i din egen bakgård 
+              </p>
+            </article>
 
-    <article className="community-stat">
-      <h3 className="community-stat-number">{stats.brukere.toLocaleString("no-NO")}+</h3>
-      <p className="community-stat-label">forskjellige utforskere</p>
-      <p className="community-stat-text">
-        Del dine turer og lær fra vårt globale samfunn
-      </p>
-    </article>
+            <article className="community-stat">
+              <h3 className="community-stat-number">{stats.brukere.toLocaleString("no-NO")}+</h3>
+              <p className="community-stat-label">forskjellige utforskere</p>
+              <p className="community-stat-text">
+                Del dine turer og lær fra vårt globale samfunn
+              </p>
+            </article>
 
     <article className="community-stat">
       <h3 className="community-stat-number">{stats.kilometer.toLocaleString("no-NO")}+</h3>
@@ -109,10 +111,9 @@ export default function HomePage() {
   </section>
 </section>
 
+      </main>
 
-      <footer className="container">
-        <small>{new Date().getFullYear()} Ut på tur!</small>
-      </footer>
+      <Footer/>
     </>
   );
 }
