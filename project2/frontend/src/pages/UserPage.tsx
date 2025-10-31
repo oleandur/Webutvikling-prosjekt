@@ -4,6 +4,7 @@ import NavBar from "../components/NavBar";
 import { ME, LOGOUT } from "../graphql/auth";
 import { MY_REVIEWS } from "../graphql/user";
 import "../styles/UserPage.css";
+import Footer from "../components/Footer";
 
 export default function UserPage() {
   const navigate = useNavigate();
@@ -151,6 +152,7 @@ export default function UserPage() {
           </>
         )}
       </main>
+      <Footer/>
     </>
   );
 }
