@@ -1,9 +1,9 @@
 import "../styles/AboutPage.css";
 import "../styles/global.css"
 import NavBar from "../components/NavBar";
+import Footer from "../components/Footer";
 
 export default function AboutPage() {
-  const year = new Date().getFullYear();
 
   return (
     <>
@@ -107,25 +107,8 @@ export default function AboutPage() {
             <p>Ja, hele løsningen er responsiv og fungerer på mobil, nettbrett og desktop.</p>
           </details>
         </section>
-
-        {/* <aside aria-label="Tilgjengelighetstips" className="container">
-          <h2>Tilgjengelighet</h2>
-          <ul className="tips-list">
-            <li>Semantiske landemerker: <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>.</li>
-            <li>Beskrivende <code>aria-label</code> på navigasjon.</li>
-            <li><code>aria-current="page"</code> for aktiv lenke.</li>
-            <li>Bruk <code>aria-labelledby</code> for å knytte overskrifter til seksjoner.</li>
-          </ul>
-        </aside> */}
       </main>
-
-      <footer role="contentinfo">
-        <section className="container">
-          <small>
-            <time dateTime={String(year)}>{year}</time> Ut på tur!
-          </small>
-        </section>
-      </footer>
+      <Footer/>
     </>
   );
 }

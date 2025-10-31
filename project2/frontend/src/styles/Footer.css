@@ -1,0 +1,138 @@
+footer{
+    background-color: #eaf3ff;
+    margin-left: 0px;
+    margin-right: 0px;
+    margin-top: auto;
+}
+
+#root{
+  /* Use CSS Grid for a robust sticky-footer layout that doesn't interfere with hero */
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* header / main (fills) / footer */
+}
+
+/* Let main take remaining space so footer sits at the bottom */
+main{
+  flex: 1 0 auto;
+}
+/* Full-bleed footer background */
+/* No-div full-bleed background: paint background via pseudo-element */
+.app-footer {
+  position: relative;
+  text-align: initial;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start; 
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 1rem; 
+  background-color: #eaf3ff;
+}
+
+.app-footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;           /* full viewport width */
+  transform: translateX(-50%); /* center it behind the container */
+  background: inherit; /* same color as footer element */
+  border-top: 1px solid var(--border);
+}
+
+footer section ul{
+    list-style-type: none;
+}
+
+.app-footer > section {
+  flex: 1 1 220px; 
+  min-width: 200px;
+  display: flex;           
+  flex-direction: column;  
+}
+
+.app-footer h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-links li:nth-child(4) { grid-column: 1; }
+.footer-links li:nth-child(5) { grid-column: 2; }
+
+.footer-link {
+  display: inline-flex;
+  align-items:flex-start;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--accent-700);
+  padding: 0.35rem 0.5rem; 
+  border-radius: 8px;
+  transition: color 0.15s ease, background-color 0.15s ease, transform 0.06s ease;
+}
+
+.footer-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.footer-link:active {
+  transform: translateY(0.5px) scale(0.99);
+}
+
+.footer-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.app-footer > .footer-bottom {
+  flex: 1 1 100%;
+  text-align: center;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.scroll-top-btn{
+  margin-top: 1rem;
+  align-self: center;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1 ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.scroll-top-btn:hover{
+  background-color: var(--accent-700);
+}
+
+.scroll-top-btn:active{
+  transform: translateY(1px);
+}
+
+@media (max-width:640px) {
+  .footer-links {
+    grid-template-columns: 1fr;
+    justify-content: start;
+  }
+}

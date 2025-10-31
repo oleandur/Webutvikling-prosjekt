@@ -8,6 +8,7 @@ import Pagination from "../components/Pagination";
 import Filters from "../components/Filters";
 import { useFilterState } from "../hooks/useFilterState";
 import { useTurer } from "../hooks/useTurer";
+import Footer from "../components/Footer";
 
 export default function ListPage() {
   const filters = useFilterState("turfinder:filters");
@@ -125,9 +126,7 @@ export default function ListPage() {
         </section>
       </main>
 
-      <footer className="container">
-        <small>{new Date().getFullYear()} Ut på tur!</small>
-      </footer>
-    </>
-  );
+        <Footer/>
+        </>
+    );
 }

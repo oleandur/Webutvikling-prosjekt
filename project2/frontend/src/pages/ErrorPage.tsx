@@ -1,4 +1,5 @@
 import { isRouteErrorResponse, useRouteError, Link } from "react-router-dom";
+import Footer from "../components/Footer";
 
 type Props = { statusCode?: number };
 
@@ -18,7 +19,7 @@ export default function ErrorPage({ statusCode }: Props) {
   }
 
   return (
-    <main id="main" className="container" role="main" aria-labelledby="feil-tittel">
+    <><main id="main" className="container" role="main" aria-labelledby="feil-tittel">
       <header>
         <h1 id="feil-tittel">{title}</h1>
         <p><strong>Kode:</strong> {code}</p>
@@ -37,6 +38,6 @@ export default function ErrorPage({ statusCode }: Props) {
           <li><Link className="knapp sekundar" to="/">Gå til forsiden</Link></li>
         </ul>
       </nav>
-    </main>
+    </main><Footer /></>
   );
 }
