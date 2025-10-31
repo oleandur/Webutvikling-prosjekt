@@ -23,6 +23,11 @@ export default function NavBar() {
               </NavLink>
             </li>
             <li>
+              <NavLink to="/liste" className = {({isActive}) => isActive ? "active" : undefined}>
+                Turer
+                </NavLink>
+            </li>
+            <li>
               <NavLink to="/favoritter" className={({ isActive }) => isActive ? "active" : undefined}>
                 Favoritter
               </NavLink>
@@ -35,12 +40,12 @@ export default function NavBar() {
             <li>
               {data?.me ? (
                 <NavLink to="/user" className = {({isActive}) => isActive ? "active" : undefined}>
-                User
+                Bruker
                 </NavLink>
               ) : (
                 
                 <NavLink to="/auth" className = {({isActive}) => isActive ? "active" : undefined}>
-                Login
+                Logg inn
                 </NavLink>
               )}
             </li>

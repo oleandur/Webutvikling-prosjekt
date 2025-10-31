@@ -178,7 +178,7 @@ export default function TripPage() {
                   </button>
                 </li>
                 <li>
-                  <Link to="/" className="knapp sekundar">Flere turer</Link>
+                  <Link to="/liste" className="knapp sekundar">Flere turer</Link>
                 </li>
               </ul>
             </nav>

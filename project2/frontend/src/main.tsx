@@ -18,12 +18,13 @@ import ListPage from "./pages/ListPage.tsx";
 
 const router = createBrowserRouter(
   [
-    { path: "/", element: <ListPage />, errorElement: <ErrorPage /> },
+    { path: "/", element: <HomePage />, errorElement: <ErrorPage /> },
     { path: "/user", element: <UserPage />, errorElement: <ErrorPage /> },
     { path: "/auth", element: <AuthPage />, errorElement: <ErrorPage />},
     { path: "/tur/:id", element: <TripPage />, errorElement: <ErrorPage /> },
     { path: "/favoritter", element: <FavouritePage />, errorElement: <ErrorPage />},
-    {path: "/om", element: <AboutPage />, errorElement: <ErrorPage />},
+    { path: "/om", element: <AboutPage />, errorElement: <ErrorPage />},
+    { path: "/liste", element: <ListPage />, errorElement: <ErrorPage />},
     { path: "*", element: <ErrorPage statusCode={404} /> },
     
   ],

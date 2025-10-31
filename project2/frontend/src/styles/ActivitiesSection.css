@@ -1,0 +1,33 @@
+
+.activities{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  max-width: 1120px;
+  margin: 0 auto;            /* midt på siden */
+  justify-items: center;     /* runde kort i midten */
+  text-align: center;
+  
+}
+
+.activity{
+  border-radius: var(--radius-xl);
+  padding: 1rem .75rem;
+  display: grid;
+  place-items: center;
+  gap: .6rem;
+  cursor: pointer;
+  width: 100%;
+  max-width: 240px;
+  box-shadow: var(--shadow-sm);
+  transition: transform .08s ease, box-shadow .2s ease;
+}
+.activity:hover{ transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.activity:active{ transform: translateY(0); }
+
+.activity img{
+  width: 140px; height: 140px;
+  border-radius: 999px; object-fit: cover;
+  display: block;
+}
+.activity span{ font-weight: 700; }

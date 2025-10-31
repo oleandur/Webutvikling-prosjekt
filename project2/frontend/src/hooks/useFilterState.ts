@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback, act } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import type { TurType, Vanskelighet, TurSort } from "./useTurer";
+import { useSearchParams } from "react-router-dom";
 
 export type FilterValues = {
   q: string;
@@ -9,6 +10,7 @@ export type FilterValues = {
 };
 
 export function useFilterState(storageKey = "turfinder:filters") {
+  const [searchParams] = useSearchParams();
   const saved = (() => {
     if (typeof window === "undefined") return {};
     try {
@@ -17,6 +19,15 @@ export function useFilterState(storageKey = "turfinder:filters") {
       return {};
     }
   })();
+
+  const initialFromUrl = useMemo(() => {
+    const q = searchParams.get("q") ?? undefined;
+    const type = searchParams.get("type")?.toUpperCase() as TurType | undefined;
+    return {
+      q: q ?? saved.q ?? "",
+      type: type ?? saved.type,
+    };
+  }, [searchParams]);
 
   const [q, setQ] = useState<string>(saved.q ?? "");
   const [type, setType] = useState<TurType | undefined>(saved.type);
@@ -35,6 +46,20 @@ export function useFilterState(storageKey = "turfinder:filters") {
     vanskelighet: saved.activeFilters?.vanskelighet,
     sort: saved.activeFilters?.sort ?? "NAVN_ASC",
   });
+
+  useEffect(() => {
+  const qUrl = searchParams.get("q") ?? "";
+  const typeUrl = (searchParams.get("type")?.toUpperCase() ?? "") as TurType | "";
+
+  setQ(qUrl);
+  setType((typeUrl || undefined) as TurType | undefined);
+
+  setActiveFilters(prev => ({
+    ...prev,
+    q: qUrl,
+    type: (typeUrl || undefined) as TurType | undefined,
+  }));
+}, [searchParams]);
 
   useEffect(() => {
     const toSave = {

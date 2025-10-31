@@ -1,117 +1,206 @@
 :root {
-  --nb-bg: var(--surface, #ffffff);
-  --nb-fg: var(--text, #111318);
-  --nb-muted: #6b7280;
-  --nb-brand: var(--brand, #0a7);
-  --nb-border: rgba(0,0,0,0.08);
-  --nb-hover: rgba(0,0,0,0.04);
-  --nb-shadow: 0 2px 10px rgba(0,0,0,0.04);
-  --nb-radius: 12px;
-  --nb-fontsize: 0.9375rem;
-  --nb-height: 64px;
-  --nb-pad-x: 12px;
-  --nb-gap: 18px;
-  --nb-maxw: 1100px;
+  /* Farger */
+  --nb-bg: transparent;                 
+  --nb-fg: var(--text, #0e1116);
+  --nb-muted: #667085;
+
+  /* Pill-container (lys blå) */
+  --nb-pill-bg: #eaf3ff;
+  --nb-pill-border: rgba(10, 60, 120, 0.12);
+  --nb-pill-shadow: 0 2px 6px rgba(2,6,23,.04), 0 10px 24px rgba(2,6,23,.08);
+
+  /* Brand/aksent og CTA */
+  --nb-brand: #9a4221;/* #c65a2e */;                  
+  --nb-cta-bg: #0b5168;                 
+  --nb-cta-bg-hover: #09495d;
+  --nb-cta-fg: #ffffff;
+
+  /* Layout */
+  --nb-fontsize: 1.05rem;
+  --nb-height: 72px;                    
+  --nb-pad-x: 16px;
+  --nb-gap: 28px;
+  --nb-maxw: 1200px;
+  --nb-radius-outer: 999px;             
+  --nb-radius-inner: 12px;  
+              
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --nb-bg: #0b0e12;
-    --nb-fg: #e7e9ee;
-    --nb-muted: #a3a9b6;
-    --nb-border: rgba(255,255,255,0.08);
-    --nb-hover: rgba(255,255,255,0.06);
-    --nb-shadow: 0 2px 10px rgba(0,0,0,0.35);
-  }
-}
-
+/* Ytre wrapper */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 1000;
   background: var(--nb-bg);
-  color: var(--nb-fg);
-  border-bottom: 1px solid var(--nb-border);
-  box-shadow: var(--nb-shadow);
-  backdrop-filter: saturate(140%) blur(6px);
+  border-bottom: none;
+  box-shadow: none;
+  padding-block: 10px; 
 }
 
+/* Selve "pill"-containeren */
 .navbar_container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--nb-height);
+
+  height: auto;                  
   max-width: var(--nb-maxw);
   margin-inline: auto;
-  padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+
+  background: var(--nb-pill-bg);
+  border: 1px solid var(--nb-pill-border);
+  border-radius: var(--nb-radius-outer);
+  padding: 12px 18px;
+  gap: 16px;
+
+  box-shadow: var(--nb-pill-shadow);
 }
 
+/* Brand/venstre side */
 .navbar_brand {
-  font-size: 1rem;
-  letter-spacing: 0.2px;
   margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: .2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 .navbar_brand a {
+  color: var(--nb-fg);
   text-decoration: none;
-  color: black;
-  font-weight: 700;
-
 }
 
-/* Nav-liste */
+.navbar_brand img,
+.navbar_brand .logo {
+  width: 34px; height: 34px;
+  border-radius: 999px;
+  display: inline-block;
+  object-fit: cover;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), inset 0 0 0 2px rgba(255,255,255,.7);
+}
+
+/* Menyliste sentrert */
+.navbar_nav {
+  flex: 1;
+}
 .navbar_nav ul {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--nb-gap);
   list-style: none;
   margin: 0;
   padding: 0;
   font-size: var(--nb-fontsize);
+  font-weight: 700;
 }
 
+/* Menylenker. ren tekst, subtil hover */
 .navbar_nav a {
   position: relative;
-  display: inline-block;
-  padding: 6px var(--nb-pad-x);
-  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: var(--nb-radius-inner);
   color: var(--nb-fg);
   text-decoration: none;
   line-height: 1;
-  transition: background-color .15s ease, color .15s ease;
-  color: black;
+  transition: color .15s ease, transform .05s ease;
 }
+.navbar_nav a:hover { transform: translateY(-1px); }
 
-.navbar_nav a:hover {
-  background: var(--nb-hover);
-}
-
-/* Aktiv indikator: tynn underline med offset */
 .navbar_nav a.active {
-  color: var(--nb-brand);
+  color: var(--nb-fg);
 }
 .navbar_nav a.active::after {
   content: "";
   position: absolute;
-  left: var(--nb-pad-x);
-  right: var(--nb-pad-x);
-  bottom: -8px;
-  height: 2px;
-  border-radius: 2px;
+  left: 18%;
+  right: 18%;
+  bottom: -10px;
+  height: 3px;
+  border-radius: 3px;
   background: var(--nb-brand);
 }
 
-/* Fokusstil (WCAG) */
+.navbar_actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar_iconbtn {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--nb-pill-border);
+  background: color-mix(in oklab, var(--nb-pill-bg) 70%, transparent);
+  color: var(--nb-fg);
+  cursor: pointer;
+  transition: transform .05s ease, background-color .15s ease, border-color .15s ease;
+}
+.navbar_iconbtn:hover {
+  background: color-mix(in oklab, var(--nb-pill-bg) 85%, transparent);
+}
+
+.navbar_cta {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-weight: 800;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: var(--nb-cta-bg);
+  color: var(--nb-cta-fg) !important;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter .15s ease, transform .05s ease, background-color .15s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 4px 12px rgba(11,81,104,.25);
+}
+.navbar_cta:hover { background: var(--nb-cta-bg-hover); }
+.navbar_cta:active { transform: translateY(1px); }
+
 .navbar_nav a:focus-visible,
-.navbar_brand a:focus-visible {
+.navbar_brand a:focus-visible,
+.navbar_cta:focus-visible,
+.navbar_iconbtn:focus-visible {
   outline: 2px solid var(--nb-brand);
   outline-offset: 3px;
 }
 
-/* Kompakt på veldig små skjermer */
+/* Små skjermer – kompakt pill */
+@media (max-width: 720px) {
+  :root { --nb-gap: 16px; --nb-fontsize: 1rem; }
+  .navbar_container { padding: 10px 12px; }
+  .navbar_nav a.active::after { bottom: -8px; }
+}
+
+/* Ekstra små skjermer. la meny wrappe pent */
 @media (max-width: 520px) {
-  :root { --nb-gap: 10px; --nb-pad-x: 10px; }
-  .navbar_container { height: 48px; }
-  .navbar_brand { font-size: .95rem; }
-  .navbar_nav a { padding: 6px var(--nb-pad-x); }
-  .navbar_nav a.active::after { bottom: -7px; }
+  .navbar_container { flex-wrap: wrap; row-gap: 8px; }
+  .navbar_brand { order: 1; }
+  .navbar_nav   { order: 3; width: 100%; }
+  .navbar_actions { order: 2; margin-left: auto; }
+}
+
+
+.navbar_brand a{
+  background: linear-gradient(90deg, var(--brand), #ff9b70);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;           /* gradient-tekst */
+  font-weight: 800;
+}
+
+.navbar_nav a.active{
+  color: var(--brand);
+}
+.navbar_nav a.active::after{
+  height: 3px; bottom: -10px;   /* tydeligere underline */
+  background: linear-gradient(90deg, var(--brand), #ff9b70);
 }

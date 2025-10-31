@@ -1,4 +1,5 @@
 import "../styles/global.css";
+import "../styles/HomePage.css";
 import React from "react";
 import { TurType, Vanskelighet, TurSort } from "../hooks/useTurer";
 import { useFilterState } from "../hooks/useFilterState";

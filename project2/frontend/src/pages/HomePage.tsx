@@ -1,81 +1,114 @@
 import "../styles/global.css";
-import { useMemo } from "react";
+import "../styles/HomePage.css";
+import "../styles/ActivitiesSection.css";
+
 import NavBar from "../components/NavBar";
-import TripCard from "../components/TripCard";
-import Pagination from "../components/Pagination";
-import Filters from "../components/Filters";
-import { useFilterState } from "../hooks/useFilterState";
-import { useTurer } from "../hooks/useTurer";
+import ActivitiesSection from "../components/ActivitiesSection";
+import { useRef } from "react";
+import { useNavigate, createSearchParams } from "react-router-dom";
+
+import { GET_SITE_STATS } from "../graphql/queries";
+import { useQuery } from "@apollo/client";
+
+const FALLBACK_HERO =
+  "https://images.unsplash.com/photo-1470770903676-69b98201ea1c?q=80&w=2400&auto=format&fit=crop";
 
 export default function HomePage() {
-  const filters = useFilterState("turfinder:filters");
-  const { getApplied, clearFilters } = filters;
-
-  const {
-    trips,
-    loading,
-    error,
-    totalPages,
-    page,
-    setPage,
-    goNext,
-    setApplied,
-  } = useTurer(getApplied());
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setPage(1);
-    setApplied(getApplied());
-  }
-
-  function handleClear() {
-    const reset = clearFilters();
-    setPage(1);
-    setApplied(reset);
-  }
-
-  const resultsText = useMemo(() => {
-    if (loading) return "Laster turer...";
-    if (error) return "Kunne ikke laste turer.";
-    return `Viser ${trips.length} turer`;
-  }, [loading, error, trips.length]);
+  const navigate = useNavigate();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const { data } = useQuery(GET_SITE_STATS);
+  const stats = data?.siteStats ?? { turer: 0, brukere: 0, kilometer: 0 };
 
   return (
     <>
       <NavBar />
-      <header className="container">
-        <section aria-labelledby="hero">
-          <p className="tagline">Finn turer i hele Norge</p>
+
+      {/* HERO */}
+      <header className="hero container">
+        <section
+          className="hero-wrap hero-bleed"
+          aria-labelledby="hero-title"
+          style={{ backgroundImage: `url(${FALLBACK_HERO})` }}
+        >
+          <div className="hero-overlay" />
+          <div className="hero-inner">
+            <h1 id="hero-title">Finn din tur</h1>
+            <p className="tagline">Finn turer i hele Norge</p>
+
+            <form role="search" aria-label="Søk etter tur" className="searchbar hero-search"
+              onSubmit={(e)=> {e.preventDefault(); const q = (inputRef.current?.value ?? "").trim();
+                navigate({
+                  pathname : "/liste",
+                  search: q ? `?${createSearchParams({ q })}` : "",
+                })
+              }}>
+              <label htmlFor="q" className="sr-only">Hvor vil du på tur?</label>
+              <input id="q" ref={inputRef} type="search" placeholder="Hvor vil du på tur?" className="search-input" />
+              <button type="submit" className="search-submit" aria-label="Søk">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" strokeWidth="2" stroke="currentColor" fill="none"/>
+                  <path d="M20 20l-3.5-3.5" strokeWidth="2" stroke="currentColor" fill="none"/>
+                </svg>
+                <span className="sr-only">Søk</span>
+              </button>
+            </form>
+          </div>
         </section>
       </header>
 
-      <main id="main" className="container">
-        <Filters
-          filters={filters}
-          resultsText={resultsText}
-          onSubmit={handleSubmit}
-          onClear={handleClear}
+      {/* ACTIVITIES */}
+      <section className="container section">
+        <h2 className="section-title">Hva er din neste tur?</h2>
+        <ActivitiesSection
+          activities={[
+            { key: "FOT", label: "Fottur" },
+            { key: "SYKKEL", label: "Sykkeltur" },
+            { key: "SKI", label: "Skitur" },
+            { key: "BREVANDRING", label: "Brevandring"}
+          ]}
+          onSelect={(key) => {
+            navigate({
+              pathname: "/liste",
+              search: `?${createSearchParams({ type: String(key) })}`,
+            });
+          }}
         />
+      </section>
 
-        <section aria-labelledby="results">
-          <h3 id="results" className="sr-only">Resultater</h3>
-          <ul className="cards-list" aria-label="Liste av TurCards" aria-live="polite">
-            {trips.map((trip) => (
-              <TripCard key={trip.id} trip={trip} />
-            ))}
-          </ul>
+      <section className="community-stats section" aria-labelledby="community-stats-title">
+  <h2 id="community-stats-title" className="section-title">
+    Tall fra fellesskapet
+  </h2>
 
-          <Pagination
-            currentPage={page}
-            totalPages={totalPages}
-            isLoading={loading}
-            onFirst={() => setPage(1)}
-            onPrev={() => setPage((p) => Math.max(1, p - 1))}
-            onNext={goNext}
-            onLast={() => totalPages && setPage(totalPages)}
-          />
-        </section>
-      </main>
+  <section className="community-stats-grid">
+
+    <article className="community-stat">
+      <h3 className="community-stat-number">{stats.turer.toLocaleString("no-NO")}+</h3>
+      <p className="community-stat-label">turer</p>
+      <p className="community-stat-text">
+        Utforsk vakre turer over hele landet
+      </p>
+    </article>
+
+    <article className="community-stat">
+      <h3 className="community-stat-number">{stats.brukere.toLocaleString("no-NO")}+</h3>
+      <p className="community-stat-label">brukere</p>
+      <p className="community-stat-text">
+        Del din turopplevelse og les andre sine erfaringer
+      </p>
+    </article>
+
+    <article className="community-stat">
+      <h3 className="community-stat-number">{stats.kilometer.toLocaleString("no-NO")}+</h3>
+      <p className="community-stat-label">loggede kilometere</p>
+      <p className="community-stat-text">
+        Naviger deg rundt og oppdag nye turer
+      </p>
+    </article>
+
+  </section>
+</section>
+
 
       <footer className="container">
         <small>{new Date().getFullYear()} Ut på tur!</small>
