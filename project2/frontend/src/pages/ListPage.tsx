@@ -8,6 +8,7 @@ import { useLazyQuery } from "@apollo/client/";
 import { useEffect, useMemo, useState } from "react";
 import { GET_TURER, GET_TURER_COUNT } from "../graphql/queries";
 import { useSearchParams } from "react-router-dom";
+import Footer from "../components/Footer";
 
 type TurType = "FOT" | "SKI" | "SYKKEL" | "BREVANDRING";
 type Vanskelighet = "LETT" | "MODERAT" | "VANSKELIG";
@@ -217,9 +218,7 @@ export default function ListPage() {
             />
         </main>
 
-        <footer className="container">
-            <small>{new Date().getFullYear()} Ut på tur!</small>
-        </footer>
+        <Footer/>
         </>
     );
 }
