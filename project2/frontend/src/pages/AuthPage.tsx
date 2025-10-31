@@ -3,6 +3,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { LOGIN, REGISTER, ME } from "../graphql/auth";
 import NavBar from "../components/NavBar";
+import Footer from "../components/Footer";
 
 type Mode = "login" | "register";
 
@@ -175,6 +176,7 @@ export default function AuthPage() {
         </p>
       </form>
     </main>
+    <Footer/>
     </>
   );
 }
