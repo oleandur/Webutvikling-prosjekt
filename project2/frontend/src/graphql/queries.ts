@@ -6,9 +6,9 @@ export const GET_TURER = gql`
     $type: TurType
     $vanskelighet: Vanskelighet
     $lokasjon: String
-    $first: Int = 50
-    $offset: Int = 0
-    $sort: TurSort = NAVN_ASC
+    $first: Int
+    $offset: Int
+    $sort: TurSort
   ) {
     turer(
       sok: $sok
@@ -28,6 +28,8 @@ export const GET_TURER = gql`
       tid
       vanskelighetsgrad
       bilderGalleri
+      bilderSti
+      isFavourite
     }
   }
 `;
@@ -46,6 +48,33 @@ export const GET_TUR = gql`
       vanskelighetsgrad
       bilderGalleri
       bilderSti
+      isFavourite
+    }
+  }
+`;
+
+export const GET_TURER_COUNT = gql`
+  query GetTurerCount(
+    $sok: String
+    $type: TurType
+    $vanskelighet: Vanskelighet
+    $lokasjon: String
+  ) {
+    turerCount(
+      sok: $sok
+      type: $type
+      vanskelighet: $vanskelighet
+      lokasjon: $lokasjon
+    )
+  }
+`;
+
+export const GET_SITE_STATS = gql`
+  query SiteStats {
+    siteStats {
+      turer
+      brukere
+      kilometer
     }
   }
 `;

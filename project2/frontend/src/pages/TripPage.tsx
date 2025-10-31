@@ -7,6 +7,10 @@ import type { Trip } from "../components/TripCard";
 import NavBar from "../components/NavBar";
 import { useQuery } from "@apollo/client";
 import { GET_TUR } from "../graphql/queries";
+import { ME } from "../graphql/auth";
+import ReviewsSection from "../components/ReviewsSection";
+import { mapVanske } from "../utils/turUtils";
+import Footer from "../components/Footer";
 
 function cap(s: string): string {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
@@ -28,19 +32,22 @@ function activityIcon(t: string): string {
   }
 }
 
-function mapVanske(v?: string): "lett" | "middels" | "vanskelig" {
-  switch (v) {
-    case "LETT": return "lett";
-    case "MODERAT": return "middels";
-    case "VANSKELIG": return "vanskelig";
-    default: return "middels";
-  }
-}
+// function mapVanske(v?: string): "lett" | "middels" | "vanskelig" {
+//   switch (v) {
+//     case "LETT": return "lett";
+//     case "MODERAT": return "middels";
+//     case "VANSKELIG": return "vanskelig";
+//     default: return "middels";
+//   }
+// }
 
 export default function TripPage() {
   const { id } = useParams();
   const navigate = useNavigate();
 
+  const { data: meData } = useQuery(ME);
+
+  const turId = id ? Number(id) : undefined;
   const { data, loading, error } = useQuery(GET_TUR, {
     variables: { id },
     skip: !id,
@@ -172,7 +179,7 @@ export default function TripPage() {
                   </button>
                 </li>
                 <li>
-                  <Link to="/" className="knapp sekundar">Flere turer</Link>
+                  <Link to="/liste" className="knapp sekundar">Flere turer</Link>
                 </li>
               </ul>
             </nav>
@@ -205,12 +212,11 @@ export default function TripPage() {
               <dd>{cap(lokasjon ?? "")}</dd>
             </dl>
           </aside>
+          <ReviewsSection turId={trip.id} />
         </article>
       </main>
 
-      <footer className="container">
-        <small>{new Date().getFullYear()} Ut på tur!</small>
-      </footer>
+      <Footer/>
     </>
   );
 }

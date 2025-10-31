@@ -1,0 +1,130 @@
+body {
+  background: #f7f7f8;
+}
+
+main.container_Auth {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(16, 24, 40, 0.08);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  margin: auto;
+}
+
+main.container_Auth > header h1 {
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #111827;
+  font-weight: 700;
+}
+
+.chip_Auth{
+  display: inline-grid;
+  padding: .7rem .9rem;
+  font-size: .95rem;
+  font-weight: 600;
+  color:var(--accent);
+  border:1px solid var(--accent-soft-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color .15s, color .15s;
+  background:var(--accent-soft);
+  box-shadow:0 1px 2px rgba(2,6,23,.04), 0 10px 20px rgba(2,6,23,.08);
+
+  --accent:#0b5168;
+  --accent-700:#093f51;
+  --accent-soft:#eaf3ff;
+  --accent-soft-border:#cfe0ff;
+}
+.chip_Auth:hover{ filter:brightness(.98); }
+.chip_Auth:active{ transform: translateY(1px) scale(.98); }
+
+main.container_Auth > header p {
+  color: #667085 !important; 
+  margin: .5rem 0 0 0 !important;
+  font-size: 1rem;
+}
+
+.sr-only_Auth {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+form fieldset {
+  display: grid;
+  gap: .5rem;
+}
+
+form label {
+  font-weight: 600;
+  color: #111827;
+}
+
+form label span {
+  color: #98a2b3 !important;
+  font-weight: 400;
+  font-size: .9rem;
+}
+
+form input[type="email"],
+form input[type="text"],
+form input[type="password"] {
+  width: 100%;
+  font-size: 1rem;
+  padding: .9rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  outline: none;
+  transition: box-shadow .15s, border-color .15s;
+}
+
+form input::placeholder {
+  color: #9ca3af;
+}
+
+form input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .15);
+} 
+
+menu[type="toolbar"] {
+  display: flex !important;      /* overstyr inline */
+  gap: .75rem !important;
+  padding: 0 !important;
+  margin-top: 1rem !important;
+  list-style: none !important;
+} 
+
+menu[type="toolbar"] li:nth-child(2) .chip,
+menu[type="toolbar"] li:nth-child(3) .chip {
+  background: #fff;
+  color: #111827;
+}
+
+form [role="alert"] {
+  color: #b00020 !important;   /* overstyr inline */
+  margin-top: .25rem !important;
+  font-size: .95rem;
+}
+
+#form-help {
+  color: #667085 !important;   /* overstyr inline #666 */
+  margin-top: .75rem !important;
+  text-align: left;
+  font-size: .95rem;
+}
+
+@media (max-width: 420px) {
+  main.container {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+  .chip {
+    padding: .7rem .9rem;
+  }
+}
+

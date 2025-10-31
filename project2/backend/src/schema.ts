@@ -1,6 +1,9 @@
-import { gql } from "apollo-server";
+import { gql } from "graphql-tag";
 import { pool } from "./db.js";
 
+
+import argon2 from "argon2";
+import jwt from "jsonwebtoken";
 /**
  * GraphQL-skjema tilpasset tabellen:
  *   tur(id PK, navn TEXT, lokasjon TEXT, turtype TEXT,
@@ -26,6 +29,40 @@ export const typeDefs = gql`
     vanskelighetsgrad: Vanskelighet!
     bilderSti: String
     bilderGalleri: String
+    isFavourite: Boolean! 
+  }
+
+  
+    
+  type Favourite {
+    turId: Int!
+    addedAt: String!
+  }
+  
+  type User { id: ID!, email: String!, displayName: String, createdAt: String! }
+  input RegisterInput { email: String!, password: String!, displayName: String }
+  type AuthPayload { user: User! }
+
+  
+  type Review {
+    id: ID!
+    turId: Int!
+    user: User!
+    melding: String
+    rating: Int!
+    createdAt: String!
+    updatedAt: String!
+  }
+  type TurRatingSummary {
+    turId: Int!
+    count: Int!
+    average: Float
+  }
+  
+  type SiteStats {
+    turer: Int!
+    brukere: Int!
+    kilometer: Float! 
   }
 
   type Query {
@@ -42,6 +79,24 @@ export const typeDefs = gql`
       offset: Int = 0,
       sort: TurSort = NAVN_ASC
     ): [Tur!]!
+
+    me: User
+
+    reviewsByTur(turId: Int!, first: Int = 20, offset: Int = 0): [Review!]!
+    turRating(turId: Int!): TurRatingSummary!
+
+    myFavouriteTrips(first: Int = 50, offset: Int = 0): [Tur!]!
+    myFavourites(first: Int = 50, offset: Int = 0): [Favourite!]! # om dere også vil ha “rå” favoritter
+    myReviews(first: Int = 20, offset: Int = 0): [Review!]!
+
+    turerCount(
+      sok: String
+      type: TurType
+      vanskelighet: Vanskelighet
+      lokasjon: String
+    ): Int!
+
+    siteStats: SiteStats!
   }
 
   type Mutation {
@@ -59,13 +114,23 @@ export const typeDefs = gql`
       bilderGalleri: String
     ): Tur!
 
-    deleteTur(id: Int!): Boolean!
+
+    register(input: RegisterInput!): AuthPayload!
+    login(email: String!, password: String!): AuthPayload!
+    logout: Boolean!
+
+    upsertReview(turId: Int!, rating: Int!, melding: String): Review!
+    deleteMyReview(turId: Int!): Boolean!
+
+    addFavourite(turId: Int!): Boolean!
+    removeFavourite(turId: Int!): Boolean!
+    toggleFavourite(turId: Int!): Boolean!
   }
 `;
 
 /* Enum-mapping mellom DB (lowercase/no, txt) og GraphQL (UPPERCASE) */
 
-const toDbTurtype: Record<string, string> = {
+export const toDbTurtype: Record<string, string> = {
   FOT: "fot",
   SKI: "ski",
   SYKKEL: "sykkel",
@@ -73,7 +138,7 @@ const toDbTurtype: Record<string, string> = {
   BREVANDRING: "brevandring"
 };
 
-const fromDbTurtype: Record<string, string> = {
+export const fromDbTurtype: Record<string, string> = {
   fot: "FOT",
   ski: "SKI",
   sykkel: "SYKKEL",
@@ -81,13 +146,13 @@ const fromDbTurtype: Record<string, string> = {
   brevandring: "BREVANDRING"
 };
 
-const toDbVanske: Record<string, string> = {
+export const toDbVanske: Record<string, string> = {
   LETT: "lett",
   MODERAT: "moderat",
   VANSKELIG: "vanskelig",
 };
 
-const fromDbVanske: Record<string, string> = {
+export const fromDbVanske: Record<string, string> = {
   lett: "LETT",
   moderat: "MODERAT",
   vanskelig: "VANSKELIG",
@@ -95,7 +160,7 @@ const fromDbVanske: Record<string, string> = {
 
 /* Row → GraphQL */
 
-const mapRow = (r: any) => ({
+export const mapRow = (r: any) => ({
   id: r.id,
   navn: r.navn,
   lokasjon: r.lokasjon,
@@ -110,7 +175,7 @@ const mapRow = (r: any) => ({
 
 /* Hjelpere */
 
-function sortToSql(sort?: string): string {
+export function sortToSql(sort?: string): string {
   switch (sort) {
     case "LENGDE_ASC": return "lengde_km ASC NULLS LAST";
     case "LENGDE_DESC": return "lengde_km DESC NULLS LAST";
@@ -122,133 +187,36 @@ function sortToSql(sort?: string): string {
   }
 }
 
-/* Resolvers */
+const JWT_SECRET = process.env.JWT_SECRET || "dev-secret";
+const COOKIE_NAME = process.env.COOKIE_NAME || "turapp_jwt";
 
-export const resolvers = {
-  Query: {
-    async tur(_: any, { id }: { id: number }) {
-      const sql = `
-        SELECT id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid,
-               vanskelighetsgrad, bilder_sti, bilder_galleri
-        FROM public.tur
-        WHERE id = $1
-        LIMIT 1`;
-      const { rows } = await pool.query(sql, [id]);
-      return rows[0] ? mapRow(rows[0]) : null;
-    },
+export async function getUserById(id: string) {
+  const { rows } = await pool.query(
+    `SELECT id, email, display_name AS "displayName", created_at AS "createdAt"
+     FROM users WHERE id=$1`,
+    [id]
+  );
+  return rows[0] ?? null;
+}
 
-    async turer(
-      _: any,
-      {
-        sok,
-        type,
-        vanskelighet,
-        lokasjon,
-        first,
-        offset,
-        sort,
-      }: {
-        sok?: string;
-        type?: string;
-        vanskelighet?: string;
-        lokasjon?: string;
-        first?: number;
-        offset?: number;
-        sort?: string;
-      }
-    ) {
-      const params: any[] = [];
-      const where: string[] = [];
+export function signJwt(uid: string) {
+  return jwt.sign({ uid }, JWT_SECRET, { expiresIn: "7d" });
+}
 
-      // fulltekstsøk light (navn + lokasjon) med ILIKE
-      if (sok && sok.trim() !== "") {
-        params.push(`%${sok.trim()}%`);
-        where.push(`(navn ILIKE $${params.length} OR lokasjon ILIKE $${params.length})`);
-      }
+export const toIso = (v: any) => new Date(v).toISOString();
 
-      if (type) {
-        params.push(toDbTurtype[type]);
-        where.push(`turtype = $${params.length}`);
-      }
-
-      if (vanskelighet) {
-        params.push(toDbVanske[vanskelighet]);
-        where.push(`vanskelighetsgrad = $${params.length}`);
-      }
-
-      if (lokasjon && lokasjon.trim() !== "") {
-        params.push(lokasjon.trim());
-        where.push(`lower(lokasjon) = lower($${params.length})`);
-      }
-
-      const orderBy = sortToSql(sort);
-      params.push(first ?? 50);
-      params.push(offset ?? 0);
-
-      const sql = `
-        SELECT id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid, vanskelighetsgrad, bilder_sti, bilder_galleri
-        FROM public.tur
-        ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
-        ORDER BY ${orderBy}
-        LIMIT $${params.length - 1} OFFSET $${params.length}`;
-
-      const { rows } = await pool.query(sql, params);
-      return rows.map(mapRow);
-    },
+export const mapReview = (r: any) => ({
+  id: r.id,
+  turId: r.tur_id,
+  melding: r.melding,
+  rating: r.rating,
+  createdAt: toIso(r.created_at),
+  updatedAt: toIso(r.updated_at),
+  user: {
+    id: r.user_id,
+    email: r.user_email,
+    displayName: r.user_display_name,
+    createdAt: toIso(r.user_created_at),
   },
+});
 
-  Mutation: {
-    // Upsert (INSERT ... ON CONFLICT DO UPDATE)
-    async upsertTur(
-      _: any,
-      args: {
-        id: number;
-        navn: string;
-        lokasjon?: string;
-        turtype: string;
-        lengdeKm?: number;
-        hoydemeter?: number;
-        tid?: string;
-        vanskelighetsgrad: string;
-        bilderSti?: string;
-        bilderGalleri?: string;
-      }
-    ) {
-      const sql = `
-        INSERT INTO public.tur
-          (id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid,
-           vanskelighetsgrad, bilder_sti, bilder_galleri)
-        VALUES
-          ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
-        ON CONFLICT (id) DO UPDATE SET
-          navn = EXCLUDED.navn,
-          lokasjon = EXCLUDED.lokasjon,
-          turtype = EXCLUDED.turtype,
-          lengde_km = EXCLUDED.lengde_km,
-          hoydemeter = EXCLUDED.hoydemeter,
-          tid = EXCLUDED.tid,
-          vanskelighetsgrad = EXCLUDED.vanskelighetsgrad,
-          bilder_sti = EXCLUDED.bilder_sti,
-          bilder_galleri = EXCLUDED.bilder_galleri
-        RETURNING *`;
-
-      const params = [
-        args.id,
-        args.navn,
-        args.lokasjon ?? null,
-        toDbTurtype[args.turtype] ?? "annet",
-        args.lengdeKm ?? null,
-        args.hoydemeter ?? null,
-        args.tid ?? null,
-        toDbVanske[args.vanskelighetsgrad] ?? "moderat",
-        args.bilderSti ?? null,
-        args.bilderGalleri ?? null,
-      ];
-
-      const { rows } = await pool.query(sql, params);
-      return mapRow(rows[0]);
-    },
-
-    
-  },
-};

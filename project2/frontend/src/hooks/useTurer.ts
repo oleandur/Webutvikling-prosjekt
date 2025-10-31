@@ -1,0 +1,126 @@
+// hooks/useTurer.ts
+import { useState, useEffect, useMemo } from "react";
+import { useLazyQuery } from "@apollo/client";
+import { GET_TURER, GET_TURER_COUNT } from "../graphql/queries";
+import { mapVanske } from "../utils/turUtils";
+import { type Trip } from "../components/TripCard";
+
+export type TurType = "FOT" | "SKI" | "SYKKEL" | "BREVANDRING";
+export type Vanskelighet = "LETT" | "MODERAT" | "VANSKELIG";
+export type TurSort =
+  | "LENGDE_ASC"
+  | "LENGDE_DESC"
+  | "TID_ASC"
+  | "TID_DESC"
+  | "HOYDE_ASC"
+  | "HOYDE_DESC"
+  | "NAVN_ASC"
+  | "NAVN_DESC";
+
+export type FiltersState = {
+  q: string;
+  type: TurType | undefined;
+  vanskelighet: Vanskelighet | undefined;
+  sort: TurSort;
+};
+
+const PAGE_SIZE = 20;
+
+export function useTurer(initialFilters: FiltersState) {
+  const [page, setPage] = useState(1);
+  const [applied, setApplied] = useState<FiltersState>(initialFilters);
+
+  const [totalCount, setTotalCount] = useState<number | null>(null);
+
+  const [loadTurer, { data, loading, error }] = useLazyQuery(GET_TURER, {
+    fetchPolicy: "cache-and-network",
+  });
+  const [loadCount, { data: countData, loading: loadingCount }] = useLazyQuery(
+    GET_TURER_COUNT,
+    { fetchPolicy: "cache-first" }
+  );
+
+  // kjør queries når page/applied endres
+  useEffect(() => {
+    const safePage = Math.max(1, page);
+    const offset = (safePage - 1) * PAGE_SIZE;
+
+    loadTurer({
+      variables: {
+        sok: applied.q || undefined,
+        type: applied.type,
+        vanskelighet: applied.vanskelighet,
+        first: PAGE_SIZE,
+        offset,
+        sort: applied.sort,
+      },
+    });
+
+    loadCount({
+      variables: {
+        sok: applied.q || undefined,
+        type: applied.type,
+        vanskelighet: applied.vanskelighet,
+      },
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page, applied]);
+
+  // oppdater totalCount når den kommer inn
+  useEffect(() => {
+    if (countData?.turerCount != null) {
+      setTotalCount(countData.turerCount);
+    }
+  }, [countData]);
+
+  // shape turer -> TripCard props
+  const trips: Trip[] = useMemo(
+    () =>
+      (data?.turer ?? []).map((t: any) => ({
+        id: Number(t.id),
+        navn: t.navn,
+        turtype: (t.turtype ?? "ANNET").toString().toLowerCase(),
+        info: {
+          lengde: t.lengdeKm != null ? `${t.lengdeKm} km` : "–",
+          tid: t.tid != null ? t.tid : "–",
+          høydemeter: t.hoydemeter != null ? `${t.hoydemeter} hm` : "–",
+        },
+        vanskelighetsgrad: mapVanske(t.vanskelighetsgrad),
+        bilder: {
+          galleri: t.bilderGalleri ?? "",
+          sti: t.bilderSti ?? "",
+        },
+        isFavourite: Boolean(t.isFavourite),
+      })),
+    [data]
+  );
+
+  // utregn totalPages
+  const totalPages =
+    totalCount != null
+      ? Math.max(1, Math.ceil(totalCount / PAGE_SIZE))
+      : null;
+
+  // helper for neste side
+  function goNext() {
+    setPage((p) => {
+      if (totalPages) return Math.min(totalPages, p + 1);
+      return p + 1;
+    });
+  }
+
+  return {
+    // data
+    trips,
+    loading: loading || loadingCount,
+    error,
+    // paginering
+    page,
+    setPage,
+    totalPages,
+    goNext,
+    // filtre
+    applied,
+    setApplied,
+  };
+}
