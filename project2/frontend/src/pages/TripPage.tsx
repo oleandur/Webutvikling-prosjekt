@@ -9,6 +9,7 @@ import { useQuery } from "@apollo/client";
 import { GET_TUR } from "../graphql/queries";
 import { ME } from "../graphql/auth";
 import ReviewsSection from "../components/ReviewsSection";
+import { mapVanske } from "../utils/turUtils";
 import Footer from "../components/Footer";
 
 function cap(s: string): string {
@@ -31,14 +32,14 @@ function activityIcon(t: string): string {
   }
 }
 
-function mapVanske(v?: string): "lett" | "middels" | "vanskelig" {
-  switch (v) {
-    case "LETT": return "lett";
-    case "MODERAT": return "middels";
-    case "VANSKELIG": return "vanskelig";
-    default: return "middels";
-  }
-}
+// function mapVanske(v?: string): "lett" | "middels" | "vanskelig" {
+//   switch (v) {
+//     case "LETT": return "lett";
+//     case "MODERAT": return "middels";
+//     case "VANSKELIG": return "vanskelig";
+//     default: return "middels";
+//   }
+// }
 
 export default function TripPage() {
   const { id } = useParams();
