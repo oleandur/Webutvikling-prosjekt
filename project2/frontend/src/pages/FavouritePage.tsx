@@ -79,7 +79,7 @@ export default function FavouritePage() {
               }}
             >
               <p>Logg inn for å se dine favoritter fra databasen.</p>
-              <p><a className="knapp" href="/auth?mode=login">Logg inn</a></p>
+              <p><a className="knapp" href="/project2/auth">Logg inn</a></p>
             </article>
           </section>
         ) : error ? (

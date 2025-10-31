@@ -18,7 +18,8 @@
   margin-top: auto;
   margin-bottom: auto;
   border-radius: 0; 
-  max-width: 136.49999237%;
+  width: 100vw;        
+  max-width: 100vw;
   
 }
 
@@ -79,31 +80,32 @@
 
 .community-stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: clamp(1rem, 3vw, 3rem);
   max-width: 1120px;
-  margin: auto;
+  margin: 0 auto;
   text-align: center;
 }
 
 .community-stat-number {
-  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-size: clamp(2rem, 9vw, 4.5rem);
   font-weight: 900;
   color: #1b1b1b;
   margin: 0;
 }
 
 .community-stat-label {
-  font-size: 1.4rem;
+  font-size: clamp(1rem, 2.8vw, 1.4rem);
   font-weight: 600;
   margin: .25rem 0 .75rem;
   color: #1b1b1b;
 }
 
 .community-stat-text {
-  font-size: 1rem;
+  font-size: clamp(.95rem, 2.5vw, 1rem);
   color: #4d4d4d;
-  max-width: 300px;
+  max-width: 32ch;
   margin: 0 auto;
 }
+
 
