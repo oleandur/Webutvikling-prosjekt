@@ -8,6 +8,7 @@ Ut på tur! er en applikasjon som skal hjelpe deg med å finne interessante ture
 - [Fremtidig utvikling](#fremtidig-utvikling)
 - [Prosjektstruktur](#prosjektstruktur)
 - [Backend](#backend)
+- [oppsett av database](#oppsett-av-database)
 - [Arbeidsflyt](#arbeidsflyt)
 - [Bruk av KI](#bruk-av-ki) 
 
@@ -136,6 +137,14 @@ Her er hvilke data som blir lagt inn pr. element enn så lenge
   }
 ```
 
+## oppsett av database
+
+I databasen har vi disse tabeller
+- Favoritter
+- Tur
+- TurReview
+- bruker
+
 ## Arbeidsflyt:
 
 Vi har brukt issues, branching og pull requests for å organisere utviklingen. For standard på commit-meldinger, se [commitStyle.md](./commitStyle.md).
@@ -156,4 +165,4 @@ All bruk av KI er manuelt gjennomgått, tilpasset og kvalitetssikret av oss før
 
 ### Læring og refleksjon
 
-Bruken av KI har gitt oss en raskere læringskurve ved at vi kunne stille spørsmål underveis og få forklaringer som var lettere å forstå enn dokumentasjon alene. Bedre forståelse ved å sammenligne egne ideer med KI-forslag fikk vi innsikt i alternative løsninger. Vi opplevde KI som en læringspartner mer enn en snarvei. Verdien verktøyet ga oss var i det store og det hele ikke koden vi fikk ut, men diskusjonen og refleksjonen den trigget i gruppa. 
+Bruken av KI har gitt oss en raskere læringskurve ved at vi kunne stille spørsmål underveis og få forklaringer som var lettere å forstå enn dokumentasjon alene. Bedre forståelse ved å sammenligne egne ideer med KI-forslag fikk vi innsikt i alternative løsninger. Vi opplevde KI som en læringspartner mer enn en snarvei. Verdien verktøyet ga oss var i det store og det hele ikke koden vi fikk ut, men diskusjonen og refleksjonen den trigget i gruppa.  
