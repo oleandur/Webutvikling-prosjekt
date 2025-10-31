@@ -4,7 +4,7 @@ import "../styles/ActivitiesSection.css";
 
 import NavBar from "../components/NavBar";
 import ActivitiesSection from "../components/ActivitiesSection";
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 import { useNavigate, createSearchParams } from "react-router-dom";
 
 import { GET_SITE_STATS } from "../graphql/queries";
@@ -32,7 +32,7 @@ export default function HomePage() {
         >
           <div className="hero-overlay" />
           <div className="hero-inner">
-            <h1 id="hero-title">Finn din natur</h1>
+            <h1 id="hero-title">Finn din tur</h1>
             <p className="tagline">Finn turer i hele Norge</p>
 
             <form role="search" aria-label="Søk etter tur" className="searchbar hero-search"
@@ -58,11 +58,11 @@ export default function HomePage() {
 
       {/* ACTIVITIES */}
       <section className="container section">
-        <h2 className="section-title">Se etter aktivitet</h2>
+        <h2 className="section-title">Hva er din neste tur?</h2>
         <ActivitiesSection
           activities={[
             { key: "FOT", label: "Fottur" },
-            { key: "SYKKEL", label: "Terrengsykling" },
+            { key: "SYKKEL", label: "Sykkeltur" },
             { key: "SKI", label: "Skitur" },
             { key: "BREVANDRING", label: "Brevandring"}
           ]}
@@ -86,23 +86,23 @@ export default function HomePage() {
       <h3 className="community-stat-number">{stats.turer.toLocaleString("no-NO")}+</h3>
       <p className="community-stat-label">turer</p>
       <p className="community-stat-text">
-        Utforsk uforventet perler, tilogmed i din egen bakgård 
+        Utforsk vakre turer over hele landet
       </p>
     </article>
 
     <article className="community-stat">
       <h3 className="community-stat-number">{stats.brukere.toLocaleString("no-NO")}+</h3>
-      <p className="community-stat-label">forskjellige utforskere</p>
+      <p className="community-stat-label">brukere</p>
       <p className="community-stat-text">
-        Del dine turer og lær fra vårt globale samfunn
+        Del din turopplevelse og les andre sine erfaringer
       </p>
     </article>
 
     <article className="community-stat">
       <h3 className="community-stat-number">{stats.kilometer.toLocaleString("no-NO")}+</h3>
-      <p className="community-stat-label">logget kilometere</p>
+      <p className="community-stat-label">loggede kilometere</p>
       <p className="community-stat-text">
-        Naviger deg rundt og 
+        Naviger deg rundt og oppdag nye turer
       </p>
     </article>
 

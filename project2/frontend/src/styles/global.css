@@ -203,4 +203,16 @@ body{
   min-height:auto !important;
 }
 
-.section__title { letter-spacing: .2px; }
+.section__title { 
+  letter-spacing: .2px;
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+  color: var(--accent);
+  margin-bottom: 0.25rem; 
+} 
+
+.subtitle {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}

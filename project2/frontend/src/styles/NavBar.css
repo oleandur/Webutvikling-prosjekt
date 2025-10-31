@@ -22,23 +22,9 @@
   --nb-gap: 28px;
   --nb-maxw: 1200px;
   --nb-radius-outer: 999px;             
-  --nb-radius-inner: 12px;              
+  --nb-radius-inner: 12px;  
+              
 }
-
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --nb-fg: #e7e9ee;
-    --nb-muted: #a8b1c0;
-
-    --nb-pill-bg: #0f141b;
-    --nb-pill-border: rgba(255,255,255,.08);
-    --nb-pill-shadow: 0 6px 22px rgba(0,0,0,.5);
-
-    --nb-cta-bg: #0e5e79;
-    --nb-cta-bg-hover: #0c5269;
-    --nb-cta-fg: #eaf6fb;
-  }
-} */
 
 /* Ytre wrapper */
 .navbar {
@@ -46,7 +32,6 @@
   top: 0;
   z-index: 1000;
   background: var(--nb-bg);
-  backdrop-filter: saturate(140%) blur(6px);
   border-bottom: none;
   box-shadow: none;
   padding-block: 10px; 
