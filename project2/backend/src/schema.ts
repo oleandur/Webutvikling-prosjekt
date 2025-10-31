@@ -58,6 +58,12 @@ export const typeDefs = gql`
     count: Int!
     average: Float
   }
+  
+  type SiteStats {
+    turer: Int!
+    brukere: Int!
+    kilometer: Float! 
+  }
 
   type Query {
     # Hent én tur på id
@@ -81,7 +87,7 @@ export const typeDefs = gql`
 
     myFavouriteTrips(first: Int = 50, offset: Int = 0): [Tur!]!
     myFavourites(first: Int = 50, offset: Int = 0): [Favourite!]! # om dere også vil ha “rå” favoritter
-
+    myReviews(first: Int = 20, offset: Int = 0): [Review!]!
 
     turerCount(
       sok: String
@@ -89,6 +95,8 @@ export const typeDefs = gql`
       vanskelighet: Vanskelighet
       lokasjon: String
     ): Int!
+
+    siteStats: SiteStats!
   }
 
   type Mutation {
