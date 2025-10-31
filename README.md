@@ -14,29 +14,42 @@ Ut på tur! er en applikasjon som skal hjelpe deg med å finne interessante ture
 
 ## Kjøring av applikasjonen:
 
+Hvis du ønsker å kjøre applikasjonen lokalt og ikke i VM kan du følge disse stegene. 
+
 clone repoet lokalt
 
     cd project2
     cd frontend
     npm install
     npm run dev
-    
+
+Applikasjonen vil da kjøre frontend lokalt, mens backend fortsatt kjører på VM, og frontend kobler seg automatisk mot den.
+
+Hvis du vil at backend også skal være lokalt
+Oppdater .env til .env-example filen
+
+    cd backend
+    npm install
+    npm run dev
+
+Merk: Backend må ha tilgang til databasen på VM, og derfor må du være koblet til NTNUs nettverk eller bruke VPN.
 
 >åpne så prosjektet i http://localhost:5173/project2
 
 >lenke til VM: http://it2810-27.idi.ntnu.no/project2/
 
 ## Utvikling
+I denne innleveringen har vi laget en ny forside, og satt den gamle forsiden opp som en egen tur-side. Vi har implementert brukere og innlogging, som gjør at innloggede brukere kan favorisere turer og skrive anmeldelser. I tillegg har vi modulalisert deler av koden for å forbedre gjenbrukbarhet og vedlikeholdbarhet.
 
-I denne innlevering har vi implementert database med interaksjoner, lagt til TripPage, og utvidet datasettet.
-Vi har fått lagt til funksjonalitet til knappene som endrer hvilke datasett som skal bli vist, for eksempel så kan brukeren nå filtrere turene basert på type tur eller vanskelighetsgrad. Det store søkefeltet fungerer også ved at den viser turer som har blitt skrevet inn i søkefeltet. For at filter skal funke er brukeren enn så lenge tvunget til å trykke på søkeknappen i søkefeltet for at visnings listen skal bli oppdatert.
-Brukeren kan nå trykke på turene for å komme til en side som gir mer informasjon om turen. Ved å trykke på "Ut på tur!" i headeren eller "flere turer" knappen vil brukeren havne på starten av hovedsiden, hvis brukeren trykker på "<- Tilbake" knappen vil brukeren havne på samme sted brukeren hadde vært på hovedsiden.
+Videre har gruppen laget en footer som brukeren kan navigere gjennom nettsiden med. Vi har også implementert paginering slik at brukeren kan se alle tilgjengelige turer, og ikke bare de 20 første. Vi har laget en "Om"-side, samt en favorittside for innloggede brukere, hvor de kan se sine favoritter. Om-siden viser viktig informasjon om prosjektet.
 
-Videre har vi endret bildene, før så hadde vi lastet opp bilder som applikasjonen brukte nå har vi heller valgt å bruke URL'er for å få tak i bildene, alle bildene som blir nå brukt er hentet fra wikimedia. 
+Av mindre endringer har vi gjort justeringer på filtrering og søk ved å fjerne noen filtreringsmuligheter. Vi har også forbedret CSS-designet for å gi siden et enda bedre visuelt uttrykk.
 
 ## Fremtidig utvikling
 
- Tester kommer til å bli implementert slik at vi vet at både komponenter og applikasjonen i sin heltet virker som den skal.
+Til neste innlevering ønsker gruppen å jobbe videre med dynamisk filtrering, som kan redusere sjansen for “døde søk”.
+Jobbe videre med tilgjengelighet og bærekraftighet på nettsiden.
+Tester kommer til å bli implementert slik at vi vet at både komponenter og applikasjonen i sin heltet virker som den skal.
 
 ## Prosjektstruktur:
 
@@ -61,8 +74,8 @@ frontend/
             ReviewsSection.tsx
             TripCard.tsx
         data/
-            datamock.json  -> Kun for å illustrer
-            mock.tsx       -> Kun for å illustrer
+            datamock.json  -> Kun for å illustrere
+            mock.tsx       -> Kun for å illustrere
         graphql/
             auth.ts
             favourite.ts
@@ -73,7 +86,7 @@ frontend/
             useFilterState.ts
             useTurer.ts
         lib/
-            apolleClients.ts
+            apolloClients.ts
             favourites.ts
         pages/
             AboutPage.tsx
@@ -137,7 +150,7 @@ I dette prosjektet har vi brukt generativ KI, i form av CHATGPT, som et støttev
 - **Oppsett og installasjon**: Veiledning i oppstart og få hjelp til prosjektstruktur (Vite, React, TypeScript).  
 - **Kodeforslag:** Foreslag til boilerplate og eksempelkomponenter, som vi tilpasset og videreutviklet selv (komponenter).  
 - **Feilsøking:** Forklaringer på feilmeldinger og tips til hvordan vi kunne løse dem.
-- **Datasett:** brukte KI for å generere ~100 datasett til databasen. 
+- **modularisering:** Forklaringer og støtte for hvordan best modularisere store filer til mindre mer håndterbare filer.  
 
 All bruk av KI er manuelt gjennomgått, tilpasset og kvalitetssikret av oss før det ble tatt inn i prosjektet. Dette sikret at vi forstod hva som ble gjort, og at løsningen var korrekt, tilgjengelig og i tråd med kravene til prosjektet. 
 
