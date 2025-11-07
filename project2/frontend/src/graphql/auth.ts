@@ -18,4 +18,8 @@ export const LOGIN = gql`
 
 export const LOGOUT = gql`mutation { logout }`;
 
-export const ME = gql`query { me { id email displayName } }`;
+export const ME = gql`
+  query Me {
+    me { id email displayName }
+  }
+`;
