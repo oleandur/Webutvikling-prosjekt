@@ -1,37 +1,30 @@
 /* --- HERO --- */
-.hero {
+.hero { 
+  padding: 0;
+  margin: 0;
   overflow: visible;
+  max-width: none;
 }
 
 .hero-wrap {
   position: relative;
   height: clamp(320px, 45vw, 520px);
-  border-radius: var(--radius-xl);
   overflow: hidden;
   background-size: cover;
   background-position: center;
   box-shadow: var(--shadow-md);
+  
+  /* Mobile: contained with border radius */
+  border-radius: 16px;
+  margin: 0 1rem;
 }
 
-.hero-bleed {
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  margin-top: auto;
-  margin-bottom: auto;
-  border-radius: 0;
-  width: 100vw;
-  max-width: 100vw;
-}
 
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.35),
-    rgba(0, 0, 0, 0.15) 40%,
-    rgba(0, 0, 0, 0.35)
-  );
+.hero-overlay{
+  position:absolute; 
+  inset:0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.15) 40%, rgba(0,0,0,.35));
 }
 
 .hero-inner {
@@ -42,6 +35,10 @@
   gap: 0.9rem;
   padding: clamp(1rem, 4vw, 2rem);
   color: #fff;
+  
+  /* Center content on desktop */
+  max-width: 72rem;
+  margin: 0 auto;
 }
 
 .hero h1 {
@@ -49,22 +46,39 @@
   margin: 0;
   text-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
 }
-.hero .tagline {
+
+.hero .tagline{
   color: #fff;
   opacity: 0.95;
   font-size: clamp(1rem, 2vw, 1.1rem);
   margin: 0 0 0.5rem;
 }
 
-.hero-search .search-input {
-  background: #fff;
+.hero-search .search-input{ 
+  background:#fff; 
 }
-.hero-search .search-submit {
+
+.hero-search .search-submit{
   background: var(--brand);
   color: #fff;
 }
 
-/* .section{ margin: 2.25rem 0; } */
+/* Desktop: full bleed edge-to-edge */
+@media (min-width: 768px) {
+  .hero-wrap.hero-bleed {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    border-radius: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    box-shadow: none;
+  }
+}
+
 
 /* Tittel midtstilt og innenfor maks-bredde */
 .section-title {
@@ -77,12 +91,7 @@
   margin-top: 1rem;
 }
 
-/* Hvis du bruker en egen blokk rett under hero */
-.filters-block {
-  margin-top: 1rem;
-}
-
-/* .section .cards-list{ margin-top: .5rem; } */
+.filters-block{ margin-top: 1rem; }
 
 .community-stats-grid {
   display: grid;
@@ -113,3 +122,4 @@
   max-width: 32ch;
   margin: 0 auto;
 }
+
