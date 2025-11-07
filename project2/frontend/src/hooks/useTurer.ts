@@ -24,11 +24,15 @@ export type FiltersState = {
   sort: TurSort;
 };
 
-const PAGE_SIZE = 20;
+// const PAGE_SIZE = 20;
 
-export function useTurer(initialFilters: FiltersState) {
+export function useTurer(
+  initialFilters: FiltersState,
+  options?: { PAGE_SIZE?: number }
+) {
   const [page, setPage] = useState(1);
   const [applied, setApplied] = useState<FiltersState>(initialFilters);
+  const PAGE_SIZE = options?.PAGE_SIZE ?? 20;
 
   const [totalCount, setTotalCount] = useState<number | null>(null);
 
@@ -64,7 +68,11 @@ export function useTurer(initialFilters: FiltersState) {
       },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page, applied]);
+  }, [page, applied, PAGE_SIZE, loadTurer, loadCount]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [PAGE_SIZE]);
 
   // oppdater totalCount når den kommer inn
   useEffect(() => {
@@ -97,9 +105,7 @@ export function useTurer(initialFilters: FiltersState) {
 
   // utregn totalPages
   const totalPages =
-    totalCount != null
-      ? Math.max(1, Math.ceil(totalCount / PAGE_SIZE))
-      : null;
+    totalCount != null ? Math.max(1, Math.ceil(totalCount / PAGE_SIZE)) : null;
 
   // helper for neste side
   function goNext() {

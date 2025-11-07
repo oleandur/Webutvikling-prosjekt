@@ -9,6 +9,7 @@ import Filters from "../components/Filters";
 import { useFilterState } from "../hooks/useFilterState";
 import { useTurer } from "../hooks/useTurer";
 import Footer from "../components/Footer";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 
 export default function ListPage() {
   const filters = useFilterState("turfinder:filters");
@@ -24,6 +25,11 @@ export default function ListPage() {
     clearFilters,
   } = filters;
 
+  const isDesktop = useMediaQuery("(min-width: 1200px)");
+  const isTablet  = useMediaQuery("(min-width: 768px)");
+
+  const pageSize = isDesktop ? 20 : isTablet ? 15 : 10;
+
   const {
     trips,
     loading,
@@ -33,7 +39,7 @@ export default function ListPage() {
     setPage,
     goNext,
     setApplied,
-  } = useTurer(getActiveCombo());
+  } = useTurer(getActiveCombo(), { PAGE_SIZE: pageSize });
 
   function handleSearchSubmit(e: React.FormEvent) {
     e.preventDefault();
