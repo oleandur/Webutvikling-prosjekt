@@ -26,7 +26,7 @@ export default function HomePage() {
 
       <main>
         {/* HERO */}
-        <section className="hero container">
+        <section className="hero">
           <section
             className="hero-wrap hero-bleed"
             aria-labelledby="hero-title"
