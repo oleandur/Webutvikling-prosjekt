@@ -42,7 +42,8 @@ export default function AuthPage() {
     setFormError(null);
 
     if (!email.includes("@")) return setFormError("Ugyldig e-postadresse.");
-    if (password.length < 8) return setFormError("Passord må være minst 8 tegn.");
+    if (password.length < 8)
+      return setFormError("Passord må være minst 8 tegn.");
     if (mode === "register" && password !== confirm)
       return setFormError("Passordene er ikke like.");
 
@@ -51,7 +52,9 @@ export default function AuthPage() {
         await doLogin({ variables: { email, password } });
       } else {
         await doRegister({
-          variables: { input: { email, password, displayName: displayName || null } },
+          variables: {
+            input: { email, password, displayName: displayName || null },
+          },
         });
       }
       await refetchMe();
@@ -63,122 +66,143 @@ export default function AuthPage() {
 
   return (
     <>
-    <NavBar />
-    <main className="container_Auth" style={{ maxWidth: 560, marginTop: "2rem" }}>
-      <header style={{ marginBottom: "1rem" }}>
-        <h1 style={{ margin: 0 }}>{title}</h1>
-        <p style={{ color: "#666", marginTop: ".5rem" }}>
-          {mode === "login"
-            ? "Velkommen tilbake! Logg inn for å lagre og finne turer."
-            : "Lag en konto for å lagre favoritter og egne turer."}
-        </p>
-      </header>
+      <NavBar />
+      <main
+        className="container_Auth"
+        style={{ maxWidth: 560, marginTop: "2rem" }}
+      >
+        <header style={{ marginBottom: "1rem" }}>
+          <h1 style={{ margin: 0 }}>{title}</h1>
+          <p style={{ color: "#666", marginTop: ".5rem" }}>
+            {mode === "login"
+              ? "Velkommen tilbake! Logg inn for å lagre og finne turer."
+              : "Lag en konto for å lagre favoritter og egne turer."}
+          </p>
+        </header>
 
-      <form onSubmit={onSubmit} aria-describedby="form-help" noValidate>
-        <fieldset style={{ border: 0, padding: 0, margin: "0 0 1rem" }}>
-          <legend className="sr-only_Auth">E-post</legend>
-          <label htmlFor="email">E-post</label>
-          <input
-            id="email"
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            disabled={busy}
-          />
-        </fieldset>
-
-        {mode === "register" && (
+        <form onSubmit={onSubmit} aria-describedby="form-help" noValidate>
           <fieldset style={{ border: 0, padding: 0, margin: "0 0 1rem" }}>
-            <legend className="sr-only_Auth">Visningsnavn</legend>
-            <label htmlFor="displayName">
-              Visningsnavn <span style={{ color: "#888" }}>(valgfritt)</span>
-            </label>
+            <legend className="sr-only_Auth">E-post</legend>
+            <label htmlFor="email">E-post</label>
             <input
-              id="displayName"
-              type="text"
-              autoComplete="name"
-              value={displayName}
-              onChange={(e) => setDisplayName(e.target.value)}
+              id="email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               disabled={busy}
             />
           </fieldset>
-        )}
 
-        <fieldset style={{ border: 0, padding: 0, margin: "0 0 1rem" }}>
-          <legend className="sr-only_Auth">Passord</legend>
-          <label htmlFor="password">Passord</label>
-          <input
-            id="password"
-            type="password"
-            autoComplete={mode === "login" ? "current-password" : "new-password"}
-            required
-            minLength={8}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            disabled={busy}
-          />
-        </fieldset>
+          {mode === "register" && (
+            <fieldset style={{ border: 0, padding: 0, margin: "0 0 1rem" }}>
+              <legend className="sr-only_Auth">Visningsnavn</legend>
+              <label htmlFor="displayName">
+                Visningsnavn <span style={{ color: "#888" }}>(valgfritt)</span>
+              </label>
+              <input
+                id="displayName"
+                type="text"
+                autoComplete="name"
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                disabled={busy}
+              />
+            </fieldset>
+          )}
 
-        {mode === "register" && (
           <fieldset style={{ border: 0, padding: 0, margin: "0 0 1rem" }}>
-            <legend className="sr-only_Auth">Gjenta passord</legend>
-            <label htmlFor="confirm">Gjenta passord</label>
+            <legend className="sr-only_Auth">Passord</legend>
+            <label htmlFor="password">Passord</label>
             <input
-              id="confirm"
+              id="password"
               type="password"
-              autoComplete="new-password"
+              autoComplete={
+                mode === "login" ? "current-password" : "new-password"
+              }
               required
               minLength={8}
-              value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               disabled={busy}
             />
           </fieldset>
-        )}
 
-        {formError && (
-          <p role="alert" style={{ color: "#b00020", marginTop: "0.25rem" }}>
-            {formError}
+          {mode === "register" && (
+            <fieldset style={{ border: 0, padding: 0, margin: "0 0 1rem" }}>
+              <legend className="sr-only_Auth">Gjenta passord</legend>
+              <label htmlFor="confirm">Gjenta passord</label>
+              <input
+                id="confirm"
+                type="password"
+                autoComplete="new-password"
+                required
+                minLength={8}
+                value={confirm}
+                onChange={(e) => setConfirm(e.target.value)}
+                disabled={busy}
+              />
+            </fieldset>
+          )}
+
+          {formError && (
+            <p role="alert" style={{ color: "#b00020", marginTop: "0.25rem" }}>
+              {formError}
+            </p>
+          )}
+
+          {/* Handlingsknapper uten <div> */}
+          <menu
+            type="toolbar"
+            style={{
+              display: "flex",
+              gap: ".75rem",
+              padding: 0,
+              marginTop: "1rem",
+              listStyle: "none",
+            }}
+          >
+            <li>
+              <button className="chip_Auth" type="submit" disabled={busy}>
+                {busy ? "Sender..." : title}
+              </button>
+            </li>
+            <li>
+              <button
+                className="chip_Auth"
+                type="button"
+                onClick={() => {
+                  setMode((m) => (m === "login" ? "register" : "login"));
+                  setFormError(null);
+                }}
+                disabled={busy}
+                aria-label={
+                  mode === "login"
+                    ? "Bytt til registrering"
+                    : "Bytt til innlogging"
+                }
+              >
+                {mode === "login" ? "Opprett bruker" : "Har konto? Logg inn"}
+              </button>
+            </li>
+            <li>
+              <Link
+                to="/"
+                className="chip_Auth"
+                aria-label="Avbryt og gå til forsiden"
+              >
+                Avbryt
+              </Link>
+            </li>
+          </menu>
+
+          <p id="form-help" style={{ color: "#666", marginTop: "0.75rem" }}>
+            Passord lagres som sikker hash (ikke i klartekst).
           </p>
-        )}
-
-        {/* Handlingsknapper uten <div> */}
-        <menu type="toolbar" style={{ display: "flex", gap: ".75rem", padding: 0, marginTop: "1rem", listStyle: "none" }}>
-          <li>
-            <button className="chip_Auth" type="submit" disabled={busy}>
-              {busy ? "Sender..." : title}
-            </button>
-          </li>
-          <li>
-            <button
-              className="chip_Auth"
-              type="button"
-              onClick={() => {
-                setMode((m) => (m === "login" ? "register" : "login"));
-                setFormError(null);
-              }}
-              disabled={busy}
-              aria-label={mode === "login" ? "Bytt til registrering" : "Bytt til innlogging"}
-            >
-              {mode === "login" ? "Opprett bruker" : "Har konto? Logg inn"}
-            </button>
-          </li>
-          <li>
-            <Link to="/" className="chip_Auth" aria-label="Avbryt og gå til forsiden">
-              Avbryt
-            </Link>
-          </li>
-        </menu>
-
-        <p id="form-help" style={{ color: "#666", marginTop: "0.75rem" }}>
-          Passord lagres som sikker hash (ikke i klartekst).
-        </p>
-      </form>
-    </main>
-    <Footer/>
+        </form>
+      </main>
+      <Footer />
     </>
   );
 }
-

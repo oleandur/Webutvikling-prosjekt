@@ -34,7 +34,6 @@ export const GET_TURER = gql`
   }
 `;
 
-
 export const GET_TUR = gql`
   query GetTur($id: ID!) {
     tur(id: $id) {

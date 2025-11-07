@@ -15,18 +15,20 @@ import UserPage from "./pages/UserPage.tsx";
 import FavouritePage from "./pages/FavouritePage.tsx";
 import ListPage from "./pages/ListPage.tsx";
 
-
 const router = createBrowserRouter(
   [
     { path: "/", element: <HomePage />, errorElement: <ErrorPage /> },
     { path: "/user", element: <UserPage />, errorElement: <ErrorPage /> },
-    { path: "/auth", element: <AuthPage />, errorElement: <ErrorPage />},
+    { path: "/auth", element: <AuthPage />, errorElement: <ErrorPage /> },
     { path: "/tur/:id", element: <TripPage />, errorElement: <ErrorPage /> },
-    { path: "/favoritter", element: <FavouritePage />, errorElement: <ErrorPage />},
-    { path: "/om", element: <AboutPage />, errorElement: <ErrorPage />},
-    { path: "/liste", element: <ListPage />, errorElement: <ErrorPage />},
+    {
+      path: "/favoritter",
+      element: <FavouritePage />,
+      errorElement: <ErrorPage />,
+    },
+    { path: "/om", element: <AboutPage />, errorElement: <ErrorPage /> },
+    { path: "/liste", element: <ListPage />, errorElement: <ErrorPage /> },
     { path: "*", element: <ErrorPage statusCode={404} /> },
-    
   ],
   { basename: "/project2" }
 );

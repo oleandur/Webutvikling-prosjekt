@@ -97,11 +97,21 @@ export default function Filters({
                   setType((e.target.value || undefined) as TurType | undefined)
                 }
               >
-                <option value="" aria-label="Alle typer">Alle typer</option>
-                <option value="FOT"  aria-label="Fottur">Fottur</option>
-                <option value="SKI" aria-label="Skitur">Skitur</option>
-                <option value="SYKKEL" aria-label="Sykkeltur">Sykkeltur</option>
-                <option value="BREVANDRING" aria-label="Brevandring">Brevandring</option>
+                <option value="" aria-label="Alle typer">
+                  Alle typer
+                </option>
+                <option value="FOT" aria-label="Fottur">
+                  Fottur
+                </option>
+                <option value="SKI" aria-label="Skitur">
+                  Skitur
+                </option>
+                <option value="SYKKEL" aria-label="Sykkeltur">
+                  Sykkeltur
+                </option>
+                <option value="BREVANDRING" aria-label="Brevandring">
+                  Brevandring
+                </option>
               </select>
             </li>
             <li>

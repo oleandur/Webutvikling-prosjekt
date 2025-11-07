@@ -97,9 +97,7 @@ export function useTurer(initialFilters: FiltersState) {
 
   // utregn totalPages
   const totalPages =
-    totalCount != null
-      ? Math.max(1, Math.ceil(totalCount / PAGE_SIZE))
-      : null;
+    totalCount != null ? Math.max(1, Math.ceil(totalCount / PAGE_SIZE)) : null;
 
   // helper for neste side
   function goNext() {
