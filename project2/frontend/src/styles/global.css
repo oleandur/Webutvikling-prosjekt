@@ -29,6 +29,10 @@ html, body {
   background-size: cover;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 header, main, footer {
   background-color: transparent;
 }
@@ -40,6 +44,18 @@ body{
   line-height:1.55;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100%;
+
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
 }
 
 .sr-only{
@@ -48,10 +64,16 @@ body{
 }
 
 /* Sentral layout-container */
-.container{
-  max-width:72rem;
-  margin-inline:auto;
-  padding-inline:1rem;
+main {
+  padding: 1rem 0 2.5rem;
+  overflow-x: hidden; /* Add this */
+}
+
+.container {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+  width: 100%; /* Add this */
 }
 
 /* Header */
@@ -170,6 +192,7 @@ main{
   list-style:none; padding:0; margin:1rem 0 0;
   display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1rem;
   min-height:22rem; border-radius:1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr))
 }
 
 /* Footer */

@@ -44,8 +44,8 @@
   justify-content: space-between;
 
   height: auto;                  
-  max-width: var(--nb-maxw);
-  margin-inline: auto;
+  max-width: calc(100vw - 32px); /* Prevent overflow */
+  margin-inline: 16px; /* Add side padding */
 
   background: var(--nb-pill-bg);
   border: 1px solid var(--nb-pill-border);
@@ -182,7 +182,12 @@
 
 /* Ekstra små skjermer. la meny wrappe pent */
 @media (max-width: 520px) {
-  .navbar_container { flex-wrap: wrap; row-gap: 8px; }
+  .navbar_container { 
+    flex-wrap: wrap; 
+    row-gap: 8px;
+    padding: 10px 12px;
+    margin-inline: 12px; 
+ }
   .navbar_brand { order: 1; }
   .navbar_nav   { order: 3; width: 100%; }
   .navbar_actions { order: 2; margin-left: auto; }
