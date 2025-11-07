@@ -136,42 +136,6 @@ export default function Filters({
                 <option value="HOYDE_DESC">Høyde ↓</option>
               </select>
             </li>
-            <li>
-              <button
-                type="submit"
-                className="chip chip-primary"
-                aria-label="Bruk filtre"
-              >
-                Filtrer{" "}
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  aria-hidden="true"
-                >
-                  <circle
-                    cx="11"
-                    cy="11"
-                    r="7"
-                    strokeWidth="2"
-                    stroke="currentColor"
-                    fill="none"
-                  />
-                  <path
-                    d="M20 20l-3.5-3.5"
-                    strokeWidth="2"
-                    stroke="currentColor"
-                    fill="none"
-                  />
-                </svg>
-              </button>
-            </li>
-            <li>
-              {/* <button type="button" className="chip" onClick={onClear}>
-                Tøm
-              </button> */}
-            </li>
           </menu>
         </form>
         <button type="button" className="clear-btn" onClick={onClear}>
