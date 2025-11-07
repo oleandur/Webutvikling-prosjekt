@@ -8,7 +8,11 @@ export const REVIEWS_BY_TUR = gql`
       melding
       rating
       createdAt
-      user { id email displayName }
+      user {
+        id
+        email
+        displayName
+      }
     }
     turRating(turId: $turId) {
       turId
@@ -26,7 +30,11 @@ export const UPSERT_REVIEW = gql`
       melding
       rating
       createdAt
-      user { id email displayName }
+      user {
+        id
+        email
+        displayName
+      }
     }
   }
 `;

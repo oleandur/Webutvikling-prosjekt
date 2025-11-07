@@ -1,12 +1,12 @@
-import './App.css'
-import './styles/global.css'
+import "./App.css";
+import "./styles/global.css";
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import HomePage from './pages/HomePage'
-import TripPage from './pages/TripPage';
-import FavouritePage from './pages/FavouritePage';
+import HomePage from "./pages/HomePage";
+import TripPage from "./pages/TripPage";
+import FavouritePage from "./pages/FavouritePage";
 
-export default function App(){
+export default function App() {
   return (
     <BrowserRouter>
       <Routes>

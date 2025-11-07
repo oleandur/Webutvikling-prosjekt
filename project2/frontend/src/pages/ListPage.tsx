@@ -1,7 +1,7 @@
 import "../styles/global.css";
 import "../styles/HomePage.css";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import NavBar from "../components/NavBar";
 import TripCard from "../components/TripCard";
 import Pagination from "../components/Pagination";
@@ -41,6 +41,19 @@ export default function ListPage() {
     setApplied,
   } = useTurer(getActiveCombo(), { PAGE_SIZE: pageSize });
 
+  useEffect(() => {
+    const nextApplied = {
+      q: q || "",
+      type,
+      vanskelighet,
+      sort,
+    };
+    setPage(1);
+    setApplied(nextApplied);
+    
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [type, vanskelighet, sort]);
+
   function handleSearchSubmit(e: React.FormEvent) {
     e.preventDefault();
     setPage(1);
@@ -60,7 +73,6 @@ export default function ListPage() {
   function handleFilterSubmit(e: React.FormEvent) {
     e.preventDefault();
     setPage(1);
-
 
     activateFiltersOnly();
 
@@ -91,10 +103,10 @@ export default function ListPage() {
       <NavBar />
 
       <header className="container">
-        <h1 className="section__title" style={{marginTop: "1rem"}}>Turer</h1>
-            <p className="subtitle">
-              Søk og filtrer blant alle våre turer!
-            </p>
+        <h1 className="section__title" style={{ marginTop: "1rem" }}>
+          Turer
+        </h1>
+        <p className="subtitle">Søk og filtrer blant alle våre turer!</p>
       </header>
 
       <main id="main" className="container">
@@ -132,7 +144,7 @@ export default function ListPage() {
         </section>
       </main>
 
-        <Footer/>
-        </>
-    );
+      <Footer />
+    </>
+  );
 }

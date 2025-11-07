@@ -48,18 +48,20 @@ export function useFilterState(storageKey = "turfinder:filters") {
   });
 
   useEffect(() => {
-  const qUrl = searchParams.get("q") ?? "";
-  const typeUrl = (searchParams.get("type")?.toUpperCase() ?? "") as TurType | "";
+    const qUrl = searchParams.get("q") ?? "";
+    const typeUrl = (searchParams.get("type")?.toUpperCase() ?? "") as
+      | TurType
+      | "";
 
-  setQ(qUrl);
-  setType((typeUrl || undefined) as TurType | undefined);
+    setQ(qUrl);
+    setType((typeUrl || undefined) as TurType | undefined);
 
-  setActiveFilters(prev => ({
-    ...prev,
-    q: qUrl,
-    type: (typeUrl || undefined) as TurType | undefined,
-  }));
-}, [searchParams]);
+    setActiveFilters((prev) => ({
+      ...prev,
+      q: qUrl,
+      type: (typeUrl || undefined) as TurType | undefined,
+    }));
+  }, [searchParams]);
 
   useEffect(() => {
     const toSave = {

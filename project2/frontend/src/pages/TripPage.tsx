@@ -17,18 +17,26 @@ function cap(s: string): string {
 }
 function activityLabel(t: string): string {
   switch (t) {
-    case "fot": return "Fottur";
-    case "ski": return "Skitur";
-    case "sykkel": return "Sykkeltur";
-    default: return cap(t);
+    case "fot":
+      return "Fottur";
+    case "ski":
+      return "Skitur";
+    case "sykkel":
+      return "Sykkeltur";
+    default:
+      return cap(t);
   }
 }
 function activityIcon(t: string): string {
   switch (t) {
-    case "fot": return "🥾";
-    case "ski": return "🎿";
-    case "sykkel": return "🚴";
-    default: return "🧭";
+    case "fot":
+      return "🥾";
+    case "ski":
+      return "🎿";
+    case "sykkel":
+      return "🚴";
+    default:
+      return "🧭";
   }
 }
 
@@ -54,7 +62,6 @@ export default function TripPage() {
     fetchPolicy: "cache-and-network",
   });
 
-
   const trip: Trip | undefined = useMemo(() => {
     const t = data?.tur;
     if (!t) return undefined;
@@ -62,7 +69,7 @@ export default function TripPage() {
       id: Number(t.id),
       navn: t.navn,
       lokasjon: t.lokasjon ?? "",
-      turtype: (t.turtype ?? "ANNET").toString().toLowerCase(), 
+      turtype: (t.turtype ?? "ANNET").toString().toLowerCase(),
       info: {
         lengde: t.lengdeKm != null ? `${t.lengdeKm} km` : "–",
         tid: t.tid ?? "–",
@@ -78,7 +85,9 @@ export default function TripPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = trip ? `${trip.navn} – Turfinder` : "Tur ikke funnet – Turfinder";
+    document.title = trip
+      ? `${trip.navn} – Turfinder`
+      : "Tur ikke funnet – Turfinder";
   }, [trip]);
 
   if (loading) {
@@ -99,7 +108,11 @@ export default function TripPage() {
         <main id="main" className="container">
           <h1>Kunne ikke laste turen</h1>
           <p>{String(error.message)}</p>
-          <p><button className="knapp" onClick={() => navigate(-1)}>← Tilbake</button></p>
+          <p>
+            <button className="knapp" onClick={() => navigate(-1)}>
+              ← Tilbake
+            </button>
+          </p>
         </main>
       </>
     );
@@ -112,13 +125,21 @@ export default function TripPage() {
         <main id="main" className="container">
           <nav aria-label="Brødsmuler" className="breadcrumbs">
             <ol>
-              <li><Link to="/">Forside</Link></li>
+              <li>
+                <Link to="/">Forside</Link>
+              </li>
               <li aria-current="page">Ukjent tur</li>
             </ol>
           </nav>
           <h1>Fant ikke turen</h1>
-          <p>Beklager, turen med id <code>{id}</code> finnes ikke.</p>
-          <p><Link className="link" to="/">Tilbake til forsiden</Link></p>
+          <p>
+            Beklager, turen med id <code>{id}</code> finnes ikke.
+          </p>
+          <p>
+            <Link className="link" to="/">
+              Tilbake til forsiden
+            </Link>
+          </p>
         </main>
       </>
     );
@@ -162,8 +183,9 @@ export default function TripPage() {
           <section className="hovedinnhold" aria-labelledby="seksjon-om-turen">
             <h2 id="seksjon-om-turen">Om turen</h2>
             <p>
-              Dette er en {activityLabel(turtype).toLowerCase()} i {cap(lokasjon ?? "")}.
-              Vurder vær og føre før avgang, og ta med nødvendig utstyr for sikker ferdsel.
+              Dette er en {activityLabel(turtype).toLowerCase()} i{" "}
+              {cap(lokasjon ?? "")}. Vurder vær og føre før avgang, og ta med
+              nødvendig utstyr for sikker ferdsel.
             </p>
 
             <nav aria-label="Sekundær navigasjon" className="bunnnav">
@@ -179,7 +201,9 @@ export default function TripPage() {
                   </button>
                 </li>
                 <li>
-                  <Link to="/liste" className="knapp sekundar">Flere turer</Link>
+                  <Link to="/liste" className="knapp sekundar">
+                    Flere turer
+                  </Link>
                 </li>
               </ul>
             </nav>
@@ -190,7 +214,9 @@ export default function TripPage() {
             <h2 id="fakta-tittel">Fakta</h2>
             <dl className="fakta-liste">
               <dt>Type</dt>
-              <dd>{activityIcon(turtype)} {activityLabel(turtype)}</dd>
+              <dd>
+                {activityIcon(turtype)} {activityLabel(turtype)}
+              </dd>
 
               <dt>Vanskelighet</dt>
               <dd>{vanskelighetEtikett}</dd>
@@ -199,7 +225,9 @@ export default function TripPage() {
               <dd>{lengde}</dd>
 
               <dt>Tid</dt>
-              <dd><time aria-label={`Varighet ${tid}`}>{tid}</time></dd>
+              <dd>
+                <time aria-label={`Varighet ${tid}`}>{tid}</time>
+              </dd>
 
               {høydemeter && (
                 <>
@@ -216,7 +244,7 @@ export default function TripPage() {
         </article>
       </main>
 
-      <Footer/>
+      <Footer />
     </>
   );
 }
