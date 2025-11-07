@@ -28,21 +28,43 @@ export default function Pagination({
       aria-label="Side-navigasjon for søkeresultater"
       aria-busy={isLoading || undefined}
     >
-      <button className="page-btn" onClick={onFirst} disabled={isLoading || atFirst} aria-label="Første side">
+      <button
+        className="page-btn"
+        onClick={onFirst}
+        disabled={isLoading || atFirst}
+        aria-label="Første side"
+      >
         « Første
       </button>
-      <button className="page-btn" onClick={onPrev} disabled={isLoading || atFirst} aria-label="Forrige side">
+      <button
+        className="page-btn"
+        onClick={onPrev}
+        disabled={isLoading || atFirst}
+        aria-label="Forrige side"
+      >
         ← Forrige
       </button>
 
       <span className="page-status" aria-live="polite">
-        {totalPages != null ? `Side ${currentPage} av ${totalPages}` : `Side ${currentPage}`}
+        {totalPages != null
+          ? `Side ${currentPage} av ${totalPages}`
+          : `Side ${currentPage}`}
       </span>
 
-      <button className="page-btn" onClick={onNext} disabled={isLoading || atLast} aria-label="Neste side">
+      <button
+        className="page-btn"
+        onClick={onNext}
+        disabled={isLoading || atLast}
+        aria-label="Neste side"
+      >
         Neste →
       </button>
-      <button className="page-btn" onClick={onLast} disabled={isLoading || atLast} aria-label="Siste side">
+      <button
+        className="page-btn"
+        onClick={onLast}
+        disabled={isLoading || atLast}
+        aria-label="Siste side"
+      >
         Siste »
       </button>
     </nav>

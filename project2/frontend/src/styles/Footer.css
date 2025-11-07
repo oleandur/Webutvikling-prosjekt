@@ -149,7 +149,9 @@ footer section ul {
   padding: 0.6rem 1.2rem;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1 ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1 ease;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
@@ -192,23 +194,5 @@ footer section ul {
   .footer-links {
     grid-template-columns: 1fr;
     justify-content: start;
-  }
-
-  .scroll-top-btn {
-    width: 100%;
-    margin-top: 0.5rem;
-  }
-}
-
-/* Desktop: Always show content */
-@media (min-width: 641px) {
-  .footer-heading {
-    cursor: default;
-    pointer-events: none;
-  }
-
-  .footer-content {
-    max-height: none !important;
-    opacity: 1 !important;
   }
 }

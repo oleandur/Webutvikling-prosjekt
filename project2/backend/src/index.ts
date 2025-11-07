@@ -9,7 +9,6 @@ import jwt from "jsonwebtoken";
 import { typeDefs } from "./schema.js";
 import { resolvers } from "./resolvers.js";
 
-
 const PORT = Number(process.env.PORT ?? 3001);
 const JWT_SECRET = process.env.JWT_SECRET || "dev-secret";
 const COOKIE_NAME = process.env.COOKIE_NAME || "turapp_jwt";
@@ -20,7 +19,6 @@ type Ctx = {
   setAuthCookie: (t: string) => void;
   clearAuthCookie: () => void;
 };
-
 
 async function main() {
   const server = new ApolloServer<Ctx>({ typeDefs, resolvers });
@@ -38,7 +36,9 @@ async function main() {
         const token = (req as any).cookies?.[COOKIE_NAME];
         let userId: string | null = null;
         if (token) {
-          try { userId = (jwt.verify(token, JWT_SECRET) as any).uid; } catch {}
+          try {
+            userId = (jwt.verify(token, JWT_SECRET) as any).uid;
+          } catch {}
         }
         return {
           userId,

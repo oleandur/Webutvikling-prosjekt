@@ -12,7 +12,11 @@ type FavMap = Record<number, Trip>;
 
 function safeParse(json: string | null): unknown {
   if (!json) return {};
-  try { return JSON.parse(json); } catch { return {}; }
+  try {
+    return JSON.parse(json);
+  } catch {
+    return {};
+  }
 }
 
 function coerceId(v: unknown): number | null {
@@ -45,7 +49,8 @@ function normaliseTrip(t: any): Trip | null {
     return "middels";
   })();
 
-  const bilderGalleri = (t as any).bilderGalleri ?? (t as any).bilder?.galleri ?? "";
+  const bilderGalleri =
+    (t as any).bilderGalleri ?? (t as any).bilder?.galleri ?? "";
   const bilderSti = (t as any).bilderSti ?? (t as any).bilder?.sti ?? "";
 
   const trip: Trip = {
@@ -54,9 +59,15 @@ function normaliseTrip(t: any): Trip | null {
     lokasjon: lokasjon || "",
     turtype: turtype.toLowerCase(),
     info: {
-      lengde: typeof lengdeKm === "number" ? `${lengdeKm} km` : (t.info?.lengde ?? "–"),
-      tid: tid ?? (t.info?.tid ?? "–"),
-      høydemeter: typeof hoydemeter === "number" ? `${hoydemeter} hm` : (t.info?.høydemeter ?? "–"),
+      lengde:
+        typeof lengdeKm === "number"
+          ? `${lengdeKm} km`
+          : (t.info?.lengde ?? "–"),
+      tid: tid ?? t.info?.tid ?? "–",
+      høydemeter:
+        typeof hoydemeter === "number"
+          ? `${hoydemeter} hm`
+          : (t.info?.høydemeter ?? "–"),
     },
     vanskelighetsgrad,
     bilder: {
@@ -65,7 +76,10 @@ function normaliseTrip(t: any): Trip | null {
     },
     // Hvis noen har lagret isFavorite/i sFavourite i objektet tidligere, behold det – men det brukes ikke som
     // kilde til sannhet lokalt uansett.
-    isFavourite: typeof (t as any).isFavourite === "boolean" ? (t as any).isFavourite : undefined,
+    isFavourite:
+      typeof (t as any).isFavourite === "boolean"
+        ? (t as any).isFavourite
+        : undefined,
   };
 
   return trip;

@@ -29,8 +29,7 @@ type TripCardProps = {
   trip: Trip;
 };
 
-export default function TripCard({ trip }: 
-  TripCardProps) {
+export default function TripCard({ trip }: TripCardProps) {
   const {
     id,
     navn = "",
@@ -95,22 +94,32 @@ export default function TripCard({ trip }:
 
             <ul className="turkort_meta" aria-label="Turinfo">
               <li className="turkort_metaItem" title={difficultyLabel}>
-                <span className="turkort_metaIcon" aria-hidden="true">{difficultyIcon}</span>
+                <span className="turkort_metaIcon" aria-hidden="true">
+                  {difficultyIcon}
+                </span>
                 <span className="turkort_metaText">
                   {`${difficultyLabel} tur`}
                 </span>
               </li>
               <li className="turkort_metaItem" title={`Tid ${tid}`}>
-                <span className="turkort_metaIcon" aria-hidden="true">⏱️</span>
+                <span className="turkort_metaIcon" aria-hidden="true">
+                  ⏱️
+                </span>
                 <span className="turkort_metaText">{tid}</span>
               </li>
               <li className="turkort_metaItem" title={`Lengde ${lengde}`}>
-                <span className="turkort_metaIcon" aria-hidden="true">📏</span>
+                <span className="turkort_metaIcon" aria-hidden="true">
+                  📏
+                </span>
                 <span className="turkort_metaText">{lengde}</span>
               </li>
               <li className="turkort_metaItem" title={`Turtype: ${turtype}`}>
-                <span className="turkort_metaIcon" aria-hidden="true">{activityIcon}</span>
-                <span className="turkort_metaText">{labelForActivity(turtype)}</span>
+                <span className="turkort_metaIcon" aria-hidden="true">
+                  {activityIcon}
+                </span>
+                <span className="turkort_metaText">
+                  {labelForActivity(turtype)}
+                </span>
               </li>
             </ul>
           </section>
@@ -126,17 +135,25 @@ function capitalize(s: string) {
 }
 function labelForActivity(t: string) {
   switch (t) {
-    case "fot": return "Fottur";
-    case "ski": return "Skitur";
-    case "sykkel": return "Sykkeltur";
-    default: return capitalize(t);
+    case "fot":
+      return "Fottur";
+    case "ski":
+      return "Skitur";
+    case "sykkel":
+      return "Sykkeltur";
+    default:
+      return capitalize(t);
   }
 }
 function getActivityIcon(t: string) {
   switch (t) {
-    case "fot": return "🥾";
-    case "ski": return "🎿";
-    case "sykkel": return "🚴";
-    default: return "🧭";
+    case "fot":
+      return "🥾";
+    case "ski":
+      return "🎿";
+    case "sykkel":
+      return "🚴";
+    default:
+      return "🧭";
   }
 }
