@@ -119,3 +119,8 @@
 .turkort{ border:1px solid #eef2f7; border-radius: 20px; box-shadow: var(--shadow); }
 .turkort:hover{ box-shadow: 0 16px 36px rgba(2,6,23,.12); }
 .turkort_bilde{ filter: saturate(1.03); }
+
+
+body.dark-mode .cards-list_item{
+  background: #3A3A3A;
+}
