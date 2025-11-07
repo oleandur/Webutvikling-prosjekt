@@ -1,32 +1,29 @@
-footer{
-    background-color: #eaf3ff;
-    margin-left: 0px;
-    margin-right: 0px;
-    margin-top: auto;
+footer {
+  background-color: #eaf3ff;
+  margin-left: 0px;
+  margin-right: 0px;
+  margin-top: auto;
 }
 
-#root{
-  /* Use CSS Grid for a robust sticky-footer layout that doesn't interfere with hero */
+#root {
   min-height: 100svh;
   display: grid;
-  grid-template-rows: auto 1fr auto; /* header / main (fills) / footer */
+  grid-template-rows: auto 1fr auto;
 }
 
-/* Let main take remaining space so footer sits at the bottom */
-main{
+main {
   flex: 1 0 auto;
 }
-/* Full-bleed footer background */
-/* No-div full-bleed background: paint background via pseudo-element */
+
 .app-footer {
   position: relative;
   text-align: initial;
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start; 
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1rem 2rem;
-  padding-block: 1rem; 
+  padding-block: 1rem;
   background-color: #eaf3ff;
 }
 
@@ -37,27 +34,56 @@ main{
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 100vw;           /* full viewport width */
-  transform: translateX(-50%); /* center it behind the container */
-  background: inherit; /* same color as footer element */
+  width: 100vw;
+  transform: translateX(-50%);
+  background: inherit;
   border-top: 1px solid var(--border);
 }
 
-footer section ul{
-    list-style-type: none;
+footer section ul {
+  list-style-type: none;
 }
 
-.app-footer > section {
-  flex: 1 1 220px; 
+.footer-section {
+  flex: 1 1 220px;
   min-width: 200px;
-  display: flex;           
-  flex-direction: column;  
+  display: flex;
+  flex-direction: column;
 }
 
-.app-footer h3 {
-  margin: 0 0 0.5rem;
+/* Footer heading button (for accordion) */
+.footer-heading {
+  all: unset;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+  padding: 0.5rem 0;
+  border: none;
+  background: none;
+}
+
+.footer-heading h3 {
+  margin: 0;
   font-size: 1rem;
   line-height: 1.25;
+}
+
+/* Chevron icon */
+.chevron {
+  transition: transform 0.2s ease;
+  color: var(--accent);
+  display: none; /* Hidden on desktop */
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+}
+
+/* Footer content */
+.footer-content {
+  overflow: hidden;
 }
 
 .footer-links {
@@ -71,18 +97,23 @@ footer section ul{
   align-items: center;
 }
 
-.footer-links li:nth-child(4) { grid-column: 1; }
-.footer-links li:nth-child(5) { grid-column: 2; }
+.footer-links li:nth-child(4) {
+  grid-column: 1;
+}
+.footer-links li:nth-child(5) {
+  grid-column: 2;
+}
 
 .footer-link {
   display: inline-flex;
-  align-items:flex-start;
+  align-items: flex-start;
   gap: 0.5rem;
   text-decoration: none;
   color: var(--accent-700);
-  padding: 0.35rem 0.5rem; 
+  padding: 0.35rem 0.5rem;
   border-radius: 8px;
-  transition: color 0.15s ease, background-color 0.15s ease, transform 0.06s ease;
+  transition: color 0.15s ease, background-color 0.15s ease,
+    transform 0.06s ease;
 }
 
 .footer-link:hover {
@@ -108,7 +139,7 @@ footer section ul{
   color: var(--muted);
 }
 
-.scroll-top-btn{
+.scroll-top-btn {
   margin-top: 1rem;
   align-self: center;
   background-color: var(--accent);
@@ -122,17 +153,62 @@ footer section ul{
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
-.scroll-top-btn:hover{
+.scroll-top-btn:hover {
   background-color: var(--accent-700);
 }
 
-.scroll-top-btn:active{
+.scroll-top-btn:active {
   transform: translateY(1px);
 }
 
-@media (max-width:640px) {
+/* Mobile: Accordion behavior */
+@media (max-width: 640px) {
+  .footer-section {
+    flex: 1 1 100%;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+  }
+
+  .footer-heading {
+    cursor: pointer;
+  }
+
+  .chevron {
+    display: block; /* Show chevron on mobile */
+  }
+
+  .footer-content {
+    max-height: 0;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+  }
+
+  .footer-content.open {
+    max-height: 500px;
+    opacity: 1;
+    padding-top: 0.5rem;
+  }
+
   .footer-links {
     grid-template-columns: 1fr;
     justify-content: start;
+  }
+
+  .scroll-top-btn {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Desktop: Always show content */
+@media (min-width: 641px) {
+  .footer-heading {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .footer-content {
+    max-height: none !important;
+    opacity: 1 !important;
   }
 }
