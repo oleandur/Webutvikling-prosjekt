@@ -332,3 +332,22 @@ menu.knapperad {
     min-height: 100px;
   }
 }
+
+.reviews_starButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.8rem;
+  line-height: 1;
+  padding: 0 .2rem;
+}
+
+.reviews_starButton[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.reviews_star {
+  color: gold;
+  font-size: 2rem;
+}
