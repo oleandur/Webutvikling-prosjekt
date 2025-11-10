@@ -132,3 +132,11 @@
   opacity: 0.7;
   cursor: not-allowed;
 }
+
+body.dark-mode .review_card{
+  background: #3A3A3A;
+}
+
+body.dark-mode .review_stars{
+  color: #f2b01e;
+}

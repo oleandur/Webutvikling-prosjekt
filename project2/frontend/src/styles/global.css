@@ -229,12 +229,7 @@ h3{
     box-shadow 0.15s ease,
     background 0.2s ease;
 }
-.chip:hover {
-  background: linear-gradient(180deg, #ffffff, #eaf3ff);
-  box-shadow:
-    0 2px 8px rgba(11, 81, 104, 0.12),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.8);
-}
+
 .chip:active {
   transform: scale(0.98);
 }
@@ -426,6 +421,10 @@ body.dark-mode hr{
   background: #3A3A3A;
 }
 
-body.dark-mode h3{
+body.dark-mode h3, body.dark-mode select.chip{
   color: #ffffff;
+}
+
+body.dark-mode select.chip{
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
 }
