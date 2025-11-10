@@ -42,3 +42,33 @@
     border-color: #232833;
   }
 }
+
+/* Skjul tekst på små skjermer */
+@media (max-width: 600px) {
+  .page-btn.first,
+  .page-btn.prev,
+  .page-btn.next,
+  .page-btn.last {
+    font-size: 0.9rem;
+    padding: 0.30rem;
+    position: relative;
+    color: transparent; /* skjul tekst */
+  }
+
+  /* Fjern teksten og vis bare symbolene */
+  .page-btn.first::before { content: "«"; }
+  .page-btn.prev::before { content: "←"; }
+  .page-btn.next::after { content: "→"; }
+  .page-btn.last::after { content: "»"; }
+
+  .page-btn.first::before,
+  .page-btn.prev::before,
+  .page-btn.next::after,
+  .page-btn.last::after {
+    color: #e8ecf2;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
