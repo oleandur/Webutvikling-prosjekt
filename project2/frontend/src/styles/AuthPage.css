@@ -22,44 +22,60 @@ main.container_Auth > header h1 {
   background: var(--panel, #fafafa);
 }
 
+.container_Auth {
+  background: var(--panel, #fafafa);
+}
+
 .chip_Auth{
   display: inline-grid;
-  padding: .7rem .9rem;
-  font-size: .95rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  color:var(--accent);
-  border:1px solid var(--accent-soft-border);
+  color: var(--accent);
+  border: 1px solid var(--accent-soft-border);
   border-radius: 999px;
   cursor: pointer;
-  transition: background-color .15s, color .15s;
-  background:var(--accent-soft);
-  box-shadow:0 1px 2px rgba(2,6,23,.04), 0 10px 20px rgba(2,6,23,.08);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+  background: var(--accent-soft);
+  box-shadow:
+    0 1px 2px rgba(2, 6, 23, 0.04),
+    0 10px 20px rgba(2, 6, 23, 0.08);
 
-  --accent:#0b5168;
-  --accent-700:#093f51;
-  --accent-soft:#eaf3ff;
-  --accent-soft-border:#cfe0ff;
+  --accent: #0b5168;
+  --accent-700: #093f51;
+  --accent-soft: #eaf3ff;
+  --accent-soft-border: #cfe0ff;
 }
-.chip_Auth:hover{ filter:brightness(.98); }
-.chip_Auth:active{ transform: translateY(1px) scale(.98); }
+.chip_Auth:hover {
+  filter: brightness(0.98);
+}
+.chip_Auth:active {
+  transform: translateY(1px) scale(0.98);
+}
 
 main.container_Auth > header p {
-  color: #667085 !important; 
-  margin: .5rem 0 0 0 !important;
+  color: #667085 !important;
+  margin: 0.5rem 0 0 0 !important;
   font-size: 1rem;
 }
 
 .sr-only_Auth {
   position: absolute !important;
-  width: 1px; height: 1px;
-  padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0,0,0,0);
-  white-space: nowrap; border: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 form fieldset {
   display: grid;
-  gap: .5rem;
+  gap: 0.5rem;
 }
 
 form label {
@@ -70,7 +86,7 @@ form label {
 form label span {
   color: #98a2b3 !important;
   font-weight: 400;
-  font-size: .9rem;
+  font-size: 0.9rem;
 }
 
 form input[type="email"],
@@ -78,12 +94,14 @@ form input[type="text"],
 form input[type="password"] {
   width: 100%;
   font-size: 1rem;
-  padding: .9rem 1rem;
+  padding: 0.9rem 1rem;
   border-radius: 10px;
   border: 1px solid #e5e7eb;
   background: #fff;
   outline: none;
-  transition: box-shadow .15s, border-color .15s;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
 }
 
 form input::placeholder {
@@ -92,16 +110,16 @@ form input::placeholder {
 
 form input:focus {
   border-color: #2563eb;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, .15);
-} 
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
 
 menu[type="toolbar"] {
-  display: flex !important;      /* overstyr inline */
-  gap: .75rem !important;
+  display: flex !important; /* overstyr inline */
+  gap: 0.75rem !important;
   padding: 0 !important;
   margin-top: 1rem !important;
   list-style: none !important;
-} 
+}
 
 menu[type="toolbar"] li:nth-child(2) .chip,
 menu[type="toolbar"] li:nth-child(3) .chip {
@@ -110,16 +128,16 @@ menu[type="toolbar"] li:nth-child(3) .chip {
 }
 
 form [role="alert"] {
-  color: #b00020 !important;   /* overstyr inline */
-  margin-top: .25rem !important;
-  font-size: .95rem;
+  color: #b00020 !important; /* overstyr inline */
+  margin-top: 0.25rem !important;
+  font-size: 0.95rem;
 }
 
 #form-help {
-  color: #667085 !important;   /* overstyr inline #666 */
-  margin-top: .75rem !important;
+  color: #667085 !important; /* overstyr inline #666 */
+  margin-top: 0.75rem !important;
   text-align: left;
-  font-size: .95rem;
+  font-size: 0.95rem;
 }
 
 @media (max-width: 420px) {
@@ -128,7 +146,7 @@ form [role="alert"] {
     border-radius: 12px;
   }
   .chip {
-    padding: .7rem .9rem;
+    padding: 0.7rem 0.9rem;
   }
 }
 

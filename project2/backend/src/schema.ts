@@ -1,7 +1,6 @@
 import { gql } from "graphql-tag";
 import { pool } from "./db.js";
 
-
 import argon2 from "argon2";
 import jwt from "jsonwebtoken";
 /**
@@ -14,9 +13,26 @@ import jwt from "jsonwebtoken";
 
 export const typeDefs = gql`
   # NB: GraphQL enum-navn må være ASCII og UPPERCASE
-  enum TurType { FOT SKI SYKKEL BREVANDRING ANNET }
-  enum Vanskelighet { LETT MODERAT VANSKELIG }
-  enum TurSort { LENGDE_ASC LENGDE_DESC HOYDE_ASC HOYDE_DESC NAVN_ASC NAVN_DESC }
+  enum TurType {
+    FOT
+    SKI
+    SYKKEL
+    BREVANDRING
+    ANNET
+  }
+  enum Vanskelighet {
+    LETT
+    MODERAT
+    VANSKELIG
+  }
+  enum TurSort {
+    LENGDE_ASC
+    LENGDE_DESC
+    HOYDE_ASC
+    HOYDE_DESC
+    NAVN_ASC
+    NAVN_DESC
+  }
 
   type Tur {
     id: ID!
@@ -29,21 +45,29 @@ export const typeDefs = gql`
     vanskelighetsgrad: Vanskelighet!
     bilderSti: String
     bilderGalleri: String
-    isFavourite: Boolean! 
+    isFavourite: Boolean!
   }
 
-  
-    
   type Favourite {
     turId: Int!
     addedAt: String!
   }
-  
-  type User { id: ID!, email: String!, displayName: String, createdAt: String! }
-  input RegisterInput { email: String!, password: String!, displayName: String }
-  type AuthPayload { user: User! }
 
-  
+  type User {
+    id: ID!
+    email: String!
+    displayName: String
+    createdAt: String!
+  }
+  input RegisterInput {
+    email: String!
+    password: String!
+    displayName: String
+  }
+  type AuthPayload {
+    user: User!
+  }
+
   type Review {
     id: ID!
     turId: Int!
@@ -58,11 +82,11 @@ export const typeDefs = gql`
     count: Int!
     average: Float
   }
-  
+
   type SiteStats {
     turer: Int!
     brukere: Int!
-    kilometer: Float! 
+    kilometer: Float!
   }
 
   type Query {
@@ -71,12 +95,12 @@ export const typeDefs = gql`
 
     # Liste med filtrering/paginering/sortering
     turer(
-      sok: String,
-      type: TurType,
-      vanskelighet: Vanskelighet,
-      lokasjon: String,
-      first: Int = 50,
-      offset: Int = 0,
+      sok: String
+      type: TurType
+      vanskelighet: Vanskelighet
+      lokasjon: String
+      first: Int = 50
+      offset: Int = 0
       sort: TurSort = NAVN_ASC
     ): [Tur!]!
 
@@ -102,18 +126,17 @@ export const typeDefs = gql`
   type Mutation {
     # Enkel upsert for manuell administrasjon fra UI
     upsertTur(
-      id: Int!,
-      navn: String!,
-      lokasjon: String,
-      turtype: TurType!,
-      lengdeKm: Float,
-      hoydemeter: Int,
-      tid: String,
-      vanskelighetsgrad: Vanskelighet!,
-      bilderSti: String,
+      id: Int!
+      navn: String!
+      lokasjon: String
+      turtype: TurType!
+      lengdeKm: Float
+      hoydemeter: Int
+      tid: String
+      vanskelighetsgrad: Vanskelighet!
+      bilderSti: String
       bilderGalleri: String
     ): Tur!
-
 
     register(input: RegisterInput!): AuthPayload!
     login(email: String!, password: String!): AuthPayload!
@@ -135,7 +158,7 @@ export const toDbTurtype: Record<string, string> = {
   SKI: "ski",
   SYKKEL: "sykkel",
   ANNET: "annet",
-  BREVANDRING: "brevandring"
+  BREVANDRING: "brevandring",
 };
 
 export const fromDbTurtype: Record<string, string> = {
@@ -143,7 +166,7 @@ export const fromDbTurtype: Record<string, string> = {
   ski: "SKI",
   sykkel: "SYKKEL",
   annet: "ANNET",
-  brevandring: "BREVANDRING"
+  brevandring: "BREVANDRING",
 };
 
 export const toDbVanske: Record<string, string> = {
@@ -177,18 +200,23 @@ export const mapRow = (r: any) => ({
 
 export function sortToSql(sort?: string): string {
   switch (sort) {
-    case "LENGDE_ASC": return "lengde_km ASC NULLS LAST";
-    case "LENGDE_DESC": return "lengde_km DESC NULLS LAST";
-    case "HOYDE_ASC": return "hoydemeter ASC NULLS LAST";
-    case "HOYDE_DESC": return "hoydemeter DESC NULLS LAST";
-    case "NAVN_DESC": return "navn DESC";
+    case "LENGDE_ASC":
+      return "lengde_km ASC NULLS LAST";
+    case "LENGDE_DESC":
+      return "lengde_km DESC NULLS LAST";
+    case "HOYDE_ASC":
+      return "hoydemeter ASC NULLS LAST";
+    case "HOYDE_DESC":
+      return "hoydemeter DESC NULLS LAST";
+    case "NAVN_DESC":
+      return "navn DESC";
     case "NAVN_ASC":
-    default: return "navn ASC";
+    default:
+      return "navn ASC";
   }
 }
 
 const JWT_SECRET = process.env.JWT_SECRET || "dev-secret";
-const COOKIE_NAME = process.env.COOKIE_NAME || "turapp_jwt";
 
 export async function getUserById(id: string) {
   const { rows } = await pool.query(
@@ -219,4 +247,3 @@ export const mapReview = (r: any) => ({
     createdAt: toIso(r.user_created_at),
   },
 });
-

@@ -3,11 +3,12 @@
   max-width: none;
   margin: 0;
   padding: 0;
-  text-align: initial;   /* venstre/normal text alignment */
+  text-align: initial; /* venstre/normal text alignment */
 }
-
 
 .logo,
 .logo.react,
 .card,
-.read-the-docs { all: unset; }
+.read-the-docs {
+  all: unset;
+}

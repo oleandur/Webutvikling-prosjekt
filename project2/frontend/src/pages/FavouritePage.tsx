@@ -10,7 +10,9 @@ import { ME } from "../graphql/auth";
 import { GET_MY_FAVOURITE_TRIPS } from "../graphql/favourite"; // eller "../graphql/favourite" hos deg
 
 export default function FavouritePage() {
-  const { data: meData, loading: loadingMe } = useQuery(ME, { fetchPolicy: "cache-and-network" });
+  const { data: meData, loading: loadingMe } = useQuery(ME, {
+    fetchPolicy: "cache-and-network",
+  });
   const loggedIn = !!meData?.me;
 
   const { data, loading, error } = useQuery(GET_MY_FAVOURITE_TRIPS, {
@@ -32,9 +34,13 @@ export default function FavouritePage() {
         høydemeter: t.hoydemeter != null ? `${t.hoydemeter} hm` : "–",
       },
       vanskelighetsgrad:
-        t.vanskelighetsgrad === "LETT" ? "lett" :
-        t.vanskelighetsgrad === "MODERAT" ? "middels" :
-        t.vanskelighetsgrad === "VANSKELIG" ? "vanskelig" : "middels",
+        t.vanskelighetsgrad === "LETT"
+          ? "lett"
+          : t.vanskelighetsgrad === "MODERAT"
+            ? "middels"
+            : t.vanskelighetsgrad === "VANSKELIG"
+              ? "vanskelig"
+              : "middels",
       bilder: {
         galleri: t.bilderGalleri ?? "",
         sti: t.bilderSti ?? "",
@@ -50,21 +56,22 @@ export default function FavouritePage() {
       <NavBar />
 
       <main id="main" className="container">
-        <header className="page-header" style={{ marginTop: "1rem", marginBottom: "1rem" }}>
+        <header
+          className="page-header"
+          style={{ marginTop: "1rem", marginBottom: "1rem" }}
+        >
           <h1 className="section__title">Favoritter</h1>
-          <p className="subtitle">
-              Se dine tur favoritter!
-            </p>
+          <p className="subtitle">Se dine tur favoritter!</p>
           <p className="results-info" role="status" aria-live="polite">
             {loadingMe || (loggedIn && loading)
               ? "Laster favoritter…"
               : !loggedIn
-              ? "Du må være innlogget for å se favoritter."
-              : error
-              ? "Kunne ikke hente favoritter."
-              : count === 0
-              ? "Ingen favoritter ennå"
-              : `Viser ${count} favoritter`}
+                ? "Du må være innlogget for å se favoritter."
+                : error
+                  ? "Kunne ikke hente favoritter."
+                  : count === 0
+                    ? "Ingen favoritter ennå"
+                    : `Viser ${count} favoritter`}
           </p>
         </header>
 
@@ -73,7 +80,11 @@ export default function FavouritePage() {
             <h2 id="login-needed" className="sr-only">Krever innlogging</h2>
             <article className="article-login-needed">
               <p>Logg inn for å se dine favoritter fra databasen.</p>
-              <p><a className="knapp" href="/project2/auth">Logg inn</a></p>
+              <p>
+                <a className="knapp" href="/project2/auth">
+                  Logg inn
+                </a>
+              </p>
             </article>
           </section>
         ) : error ? (
@@ -82,7 +93,9 @@ export default function FavouritePage() {
           </section>
         ) : count === 0 && !loading ? (
           <section aria-labelledby="empty-title" style={{ marginTop: "2rem" }}>
-            <h2 id="empty-title" className="sr-only">Tom tilstand</h2>
+            <h2 id="empty-title" className="sr-only">
+              Tom tilstand
+            </h2>
             <article
               style={{
                 padding: "1rem",
@@ -91,20 +104,31 @@ export default function FavouritePage() {
                 background: "var(--panel, #fafafa)",
               }}
             >
-              <p>Du har ikke lagt til noen favoritter ennå. Merk en tur som favoritt (⭐), så dukker den opp her.</p>
+              <p>
+                Du har ikke lagt til noen favoritter ennå. Merk en tur som
+                favoritt (⭐), så dukker den opp her.
+              </p>
             </article>
           </section>
         ) : (
           <section aria-labelledby="fav-results" style={{ marginTop: "1rem" }}>
-            <h2 id="fav-results" className="sr-only">Favorittresultater</h2>
-            <ul className="cards-list" aria-label="Liste over favoritt-turer" aria-live="polite">
-              {trips.map((trip) => <TripCard key={trip.id} trip={trip} />)}
+            <h2 id="fav-results" className="sr-only">
+              Favorittresultater
+            </h2>
+            <ul
+              className="cards-list"
+              aria-label="Liste over favoritt-turer"
+              aria-live="polite"
+            >
+              {trips.map((trip) => (
+                <TripCard key={trip.id} trip={trip} />
+              ))}
             </ul>
           </section>
         )}
       </main>
 
-      <Footer/>
+      <Footer />
     </>
   );
 }

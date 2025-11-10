@@ -12,7 +12,7 @@
   display: block;
   border-radius: 1rem;
   overflow: hidden;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 .hero_img {
   width: 100%;
@@ -37,10 +37,10 @@
 /* Fakta-panel (sticky på desktop) */
 .fakta-panel {
   background: var(--surface, #fff);
-  border: 1px solid rgba(0,0,0,0.06);
+  border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 1rem;
   padding: 1.25rem 1.25rem 1rem;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
   position: relative;
 }
 @media (min-width: 960px) {
@@ -84,36 +84,43 @@ menu.knapperad {
   display: flex;
 }
 
-.knapperad > li { margin: 0; }
+.knapperad > li {
+  margin: 0;
+}
 
 .bunnnav {
   margin-top: 1.5rem;
 }
 
 /* Knappestiler (bruker eksisterende variabler hvis du har) */
-.knapp, .knapp.sekundar {
-  display: inline-flex;  
-  font-size: .95rem;
+.knapp,
+.knapp.sekundar {
+  display: inline-flex;
+  font-size: 0.95rem;
   font-weight: 600;
   border-radius: 999px;
-  padding: .7rem .9rem;
-  border:1px solid var(--accent-soft-border);
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--accent-soft-border);
   cursor: pointer;
-  color:var(--accent);
-  transition: background-color .15s, color .15s;
-  background:var(--accent-soft);
-  box-shadow:0 1px 2px rgba(2,6,23,.04), 0 10px 20px rgba(2,6,23,.08);
+  color: var(--accent);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+  background: var(--accent-soft);
+  box-shadow:
+    0 1px 2px rgba(2, 6, 23, 0.04),
+    0 10px 20px rgba(2, 6, 23, 0.08);
 
-  --accent:#0b5168;
-  --accent-700:#093f51;
-  --accent-soft:#eaf3ff;
-  --accent-soft-border:#cfe0ff;
+  --accent: #0b5168;
+  --accent-700: #093f51;
+  --accent-soft: #eaf3ff;
+  --accent-soft-border: #cfe0ff;
 }
 .knapp:hover {
-  filter:brightness(.98); 
+  filter: brightness(0.98);
 }
-.knapp:active{
-  transform: translateY(1px) scale(.98); 
+.knapp:active {
+  transform: translateY(1px) scale(0.98);
 }
 
 /* Små detaljer */
@@ -146,15 +153,15 @@ menu.knapperad {
 
 .reviews h2 {
   color: #c65a2e;
-  margin: 0 0 .5rem 0;
-  letter-spacing: .2px;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 0.2px;
 }
 
 .reviews_rule {
   height: 1px;
   border: 0;
-  margin: .25rem 0 1.25rem 0;
-  background: linear-gradient(90deg, rgba(0,0,0,.08), transparent 60%);
+  margin: 0.25rem 0 1.25rem 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.08), transparent 60%);
 }
 
 .reviews_summary {
@@ -169,37 +176,48 @@ menu.knapperad {
   padding: 0;
   margin: 0 0 1.5rem 0;
   display: grid;
-  gap: .9rem;
+  gap: 0.9rem;
 }
 
 .review_item {
   background: color-mix(in oklab, white 92%, #f7f7f7 8%);
-  border: 1px solid rgba(0,0,0,.06);
+  border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 14px;
-  padding: .9rem 1rem;
-  box-shadow: 0 10px 24px rgba(0,0,0,.06);
-  transition: transform .15s ease, box-shadow .15s ease;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 .review_item:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(0,0,0,.08);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
 }
 
 .review_header {
   display: flex;
   align-items: center;
-  gap: .6rem;
-  margin: 0 0 .25rem 0;
+  gap: 0.6rem;
+  margin: 0 0 0.25rem 0;
 }
 
-.review_author { font-weight: 600; }
-.review_date   { color: #7a7a7a; font-size: .92rem; margin-left: auto; }
-.review_text   { margin: .35rem 0 0 0; line-height: 1.45; }
+.review_author {
+  font-weight: 600;
+}
+.review_date {
+  color: #7a7a7a;
+  font-size: 0.92rem;
+  margin-left: auto;
+}
+.review_text {
+  margin: 0.35rem 0 0 0;
+  line-height: 1.45;
+}
 
 /* Stars (display) */
 .ratingStars {
   color: #f2b01e;
-  letter-spacing: .04em;
+  letter-spacing: 0.04em;
   font-size: 1.05rem;
 }
 
@@ -210,43 +228,51 @@ menu.knapperad {
   padding: 1rem;
   border-radius: 14px;
   background: white;
-  border: 1px solid rgba(0,0,0,.06);
-  box-shadow: 0 8px 20px rgba(0,0,0,.05);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
 }
 
 .reviews_label {
   display: inline-block;
   font-weight: 600;
-  margin-bottom: .35rem;
+  margin-bottom: 0.35rem;
 }
 
 /* Modern range slider */
 .reviews_range {
   width: min(420px, 100%);
   display: block;
-  margin-top: .35rem;
+  margin-top: 0.35rem;
   appearance: none;
   height: 6px;
-  background: linear-gradient(90deg, color-mix(in oklab, #c65a2e 70%, #e6a384 30%), #e8e8e8);
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, #c65a2e 70%, #e6a384 30%),
+    #e8e8e8
+  );
   border-radius: 999px;
   outline: none;
 }
 .reviews_range::-webkit-slider-thumb {
   appearance: none;
-  width: 18px; height: 18px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: #c65a2e;
-  box-shadow: 0 2px 6px rgba(0,0,0,.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   border: 2px solid white;
   cursor: pointer;
-  transition: transform .12s ease;
+  transition: transform 0.12s ease;
 }
-.reviews_range:active::-webkit-slider-thumb { transform: scale(1.06); }
+.reviews_range:active::-webkit-slider-thumb {
+  transform: scale(1.06);
+}
 .reviews_range::-moz-range-thumb {
-  width: 18px; height: 18px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: #c65a2e;
-  box-shadow: 0 2px 6px rgba(0,0,0,.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   border: 2px solid white;
   cursor: pointer;
 }
@@ -256,14 +282,16 @@ menu.knapperad {
   width: min(640px, 100%);
   min-height: 120px;
   resize: vertical;
-  padding: .75rem .85rem;
+  padding: 0.75rem 0.85rem;
   border-radius: 12px;
-  border: 1px solid rgba(0,0,0,.12);
+  border: 1px solid rgba(0, 0, 0, 0.12);
   background: #fff;
-  box-shadow: inset 0 2px 6px rgba(0,0,0,.03);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.03);
   font: inherit;
   line-height: 1.45;
-  transition: box-shadow .15s ease, border-color .15s ease;
+  transition:
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
 }
 .reviews_textarea:hover,
 .reviews_textarea:focus {
@@ -271,30 +299,38 @@ menu.knapperad {
   border-color: color-mix(in oklab, #c65a2e 55%, black 0%);
   box-shadow:
     0 0 0 4px color-mix(in oklab, #c65a2e 18%, transparent),
-    inset 0 2px 6px rgba(0,0,0,.04);
+    inset 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 /* Toolbar (no bullets, aligned) */
 .reviews_toolbar {
   display: flex;
-  gap: .75rem;
+  gap: 0.75rem;
   list-style: none; /* fjerner • */
   padding: 0;
-  margin: .35rem 0 0 0;
+  margin: 0.35rem 0 0 0;
 }
 
 /* Help text */
 .reviews_help {
   color: #656565;
-  margin-top: .6rem;
+  margin-top: 0.6rem;
 }
 
 /* Responsive tweaks */
 @media (max-width: 520px) {
-  .review_header { flex-wrap: wrap; }
-  .review_date { margin-left: 0; }
-  .reviews_form fieldset { padding: .85rem; }
-  .reviews_textarea { min-height: 100px; }
+  .review_header {
+    flex-wrap: wrap;
+  }
+  .review_date {
+    margin-left: 0;
+  }
+  .reviews_form fieldset {
+    padding: 0.85rem;
+  }
+  .reviews_textarea {
+    min-height: 100px;
+  }
 }
 
 body.dark-mode fieldset, body.dark-mode .review_item{
