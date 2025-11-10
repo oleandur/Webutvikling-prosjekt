@@ -1,5 +1,5 @@
 // hooks/useTurer.ts
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useLazyQuery } from "@apollo/client";
 import { GET_TURER, GET_TURER_COUNT } from "../graphql/queries";
 import { mapVanske } from "../utils/turUtils";
@@ -44,6 +44,8 @@ export function useTurer(
     { fetchPolicy: "cache-first" }
   );
 
+  const prevPageSizeRef = useRef(PAGE_SIZE);
+
   // kjør queries når page/applied endres
   useEffect(() => {
     const safePage = Math.max(1, page);
@@ -72,7 +74,30 @@ export function useTurer(
 
   useEffect(() => {
     setPage(1);
-  }, [PAGE_SIZE]);
+  }, [applied]);
+
+  useEffect(() => {
+    if (prevPageSizeRef.current === PAGE_SIZE) return;
+
+    setPage((p) => {
+      const prevPageSize = prevPageSizeRef.current;
+      // behold “anker”-elementet: første element på gjeldende side
+      const firstItemIndex = (Math.max(1, p) - 1) * prevPageSize;
+
+      // ny side gitt nytt PAGE_SIZE
+      let nextPage = Math.floor(firstItemIndex / PAGE_SIZE) + 1;
+
+      // clamp til gyldig maks-side hvis vi kjenner totalCount
+      if (totalCount != null) {
+        const maxPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+        nextPage = Math.min(nextPage, maxPages);
+      }
+
+      return nextPage;
+    });
+
+    prevPageSizeRef.current = PAGE_SIZE;
+  }, [PAGE_SIZE, totalCount]);
 
   // oppdater totalCount når den kommer inn
   useEffect(() => {
