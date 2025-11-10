@@ -31,11 +31,7 @@ export const LOGOUT = gql`
 `;
 
 export const ME = gql`
-  query {
-    me {
-      id
-      email
-      displayName
-    }
+  query Me {
+    me { id email displayName }
   }
 `;
