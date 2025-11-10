@@ -3,7 +3,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import { useNavigate } from "react-router-dom";
 import { ME } from "../graphql/auth";
 import { TOGGLE_FAVOURITE, GET_MY_FAVOURITE_TRIPS } from "../graphql/favourite";
-import { isFavourite, addFavourite, removeFavourite } from "../lib/favourites"; // local fallback ok
+import { isFavourite, addFavourite, removeFavourite } from "../lib/favourites";
 import type { Trip } from "./TripCard";
 
 type Props = { trip: Trip };

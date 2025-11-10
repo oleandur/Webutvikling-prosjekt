@@ -117,6 +117,10 @@ main{
   padding:1rem 0 2.5rem;
 }
 
+h3{
+  color: black;
+}
+
 .hero-section{
   text-align:center;
   margin-top:1rem;                  
@@ -269,4 +273,12 @@ body.dark-mode footer {
   background-color: #2A2A2A; /* Dark gray for navbar and footer */
   color: #E0E0E0; /* Light gray for text */
   border-color: #3A3A3A; 
+}
+
+body.dark-mode hr{
+  background: #3A3A3A;
+}
+
+body.dark-mode h3{
+  color: #ffffff;
 }

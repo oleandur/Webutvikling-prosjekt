@@ -296,3 +296,17 @@ menu.knapperad {
   .reviews_form fieldset { padding: .85rem; }
   .reviews_textarea { min-height: 100px; }
 }
+
+body.dark-mode fieldset, body.dark-mode .review_item{
+  background: #3A3A3A;
+}
+
+body.dark-mode label, body.dark-mode p.review_text, body.dark-mode p.reviews_summary{
+  color: #ffffff;
+}
+
+body.dark-mode span.ratingStars{
+  color: #f2b01e;
+}
+
+
