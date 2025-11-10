@@ -92,6 +92,13 @@
 
 /* Tittel med litt mer karakter */
 .turkort_tittel {
+  display: -webkit-box;
+  display: box;
+  -webkit-box-orient: vertical;
+  box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
   font-size: 1.28rem;
   letter-spacing: 0.1px;
 }

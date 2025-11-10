@@ -29,7 +29,7 @@ export default function Pagination({
       aria-busy={isLoading || undefined}
     >
       <button
-        className="page-btn"
+        className="page-btn first"
         onClick={onFirst}
         disabled={isLoading || atFirst}
         aria-label="Første side"
@@ -37,7 +37,7 @@ export default function Pagination({
         « Første
       </button>
       <button
-        className="page-btn"
+        className="page-btn prev"
         onClick={onPrev}
         disabled={isLoading || atFirst}
         aria-label="Forrige side"
@@ -47,12 +47,12 @@ export default function Pagination({
 
       <span className="page-status" aria-live="polite">
         {totalPages != null
-          ? `Side ${currentPage} av ${totalPages}`
+          ? `${currentPage}/${totalPages}`
           : `Side ${currentPage}`}
       </span>
 
       <button
-        className="page-btn"
+        className="page-btn next"
         onClick={onNext}
         disabled={isLoading || atLast}
         aria-label="Neste side"
@@ -60,7 +60,7 @@ export default function Pagination({
         Neste →
       </button>
       <button
-        className="page-btn"
+        className="page-btn last"
         onClick={onLast}
         disabled={isLoading || atLast}
         aria-label="Siste side"

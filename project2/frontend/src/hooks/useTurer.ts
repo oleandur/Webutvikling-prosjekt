@@ -1,5 +1,5 @@
 // hooks/useTurer.ts
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useLazyQuery } from "@apollo/client";
 import { GET_TURER, GET_TURER_COUNT } from "../graphql/queries";
 import { mapVanske } from "../utils/turUtils";
@@ -24,11 +24,15 @@ export type FiltersState = {
   sort: TurSort;
 };
 
-const PAGE_SIZE = 20;
+// const PAGE_SIZE = 20;
 
-export function useTurer(initialFilters: FiltersState) {
+export function useTurer(
+  initialFilters: FiltersState,
+  options?: { PAGE_SIZE?: number }
+) {
   const [page, setPage] = useState(1);
   const [applied, setApplied] = useState<FiltersState>(initialFilters);
+  const PAGE_SIZE = options?.PAGE_SIZE ?? 20;
 
   const [totalCount, setTotalCount] = useState<number | null>(null);
 
@@ -39,6 +43,8 @@ export function useTurer(initialFilters: FiltersState) {
     GET_TURER_COUNT,
     { fetchPolicy: "cache-first" }
   );
+
+  const prevPageSizeRef = useRef(PAGE_SIZE);
 
   // kjør queries når page/applied endres
   useEffect(() => {
@@ -64,7 +70,34 @@ export function useTurer(initialFilters: FiltersState) {
       },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page, applied]);
+  }, [page, applied, PAGE_SIZE, loadTurer, loadCount]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [applied]);
+
+  useEffect(() => {
+    if (prevPageSizeRef.current === PAGE_SIZE) return;
+
+    setPage((p) => {
+      const prevPageSize = prevPageSizeRef.current;
+      // behold “anker”-elementet: første element på gjeldende side
+      const firstItemIndex = (Math.max(1, p) - 1) * prevPageSize;
+
+      // ny side gitt nytt PAGE_SIZE
+      let nextPage = Math.floor(firstItemIndex / PAGE_SIZE) + 1;
+
+      // clamp til gyldig maks-side hvis vi kjenner totalCount
+      if (totalCount != null) {
+        const maxPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+        nextPage = Math.min(nextPage, maxPages);
+      }
+
+      return nextPage;
+    });
+
+    prevPageSizeRef.current = PAGE_SIZE;
+  }, [PAGE_SIZE, totalCount]);
 
   // oppdater totalCount når den kommer inn
   useEffect(() => {
