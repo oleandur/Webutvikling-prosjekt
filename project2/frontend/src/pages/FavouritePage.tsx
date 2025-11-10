@@ -77,17 +77,8 @@ export default function FavouritePage() {
 
         {!loggedIn ? (
           <section aria-labelledby="login-needed" style={{ marginTop: "1rem" }}>
-            <h2 id="login-needed" className="sr-only">
-              Krever innlogging
-            </h2>
-            <article
-              style={{
-                padding: "1rem",
-                border: "1px solid var(--border, #ddd)",
-                borderRadius: 12,
-                background: "var(--panel, #fafafa)",
-              }}
-            >
+            <h2 id="login-needed" className="sr-only">Krever innlogging</h2>
+            <article className="article-login-needed">
               <p>Logg inn for å se dine favoritter fra databasen.</p>
               <p>
                 <a className="knapp" href="/project2/auth">

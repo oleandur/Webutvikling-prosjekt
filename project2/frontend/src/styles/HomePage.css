@@ -123,3 +123,6 @@
   margin: 0 auto;
 }
 
+body.dark-mode span {
+  color: #E0E0E0; 
+}
