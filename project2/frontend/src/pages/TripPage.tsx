@@ -11,6 +11,8 @@ import { ME } from "../graphql/auth";
 import ReviewsSection from "../components/ReviewsSection";
 import { mapVanske } from "../utils/turUtils";
 import Footer from "../components/Footer";
+import Map from "../components/Map";
+import Facts from "../components/Facts";
 
 function cap(s: string): string {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
@@ -39,15 +41,6 @@ function activityIcon(t: string): string {
       return "🧭";
   }
 }
-
-// function mapVanske(v?: string): "lett" | "middels" | "vanskelig" {
-//   switch (v) {
-//     case "LETT": return "lett";
-//     case "MODERAT": return "middels";
-//     case "VANSKELIG": return "vanskelig";
-//     default: return "middels";
-//   }
-// }
 
 export default function TripPage() {
   const { id } = useParams();
@@ -180,68 +173,56 @@ export default function TripPage() {
 
         {/* Innholdsgrid */}
         <article className="innholdsgrid" aria-labelledby="seksjon-om-turen">
-          <section className="hovedinnhold" aria-labelledby="seksjon-om-turen">
-            <h2 id="seksjon-om-turen">Om turen</h2>
-            <p>
-              Dette er en {activityLabel(turtype).toLowerCase()} i{" "}
-              {cap(lokasjon ?? "")}. Vurder vær og føre før avgang, og ta med
-              nødvendig utstyr for sikker ferdsel.
-            </p>
+  <section className="hovedinnhold" aria-labelledby="seksjon-om-turen">
+    <h2 id="seksjon-om-turen">Om turen</h2>
+    <p>
+      Dette er en {activityLabel(turtype).toLowerCase()} i{" "}
+      {cap(lokasjon ?? "")}. Vurder vær og føre før avgang, og ta med 
+      nødvendig utstyr for sikker ferdsel.
+    </p>
 
-            <nav aria-label="Sekundær navigasjon" className="bunnnav">
-              <ul className="knapperad">
-                <li>
-                  <button
-                    type="button"
-                    className="knapp"
-                    onClick={() => navigate(-1)}
-                    aria-label="Gå tilbake til forrige side"
-                  >
-                    ← Tilbake
-                  </button>
-                </li>
-                <li>
-                  <Link to="/liste" className="knapp sekundar">
-                    Flere turer
-                  </Link>
-                </li>
-              </ul>
-            </nav>
-          </section>
+    <nav aria-label="Sekundær navigasjon" className="bunnnav">
+      <ul className="knapperad">
+        <li>
+          <button
+            type="button"
+            className="knapp"
+            onClick={() => navigate(-1)}
+            aria-label="Gå tilbake til forrige side"
+          >
+            ← Tilbake
+          </button>
+        </li>
+        <li>
+          <Link to="/liste" className="knapp sekundar">
+          Flere turer
+          </Link>
+        </li>
+      </ul>
+    </nav>
 
-          {/* Sticky fakta-panel */}
-          <aside className="fakta-panel" aria-labelledby="fakta-tittel">
-            <h2 id="fakta-tittel">Fakta</h2>
-            <dl className="fakta-liste">
-              <dt>Type</dt>
-              <dd>
-                {activityIcon(turtype)} {activityLabel(turtype)}
-              </dd>
+    {/* Legg Reviews på venstre side ved å ha den i samme seksjon */}
+    <ReviewsSection turId={trip.id} />
+  </section>
 
-              <dt>Vanskelighet</dt>
-              <dd>{vanskelighetEtikett}</dd>
+  {/* HØYRE KOLONNE (sticky): Facts + Kart */}
+  <aside className="hoyre-kolonne" aria-label="Sidepanel">
+    <Facts
+      typeLabel={activityLabel(turtype)}
+      typeIcon={activityIcon(turtype)}
+      vanskelighet={vanskelighetEtikett}
+      lengde={lengde}
+      tid={tid}
+      hoydemeter={høydemeter}
+      lokasjon={cap(lokasjon ?? "")}
+    />
 
-              <dt>Lengde</dt>
-              <dd>{lengde}</dd>
-
-              <dt>Tid</dt>
-              <dd>
-                <time aria-label={`Varighet ${tid}`}>{tid}</time>
-              </dd>
-
-              {høydemeter && (
-                <>
-                  <dt>Høydemeter</dt>
-                  <dd>{høydemeter}</dd>
-                </>
-              )}
-
-              <dt>Område</dt>
-              <dd>{cap(lokasjon ?? "")}</dd>
-            </dl>
-          </aside>
-          <ReviewsSection turId={trip.id} />
-        </article>
+    <aside className="fakta-panel" aria-labelledby="kart-tittel">
+      <h2 id="kart-tittel">Kart</h2>
+      <Map areaPadding={0.2} height={280} />
+    </aside>
+  </aside>
+</article>
       </main>
 
       <Footer />
