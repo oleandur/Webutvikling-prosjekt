@@ -1,5 +1,5 @@
 import { isRouteErrorResponse, useRouteError, Link } from "react-router-dom";
-import Footer from "../components/Footer";
+import Footer from "../components/common/Footer";
 
 type Props = { statusCode?: number };
 
