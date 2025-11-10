@@ -3,7 +3,6 @@ import "../styles/NavBar.css";
 import { ME } from "../graphql/auth";
 import { useQuery } from "@apollo/client";
 
-
 export default function NavBar() {
   const { data } = useQuery(ME);
   return (
@@ -18,34 +17,56 @@ export default function NavBar() {
         <nav aria-label="Hovedmeny" className="navbar_nav">
           <ul>
             <li>
-              <NavLink to="/" end className={({ isActive }) => isActive ? "active" : undefined}>
+              <NavLink
+                to="/"
+                end
+                className={({ isActive }) => (isActive ? "active" : undefined)}
+              >
                 Forside
               </NavLink>
             </li>
             <li>
-              <NavLink to="/liste" className = {({isActive}) => isActive ? "active" : undefined}>
+              <NavLink
+                to="/liste"
+                className={({ isActive }) => (isActive ? "active" : undefined)}
+              >
                 Turer
-                </NavLink>
+              </NavLink>
             </li>
             <li>
-              <NavLink to="/favoritter" className={({ isActive }) => isActive ? "active" : undefined}>
+              <NavLink
+                to="/favoritter"
+                className={({ isActive }) => (isActive ? "active" : undefined)}
+              >
                 Favoritter
               </NavLink>
             </li>
             <li>
-              <NavLink to="/om" className={({ isActive }) => isActive ? "active" : undefined}>
+              <NavLink
+                to="/om"
+                className={({ isActive }) => (isActive ? "active" : undefined)}
+              >
                 Om
               </NavLink>
             </li>
             <li>
               {data?.me ? (
-                <NavLink to="/user" className = {({isActive}) => isActive ? "active" : undefined}>
-                Bruker
+                <NavLink
+                  to="/user"
+                  className={({ isActive }) =>
+                    isActive ? "active" : undefined
+                  }
+                >
+                  Bruker
                 </NavLink>
               ) : (
-                
-                <NavLink to="/auth" className = {({isActive}) => isActive ? "active" : undefined}>
-                Logg inn
+                <NavLink
+                  to="/auth"
+                  className={({ isActive }) =>
+                    isActive ? "active" : undefined
+                  }
+                >
+                  Logg inn
                 </NavLink>
               )}
             </li>

@@ -52,95 +52,130 @@ export default function ReviewsSection({ turId }: Props) {
 
   return (
     <section className="reviews" aria-labelledby="omtaler-heading">
-  <h2 id="omtaler-heading">Omtaler</h2>
-  <hr className="reviews_rule" />
+      <h2 id="omtaler-heading">Omtaler</h2>
+      <hr className="reviews_rule" />
 
-  {/* aggregat */}
-  <p className="reviews_summary">
-    {data?.turRating
-      ? `Snitt: ${data.turRating.average?.toFixed(1) ?? "–"} (${data.turRating.count} vurderinger)`
-      : "Ingen vurderinger ennå"}
-  </p>
+      {/* aggregat */}
+      <p className="reviews_summary">
+        {data?.turRating
+          ? `Snitt: ${data.turRating.average?.toFixed(1) ?? "–"} (${data.turRating.count} vurderinger)`
+          : "Ingen vurderinger ennå"}
+      </p>
 
-  {/* liste */}
-  <ul className="reviews_list" aria-label="Omtaleliste">
-    {(data?.reviewsByTur ?? []).map((r: any) => (
-      <li key={r.id} className="review_item">
-        <p className="review_header">
-          <strong className="review_author">{r.user.displayName ?? r.user.email}</strong>
-          <span className="ratingStars" aria-label={`Rating ${r.rating} av 5`}>
-            {"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}
-          </span>
-          <small className="review_date">
-            <time dateTime={r.createdAt}>{new Date(r.createdAt).toLocaleString()}</time>
-          </small>
-        </p>
-        {r.melding && <p className="review_text">{r.melding}</p>}
-      </li>
-    ))}
-  </ul>
-
-  {/* skjema */}
-  {meData?.me ? (
-    <>
-      <h3>{myReview ? "Rediger din omtale" : "Skriv en omtale"}</h3>
-      <form className="reviews_form" onSubmit={onSubmit} noValidate aria-describedby="review-help">
-        <fieldset>
-          <legend className="sr-only">Din vurdering</legend>
-          <label htmlFor="rating" className="reviews_label">Rating (1–5)</label>
-          <output htmlFor="rating" aria-live="polite" style={{ marginLeft: ".5rem" }}>
-            {rating ? `${rating}/5` : "–"}
-          </output>
-          <input
-            id="rating"
-            className="reviews_range"
-            type="range"
-            min={1}
-            max={5}
-            value={rating || 0}
-            onChange={(e) => setRating(Number(e.target.value))}
-            required
-            aria-required="true"
-            disabled={saving /* || deleting */}
-          />
-        </fieldset>
-
-        <fieldset>
-          <legend className="sr-only">Din kommentar</legend>
-          <label htmlFor="melding" className="reviews_label">Kommentar (valgfritt)</label>
-          <textarea
-            id="melding"
-            className="reviews_textarea"
-            rows={4}
-            value={melding}
-            onChange={(e) => setMelding(e.target.value)}
-            disabled={saving /* || deleting */}
-          />
-        </fieldset>
-
-        <menu className="reviews_toolbar" type="toolbar">
-          <li>
-            <button className="knapp" type="submit" disabled={saving /* || deleting */ || rating < 1}>
-              {saving ? "Lagrer…" : myReview ? "Oppdater omtale" : "Publiser omtale"}
-            </button>
+      {/* liste */}
+      <ul className="reviews_list" aria-label="Omtaleliste">
+        {(data?.reviewsByTur ?? []).map((r: any) => (
+          <li key={r.id} className="review_item">
+            <p className="review_header">
+              <strong className="review_author">
+                {r.user.displayName ?? r.user.email}
+              </strong>
+              <span
+                className="ratingStars"
+                aria-label={`Rating ${r.rating} av 5`}
+              >
+                {"★".repeat(r.rating)}
+                {"☆".repeat(5 - r.rating)}
+              </span>
+              <small className="review_date">
+                <time dateTime={r.createdAt}>
+                  {new Date(r.createdAt).toLocaleString()}
+                </time>
+              </small>
+            </p>
+            {r.melding && <p className="review_text">{r.melding}</p>}
           </li>
-          {/* {myReview && (
+        ))}
+      </ul>
+
+      {/* skjema */}
+      {meData?.me ? (
+        <>
+          <h3>{myReview ? "Rediger din omtale" : "Skriv en omtale"}</h3>
+          <form
+            className="reviews_form"
+            onSubmit={onSubmit}
+            noValidate
+            aria-describedby="review-help"
+          >
+            <fieldset>
+              <legend className="sr-only">Din vurdering</legend>
+              <label htmlFor="rating" className="reviews_label">
+                Rating (1–5)
+              </label>
+              <output
+                htmlFor="rating"
+                aria-live="polite"
+                style={{ marginLeft: ".5rem" }}
+              >
+                {rating ? `${rating}/5` : "–"}
+              </output>
+              <input
+                id="rating"
+                className="reviews_range"
+                type="range"
+                min={1}
+                max={5}
+                value={rating || 0}
+                onChange={(e) => setRating(Number(e.target.value))}
+                required
+                aria-required="true"
+                disabled={saving /* || deleting */}
+              />
+            </fieldset>
+
+            <fieldset>
+              <legend className="sr-only">Din kommentar</legend>
+              <label htmlFor="melding" className="reviews_label">
+                Kommentar (valgfritt)
+              </label>
+              <textarea
+                id="melding"
+                className="reviews_textarea"
+                rows={4}
+                value={melding}
+                onChange={(e) => setMelding(e.target.value)}
+                disabled={saving /* || deleting */}
+              />
+            </fieldset>
+
+            <menu className="reviews_toolbar" type="toolbar">
+              <li>
+                <button
+                  className="knapp"
+                  type="submit"
+                  disabled={saving /* || deleting */ || rating < 1}
+                >
+                  {saving
+                    ? "Lagrer…"
+                    : myReview
+                      ? "Oppdater omtale"
+                      : "Publiser omtale"}
+                </button>
+              </li>
+              {/* {myReview && (
             <li>
               <button className="knapp sekundar" type="button" onClick={onDelete} disabled={saving || deleting}>
                 {deleting ? "Sletter…" : "Slett min omtale"}
               </button>
             </li>
           {)}} */}
-        </menu>
+            </menu>
 
-        <p id="review-help" className="reviews_help">
-          Du kan ha én omtale per tur. Du kan når som helst oppdatere eller slette den.
+            <p id="review-help" className="reviews_help">
+              Du kan ha én omtale per tur. Du kan når som helst oppdatere eller
+              slette den.
+            </p>
+          </form>
+        </>
+      ) : (
+        <p>
+          <Link className="knapp" to="/auth?mode=login">
+            Logg inn
+          </Link>{" "}
+          for å skrive omtale.
         </p>
-      </form>
-    </>
-  ) : (
-    <p><Link className="knapp" to="/auth?mode=login">Logg inn</Link> for å skrive omtale.</p>
-  )}
-</section>
+      )}
+    </section>
   );
 }

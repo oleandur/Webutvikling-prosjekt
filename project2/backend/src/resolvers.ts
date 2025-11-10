@@ -1,30 +1,35 @@
-
 import { pool } from "./db.js";
-import { getUserById, mapReview, mapRow, signJwt, sortToSql, toDbTurtype, toDbVanske, toIso } from "./schema.js";
+import {
+  getUserById,
+  mapReview,
+  mapRow,
+  signJwt,
+  sortToSql,
+  toDbTurtype,
+  toDbVanske,
+  toIso,
+} from "./schema.js";
 
 import argon2 from "argon2";
 
-
-
 export const resolvers = {
+  Tur: {
+    async isFavourite(parent: any, _: any, ctx: any) {
+      // Hvis feltet er forhåndsutfylt fra en JOIN, bruk det
+      if (typeof parent.isFavourite === "boolean") return parent.isFavourite;
+      if (!ctx.userId) return false;
 
-Tur: {
-  async isFavourite(parent: any, _: any, ctx: any) {
-    // Hvis feltet er forhåndsutfylt fra en JOIN, bruk det
-    if (typeof parent.isFavourite === "boolean") return parent.isFavourite;
-    if (!ctx.userId) return false;
-
-    const { rows } = await pool.query(
-      `SELECT 1 FROM public.favourites WHERE user_id=$1 AND tur_id=$2 LIMIT 1`,
-      [ctx.userId, parent.id]
-    );
-    return rows.length > 0;
+      const { rows } = await pool.query(
+        `SELECT 1 FROM public.favourites WHERE user_id=$1 AND tur_id=$2 LIMIT 1`,
+        [ctx.userId, parent.id]
+      );
+      return rows.length > 0;
+    },
   },
-},
   Query: {
     async tur(_: any, { id }: { id: number }, ctx: any) {
-    if (ctx.userId) {
-      const sql = `
+      if (ctx.userId) {
+        const sql = `
         SELECT t.id, t.navn, t.lokasjon, t.turtype, t.lengde_km, t.hoydemeter, t.tid,
                t.vanskelighetsgrad, t.bilder_sti, t.bilder_galleri,
                (f.user_id IS NOT NULL) AS is_favourite
@@ -33,58 +38,69 @@ Tur: {
                ON f.tur_id = t.id AND f.user_id = $2
         WHERE t.id = $1
         LIMIT 1`;
-      const { rows } = await pool.query(sql, [id, ctx.userId]);
-      if (!rows[0]) return null;
-      const base = mapRow(rows[0]);
-      return { ...base, isFavourite: !!rows[0].is_favourite };
-    } else {
-      // ikke innlogget → false
-      const sql = `
+        const { rows } = await pool.query(sql, [id, ctx.userId]);
+        if (!rows[0]) return null;
+        const base = mapRow(rows[0]);
+        return { ...base, isFavourite: !!rows[0].is_favourite };
+      } else {
+        // ikke innlogget → false
+        const sql = `
         SELECT id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid,
                vanskelighetsgrad, bilder_sti, bilder_galleri
         FROM public.tur
         WHERE id = $1
         LIMIT 1`;
-      const { rows } = await pool.query(sql, [id]);
-      if (!rows[0]) return null;
-      const base = mapRow(rows[0]);
-      return { ...base, isFavourite: false };
-    }
-},
+        const { rows } = await pool.query(sql, [id]);
+        if (!rows[0]) return null;
+        const base = mapRow(rows[0]);
+        return { ...base, isFavourite: false };
+      }
+    },
 
-    async turer(_: any, args: {
-    sok?: string; type?: string; vanskelighet?: string; lokasjon?: string;
-    first?: number; offset?: number; sort?: string;
-  }, ctx: any) {
-    const { sok, type, vanskelighet, lokasjon, first, offset, sort } = args;
+    async turer(
+      _: any,
+      args: {
+        sok?: string;
+        type?: string;
+        vanskelighet?: string;
+        lokasjon?: string;
+        first?: number;
+        offset?: number;
+        sort?: string;
+      },
+      ctx: any
+    ) {
+      const { sok, type, vanskelighet, lokasjon, first, offset, sort } = args;
 
-    const params: any[] = [];
-    const where: string[] = [];
+      const params: any[] = [];
+      const where: string[] = [];
 
-    if (sok && sok.trim() !== "") {
-      params.push(`%${sok.trim()}%`);
-      where.push(`(t.navn ILIKE $${params.length} OR t.lokasjon ILIKE $${params.length})`);
-    }
-    if (type) {
-      params.push(toDbTurtype[type]);
-      where.push(`t.turtype = $${params.length}`);
-    }
-    if (vanskelighet) {
-      params.push(toDbVanske[vanskelighet]);
-      where.push(`t.vanskelighetsgrad = $${params.length}`);
-    }
-    if (lokasjon && lokasjon.trim() !== "") {
-      params.push(lokasjon.trim());
-      where.push(`lower(t.lokasjon) = lower($${params.length})`);
-    }
+      if (sok && sok.trim() !== "") {
+        params.push(`%${sok.trim()}%`);
+        where.push(
+          `(t.navn ILIKE $${params.length} OR t.lokasjon ILIKE $${params.length})`
+        );
+      }
+      if (type) {
+        params.push(toDbTurtype[type]);
+        where.push(`t.turtype = $${params.length}`);
+      }
+      if (vanskelighet) {
+        params.push(toDbVanske[vanskelighet]);
+        where.push(`t.vanskelighetsgrad = $${params.length}`);
+      }
+      if (lokasjon && lokasjon.trim() !== "") {
+        params.push(lokasjon.trim());
+        where.push(`lower(t.lokasjon) = lower($${params.length})`);
+      }
 
-    const orderBy = sortToSql(sort);
-    const limitIndex = params.push(first ?? 50);
-    const offsetIndex = params.push(offset ?? 0);
+      const orderBy = sortToSql(sort);
+      const limitIndex = params.push(first ?? 50);
+      const offsetIndex = params.push(offset ?? 0);
 
-    if (ctx.userId) {
-      const userIndex = params.push(ctx.userId);
-      const sql = `
+      if (ctx.userId) {
+        const userIndex = params.push(ctx.userId);
+        const sql = `
         SELECT t.id, t.navn, t.lokasjon, t.turtype, t.lengde_km, t.hoydemeter, t.tid,
                t.vanskelighetsgrad, t.bilder_sti, t.bilder_galleri,
                (f.user_id IS NOT NULL) AS is_favourite
@@ -94,20 +110,19 @@ Tur: {
         ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
         ORDER BY ${orderBy}
         LIMIT $${limitIndex} OFFSET $${offsetIndex}`;
-      const { rows } = await pool.query(sql, params);
-      return rows.map(mapRow);
-    } else {
-        
-    const sql = `
+        const { rows } = await pool.query(sql, params);
+        return rows.map(mapRow);
+      } else {
+        const sql = `
         SELECT t.id, t.navn, t.lokasjon, t.turtype, t.lengde_km, t.hoydemeter, t.tid,
                t.vanskelighetsgrad, t.bilder_sti, t.bilder_galleri
         FROM public.tur t
         ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
         ORDER BY ${orderBy}
         LIMIT $${limitIndex} OFFSET $${offsetIndex}`;
-      const { rows } = await pool.query(sql, params);
-      return rows.map(r => ({ ...mapRow(r), isFavourite: false }));
-    }
+        const { rows } = await pool.query(sql, params);
+        return rows.map((r) => ({ ...mapRow(r), isFavourite: false }));
+      }
     },
     async reviewsByTur(_: any, { turId, first, offset }: any) {
       const { rows } = await pool.query(
@@ -133,9 +148,9 @@ Tur: {
     },
 
     async myFavouriteTrips(_: any, { first = 50, offset = 0 }: any, ctx: any) {
-    if (!ctx.userId) throw new Error("Krever innlogging");
-    const { rows } = await pool.query(
-      `
+      if (!ctx.userId) throw new Error("Krever innlogging");
+      const { rows } = await pool.query(
+        `
       SELECT t.*
       FROM public.tur t
       JOIN public.favourites f ON f.tur_id = t.id
@@ -143,77 +158,81 @@ Tur: {
       ORDER BY f.added_at DESC
       LIMIT $2 OFFSET $3
       `,
-      [ctx.userId, first, offset]
-    );
-    // isFavourite = true i denne lista
-    return rows.map(r => ({ ...mapRow(r), isFavourite: true }));
-  },
+        [ctx.userId, first, offset]
+      );
+      // isFavourite = true i denne lista
+      return rows.map((r) => ({ ...mapRow(r), isFavourite: true }));
+    },
 
-  async myFavourites(_: any, { first = 50, offset = 0 }: any, ctx: any) {
-    if (!ctx.userId) throw new Error("Krever innlogging");
-    const { rows } = await pool.query(
-      `
+    async myFavourites(_: any, { first = 50, offset = 0 }: any, ctx: any) {
+      if (!ctx.userId) throw new Error("Krever innlogging");
+      const { rows } = await pool.query(
+        `
       SELECT tur_id, added_at
       FROM public.favourites
       WHERE user_id=$1
       ORDER BY added_at DESC
       LIMIT $2 OFFSET $3
       `,
-      [ctx.userId, first, offset]
-    );
-    return rows.map(r => ({ turId: r.tur_id, addedAt: new Date(r.added_at).toISOString() }));
-  },    
-    async turerCount(
-    _: any,
-    {
-      sok,
-      type,
-      vanskelighet,
-      lokasjon,
-    }: {
-      sok?: string;
-      type?: string;
-      vanskelighet?: string;
-      lokasjon?: string;
-    }
-  ) {
-    const params: any[] = [];
-    const where: string[] = [];
-
-    if (sok && sok.trim() !== "") {
-      params.push(`%${sok.trim()}%`);
-      where.push(
-        `(navn ILIKE $${params.length} OR lokasjon ILIKE $${params.length})`
+        [ctx.userId, first, offset]
       );
-    }
-    if (type) {
-      params.push(toDbTurtype[type]);
-      where.push(`turtype = $${params.length}`);
-    }
-    if (vanskelighet) {
-      params.push(toDbVanske[vanskelighet]);
-      where.push(`vanskelighetsgrad = $${params.length}`);
-    }
-    if (lokasjon && lokasjon.trim() !== "") {
-      params.push(lokasjon.trim());
-      where.push(`lower(lokasjon) = lower($${params.length})`);
-    }
+      return rows.map((r) => ({
+        turId: r.tur_id,
+        addedAt: new Date(r.added_at).toISOString(),
+      }));
+    },
+    async turerCount(
+      _: any,
+      {
+        sok,
+        type,
+        vanskelighet,
+        lokasjon,
+      }: {
+        sok?: string;
+        type?: string;
+        vanskelighet?: string;
+        lokasjon?: string;
+      }
+    ) {
+      const params: any[] = [];
+      const where: string[] = [];
 
-    const sql = `
+      if (sok && sok.trim() !== "") {
+        params.push(`%${sok.trim()}%`);
+        where.push(
+          `(navn ILIKE $${params.length} OR lokasjon ILIKE $${params.length})`
+        );
+      }
+      if (type) {
+        params.push(toDbTurtype[type]);
+        where.push(`turtype = $${params.length}`);
+      }
+      if (vanskelighet) {
+        params.push(toDbVanske[vanskelighet]);
+        where.push(`vanskelighetsgrad = $${params.length}`);
+      }
+      if (lokasjon && lokasjon.trim() !== "") {
+        params.push(lokasjon.trim());
+        where.push(`lower(lokasjon) = lower($${params.length})`);
+      }
+
+      const sql = `
     SELECT COUNT(*)::int AS c
     FROM public.tur
     ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
   `;
-    const { rows } = await pool.query(sql, params);
-    return rows[0]?.c ?? 0;
-  },
+      const { rows } = await pool.query(sql, params);
+      return rows[0]?.c ?? 0;
+    },
 
-    me: async (_: any, __: any, ctx: any) => (ctx.userId ? getUserById(ctx.userId) : null),
+    me: async (_: any, __: any, ctx: any) =>
+      ctx.userId ? getUserById(ctx.userId) : null,
 
     async myReviews(_: any, { first = 20, offset = 0 }: any, ctx: any) {
-    if (!ctx.userId) throw new Error("Krever innlogging");
+      if (!ctx.userId) throw new Error("Krever innlogging");
 
-    const { rows } = await pool.query(
+      const { rows } = await pool.query(
         `SELECT r.*,
                 u.email AS user_email,
                 u.display_name AS user_display_name,
@@ -224,9 +243,9 @@ Tur: {
         ORDER BY r.created_at DESC
         LIMIT $2 OFFSET $3`,
         [ctx.userId, first, offset]
-    );
+      );
 
-    return rows.map(mapReview);
+      return rows.map(mapReview);
     },
 
     async siteStats() {
@@ -238,13 +257,15 @@ Tur: {
       `;
       const { rows } = await pool.query(sql);
       const r = rows[0] || { turer: 0, kilometer: 0, brukere: 0 };
-      return { turer: r.turer ?? 0, brukere: r.brukere ?? 0, kilometer: r.kilometer ?? 0 };
+      return {
+        turer: r.turer ?? 0,
+        brukere: r.brukere ?? 0,
+        kilometer: r.kilometer ?? 0,
+      };
     },
   },
 
-
   Mutation: {
-    
     async upsertTur(
       _: any,
       args: {
@@ -296,47 +317,48 @@ Tur: {
     },
 
     async addFavourite(_: any, { turId }: any, ctx: any) {
-    if (!ctx.userId) throw new Error("Krever innlogging");
-    await pool.query(
-      `INSERT INTO public.favourites (user_id, tur_id)
+      if (!ctx.userId) throw new Error("Krever innlogging");
+      await pool.query(
+        `INSERT INTO public.favourites (user_id, tur_id)
        VALUES ($1, $2)
        ON CONFLICT (user_id, tur_id) DO NOTHING`,
-      [ctx.userId, turId]
-    );
-    return true;
-  },
+        [ctx.userId, turId]
+      );
+      return true;
+    },
 
-  async removeFavourite(_: any, { turId }: any, ctx: any) {
-    if (!ctx.userId) throw new Error("Krever innlogging");
-    await pool.query(
-      `DELETE FROM public.favourites WHERE user_id=$1 AND tur_id=$2`,
-      [ctx.userId, turId]
-    );
-    return true;
-  },
+    async removeFavourite(_: any, { turId }: any, ctx: any) {
+      if (!ctx.userId) throw new Error("Krever innlogging");
+      await pool.query(
+        `DELETE FROM public.favourites WHERE user_id=$1 AND tur_id=$2`,
+        [ctx.userId, turId]
+      );
+      return true;
+    },
 
-  async toggleFavourite(_: any, { turId }: any, ctx: any) {
-    if (!ctx.userId) throw new Error("Krever innlogging");
+    async toggleFavourite(_: any, { turId }: any, ctx: any) {
+      if (!ctx.userId) throw new Error("Krever innlogging");
 
-    // prøv å slette – hvis 0 rader ble slettet, legg til i stedet
-    const del = await pool.query(
-      `DELETE FROM public.favourites WHERE user_id=$1 AND tur_id=$2`,
-      [ctx.userId, turId]
-    );
-    if (del.rowCount && del.rowCount > 0) return false; // false = nå er den ikke favoritt
+      // prøv å slette – hvis 0 rader ble slettet, legg til i stedet
+      const del = await pool.query(
+        `DELETE FROM public.favourites WHERE user_id=$1 AND tur_id=$2`,
+        [ctx.userId, turId]
+      );
+      if (del.rowCount && del.rowCount > 0) return false; // false = nå er den ikke favoritt
 
-    await pool.query(
-      `INSERT INTO public.favourites (user_id, tur_id)
+      await pool.query(
+        `INSERT INTO public.favourites (user_id, tur_id)
        VALUES ($1, $2)
        ON CONFLICT (user_id, tur_id) DO NOTHING`,
-      [ctx.userId, turId]
-    );
-    return true; // true = nå er den favoritt
-  },
+        [ctx.userId, turId]
+      );
+      return true; // true = nå er den favoritt
+    },
     register: async (_: any, { input }: any, ctx: any) => {
       const email = String(input.email).toLowerCase().trim();
       if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error("Ugyldig e-post");
-      if (String(input.password).length < 8) throw new Error("Passord må være minst 8 tegn");
+      if (String(input.password).length < 8)
+        throw new Error("Passord må være minst 8 tegn");
 
       const hash = await argon2.hash(input.password);
       let user;
@@ -349,7 +371,8 @@ Tur: {
         );
         user = rows[0];
       } catch (e: any) {
-        if (String(e?.message).includes("unique")) throw new Error("E-post er allerede i bruk");
+        if (String(e?.message).includes("unique"))
+          throw new Error("E-post er allerede i bruk");
         throw e;
       }
       ctx.setAuthCookie(signJwt(user.id));
@@ -372,7 +395,6 @@ Tur: {
     },
 
     logout: async (_: any, __: any, ctx: any) => (ctx.clearAuthCookie(), true),
-    
 
     async upsertReview(_: any, { turId, rating, melding }: any, ctx: any) {
       if (!ctx.userId) throw new Error("Krever innlogging");
@@ -392,7 +414,6 @@ Tur: {
 
       const r = rows[0];
 
-      
       const user = await getUserById(ctx.userId);
 
       return {
@@ -405,6 +426,5 @@ Tur: {
         user,
       };
     },
-    
   },
 };

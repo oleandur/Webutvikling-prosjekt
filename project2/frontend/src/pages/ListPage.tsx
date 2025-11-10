@@ -1,7 +1,7 @@
 import "../styles/global.css";
 import "../styles/HomePage.css";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import NavBar from "../components/NavBar";
 import TripCard from "../components/TripCard";
 import Pagination from "../components/Pagination";
@@ -9,6 +9,10 @@ import Filters from "../components/Filters";
 import { useFilterState } from "../hooks/useFilterState";
 import { useTurer } from "../hooks/useTurer";
 import Footer from "../components/Footer";
+import { useMediaQuery } from "../hooks/useMediaQuery";
+import EmptyState from "../components/EmptyStateProps";
+
+
 
 export default function ListPage() {
   const filters = useFilterState("turfinder:filters");
@@ -24,6 +28,11 @@ export default function ListPage() {
     clearFilters,
   } = filters;
 
+  const isDesktop = useMediaQuery("(min-width: 1200px)");
+  const isTablet  = useMediaQuery("(min-width: 768px)");
+
+  const pageSize = isDesktop ? 20 : isTablet ? 15 : 10;
+
   const {
     trips,
     loading,
@@ -33,7 +42,37 @@ export default function ListPage() {
     setPage,
     goNext,
     setApplied,
-  } = useTurer(getActiveCombo());
+  } = useTurer(getActiveCombo(), { PAGE_SIZE: pageSize });
+
+  useEffect(() => {
+    const nextApplied = {
+      q: q || "",
+      type,
+      vanskelighet,
+      sort,
+    };
+    setPage(1);
+    setApplied(nextApplied);
+    
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [type, vanskelighet, sort]);
+
+  
+  function clearOnlySearch() {
+    // Remove only the search query but keep filters active.
+    // Assuming your filter hook exposes setQ + activateFiltersOnly:
+    filters.setQ("");
+    setPage(1);
+    activateFiltersOnly();
+    setApplied({
+      q: "",
+      type,
+      vanskelighet,
+      sort,
+    });
+  }
+
+  const hasActiveFilters = type !== undefined || vanskelighet !== undefined;
 
   function handleSearchSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -54,7 +93,6 @@ export default function ListPage() {
   function handleFilterSubmit(e: React.FormEvent) {
     e.preventDefault();
     setPage(1);
-
 
     activateFiltersOnly();
 
@@ -85,10 +123,10 @@ export default function ListPage() {
       <NavBar />
 
       <header className="container">
-        <h1 className="section__title" style={{marginTop: "1rem"}}>Turer</h1>
-            <p className="subtitle">
-              Søk og filtrer blant alle våre turer!
-            </p>
+        <h1 className="section__title" style={{ marginTop: "1rem" }}>
+          Turer
+        </h1>
+        <p className="subtitle">Søk og filtrer blant alle våre turer!</p>
       </header>
 
       <main id="main" className="container">
@@ -104,7 +142,8 @@ export default function ListPage() {
           <h3 id="results" className="sr-only">
             Resultater
           </h3>
-          <ul
+            {trips.length > 0 ? (
+              <ul
             className="cards-list"
             aria-label="Liste av TurCards"
             aria-live="polite"
@@ -112,7 +151,16 @@ export default function ListPage() {
             {trips.map((trip) => (
               <TripCard key={trip.id} trip={trip} />
             ))}
-          </ul>
+            </ul>
+          ) : (
+            <li className="empty-state">
+              <EmptyState
+                q={filters.activeQ ?? q}
+                hasActiveFilters={hasActiveFilters}
+                onClearAll={handleClear}
+                onClearSearch={clearOnlySearch} />
+          </li>  
+          )}
 
           <Pagination
             currentPage={page}
@@ -126,7 +174,7 @@ export default function ListPage() {
         </section>
       </main>
 
-        <Footer/>
-        </>
-    );
+      <Footer />
+    </>
+  );
 }
