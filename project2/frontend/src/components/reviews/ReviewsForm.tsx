@@ -1,4 +1,5 @@
-// components/reviews/ReviewsForm.tsx
+import { useState } from "react";
+
 type Props = {
   rating: number;
   setRating: (n: number) => void;
@@ -10,7 +11,7 @@ type Props = {
 };
 
 export default function ReviewsForm({
-  rating,
+  rating = 0,
   setRating,
   melding,
   setMelding,
@@ -18,6 +19,27 @@ export default function ReviewsForm({
   onSubmit,
   hasMyReview,
 }: Props) {
+  const [errorMessage, setErrorMessage] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (saving || rating < 1) {
+      e.preventDefault();
+      setErrorMessage("Du må legge til en stjernerating for å publisere omtale.");
+      setSuccessMessage("");
+    } else {
+      setErrorMessage("");
+      // viser melding etter vellykket publisering/oppdatering
+      const message = hasMyReview
+        ? "Omtalen din er oppdatert!"
+        : "Omtalen din er publisert!";
+      setSuccessMessage(message);
+
+      // skjul meldingen etter 3 sekunder
+      setTimeout(() => setSuccessMessage(""), 3000);
+    }
+  };
+
   return (
     <>
       <h3>{hasMyReview ? "Rediger din omtale" : "Skriv en omtale"}</h3>
@@ -32,8 +54,7 @@ export default function ReviewsForm({
           <legend className="sr-only">Din vurdering</legend>
           <label className="reviews_label">Rating (1–5)</label>
 
-          {/* ⭐⭐⭐⭐⭐  clickable stars */}
-          <div className="reviews_stars" aria-label="Velg rating">
+          <span className="reviews_stars" aria-label="Velg rating">
             {[1, 2, 3, 4, 5].map((n) => (
               <button
                 key={n}
@@ -49,13 +70,10 @@ export default function ReviewsForm({
                 </span>
               </button>
             ))}
-            <output
-              aria-live="polite"
-              style={{ marginLeft: ".5rem" }}
-            >
-              {rating ? `${rating}/5` : "–"}
+            <output aria-live="polite" style={{ marginLeft: ".5rem" }}>
+              {rating ? `${rating}/5` : ""}
             </output>
-          </div>
+          </span>
         </fieldset>
 
         <fieldset>
@@ -78,7 +96,7 @@ export default function ReviewsForm({
             <button
               className="knapp"
               type="submit"
-              disabled={saving || rating < 1}
+              onClick={handleClick}
             >
               {saving
                 ? "Lagrer…"
@@ -89,9 +107,20 @@ export default function ReviewsForm({
           </li>
         </menu>
 
+        {errorMessage && (
+          <p className="reviews_error" style={{ color: "red", marginTop: "0.5rem" }}>
+            {errorMessage}
+          </p>
+        )}
+
+        {successMessage && (
+          <p className="reviews_success" style={{ color: "green", marginTop: "0.5rem" }}>
+            {successMessage}
+          </p>
+        )}
+
         <p id="review-help" className="reviews_help">
-          Du kan ha én omtale per tur. Du kan når som helst oppdatere eller
-          slette den.
+          Du kan ha én omtale per tur. Du kan når som helst oppdatere den.
         </p>
       </form>
     </>

@@ -10,7 +10,7 @@ type Props = {
   to?: string;
   param?: string;
   className?: string;
-  value?: string; // ← NYTT: vis gjeldende søkeverdi
+  value?: string;
 };
 
 export default function SearchBar({
