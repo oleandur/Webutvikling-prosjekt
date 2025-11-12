@@ -1,0 +1,243 @@
+:root {
+  /* Farger */
+  --nb-bg: transparent;
+  --nb-fg: var(--text, #0e1116);
+  --nb-muted: #667085;
+
+  /* Pill-container (lys blå) */
+  --nb-pill-bg: #eaf3ff;
+  --nb-pill-border: rgba(10, 60, 120, 0.12);
+  --nb-pill-shadow:
+    0 2px 6px rgba(2, 6, 23, 0.04), 0 10px 24px rgba(2, 6, 23, 0.08);
+
+  /* Brand/aksent og CTA */
+  --nb-brand: #9a4221; /* #c65a2e */
+  --nb-cta-bg: #0b5168;
+  --nb-cta-bg-hover: #09495d;
+  --nb-cta-fg: #ffffff;
+
+  /* Layout */
+  --nb-fontsize: 1.05rem;
+  --nb-height: 72px;
+  --nb-pad-x: 16px;
+  --nb-gap: 28px;
+  --nb-maxw: 1200px;
+  --nb-radius-outer: 999px;
+  --nb-radius-inner: 12px;
+}
+
+/* Ytre wrapper */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--nb-bg);
+  border-bottom: none;
+  box-shadow: none;
+  padding-block: 10px;
+}
+
+/* Selve "pill"-containeren */
+.navbar_container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  height: auto;                  
+  max-width: calc(100vw - 32px); /* Prevent overflow */
+  margin-inline: 16px; /* Add side padding */
+
+  background: var(--nb-pill-bg);
+  border: 1px solid var(--nb-pill-border);
+  border-radius: var(--nb-radius-outer);
+  padding: 12px 18px;
+  gap: 16px;
+
+  box-shadow: var(--nb-pill-shadow);
+}
+
+/* Brand/venstre side */
+.navbar_brand {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.navbar_brand a {
+  color: var(--nb-fg);
+  text-decoration: none;
+}
+
+.navbar_brand img,
+.navbar_brand .logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-block;
+  object-fit: cover;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+}
+
+/* Menyliste sentrert */
+.navbar_nav {
+  flex: 1;
+}
+.navbar_nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nb-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--nb-fontsize);
+  font-weight: 700;
+}
+
+/* Menylenker. ren tekst, subtil hover */
+.navbar_nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: var(--nb-radius-inner);
+  color: var(--nb-fg);
+  text-decoration: none;
+  line-height: 1;
+  transition:
+    color 0.15s ease,
+    transform 0.05s ease;
+}
+.navbar_nav a:hover {
+  transform: translateY(-1px);
+}
+
+.navbar_nav a.active {
+  color: var(--nb-fg);
+}
+.navbar_nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -10px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--nb-brand);
+}
+
+.navbar_actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar_iconbtn {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--nb-pill-border);
+  background: color-mix(in oklab, var(--nb-pill-bg) 70%, transparent);
+  color: var(--nb-fg);
+  cursor: pointer;
+  transition:
+    transform 0.05s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.navbar_iconbtn:hover {
+  background: color-mix(in oklab, var(--nb-pill-bg) 85%, transparent);
+}
+
+.navbar_cta {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-weight: 800;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: var(--nb-cta-bg);
+  color: var(--nb-cta-fg) !important;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    filter 0.15s ease,
+    transform 0.05s ease,
+    background-color 0.15s ease;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 4px 12px rgba(11, 81, 104, 0.25);
+}
+.navbar_cta:hover {
+  background: var(--nb-cta-bg-hover);
+}
+.navbar_cta:active {
+  transform: translateY(1px);
+}
+
+.navbar_nav a:focus-visible,
+.navbar_brand a:focus-visible,
+.navbar_cta:focus-visible,
+.navbar_iconbtn:focus-visible {
+  outline: 2px solid var(--nb-brand);
+  outline-offset: 3px;
+}
+
+/* Små skjermer – kompakt pill */
+@media (max-width: 720px) {
+  :root {
+    --nb-gap: 16px;
+    --nb-fontsize: 1rem;
+  }
+  .navbar_container {
+    padding: 10px 12px;
+  }
+  .navbar_nav a.active::after {
+    bottom: -8px;
+  }
+}
+
+/* Ekstra små skjermer. la meny wrappe pent */
+@media (max-width: 520px) {
+  .navbar_container { 
+    flex-wrap: wrap; 
+    row-gap: 8px;
+    padding: 10px 12px;
+    margin-inline: 12px; 
+ }
+  .navbar_brand { order: 1; }
+  .navbar_nav   { order: 3; width: 100%; }
+  .navbar_actions { order: 2; margin-left: auto; }
+}
+
+
+.navbar_brand a{
+  background: linear-gradient(90deg, var(--brand), #ff9b70);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent; /* gradient-tekst */
+  font-weight: 800;
+}
+
+.navbar_nav a.active {
+  color: var(--brand);
+}
+.navbar_nav a.active::after {
+  height: 3px;
+  bottom: -10px; /* tydeligere underline */
+  background: linear-gradient(90deg, var(--brand), #ff9b70);
+}
+
+body.dark-mode section.navbar_container{
+  background: lightgrey;
+}

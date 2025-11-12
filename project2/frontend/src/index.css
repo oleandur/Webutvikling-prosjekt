@@ -12,16 +12,19 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-a { text-decoration: none; }
+a {
+  text-decoration: none;
+}
 
 body {
   margin: 0;
   min-width: 320px;
-  min-height: 100vh; 
+  min-height: 100vh;
 }
 
-h1 { line-height: 1.2; }
-
+h1 {
+  line-height: 1.2;
+}
 
 button {
   font: inherit;
@@ -29,4 +32,3 @@ button {
   border: none;
   background: transparent;
 }
-
