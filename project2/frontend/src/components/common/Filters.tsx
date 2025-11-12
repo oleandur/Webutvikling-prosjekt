@@ -3,11 +3,12 @@ import "../../styles/HomePage.css";
 import React from "react";
 import { TurType, Vanskelighet, TurSort } from "../../hooks/useTurer";
 import { useFilterState } from "../../hooks/useFilterState";
+import SearchBar from "./SearchBar";
+import SelectFilter from "../filter/SelectFilter";
 
 type FiltersProps = {
   filters: ReturnType<typeof useFilterState>;
   resultsText: string;
-  onSearchSubmit: (e: React.FormEvent) => void;
   onFilterSubmit: (e: React.FormEvent) => void;
   onClear: () => void;
 };
@@ -15,13 +16,11 @@ type FiltersProps = {
 export default function Filters({
   filters,
   resultsText,
-  onSearchSubmit,
   onFilterSubmit,
   onClear,
 }: FiltersProps) {
   const {
     q,
-    setQ,
     type,
     setType,
     vanskelighet,
@@ -33,55 +32,15 @@ export default function Filters({
   return (
     <>
       <nav aria-label="Primær">
-        <form
-          role="search"
-          aria-label="Søk etter tur"
+        {/* Bruk felles SearchBar – value kommer fra filter-state/URL */}
+        <SearchBar
+          id="q"
+          ariaLabel="Søk etter tur"
           className="searchbar"
-          onSubmit={onSearchSubmit}
-        >
-          <label htmlFor="q" className="sr-only">
-            Hvor vil du på tur?
-          </label>
-
-          <input
-            id="q"
-            type="search"
-            placeholder="Hvor vil du på tur?"
-            className="search-input"
-            autoComplete="off"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-          />
-          <button
-            type="submit"
-            className="search-submit"
-            aria-label="Søk etter tur"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              width="20"
-              height="20"
-              aria-hidden="true"
-            >
-              <circle
-                cx="11"
-                cy="11"
-                r="7"
-                strokeWidth="2"
-                stroke="currentColor"
-                fill="none"
-              />
-              <path
-                d="M20 20l-3.5-3.5"
-                strokeWidth="2"
-                stroke="currentColor"
-                fill="none"
-              />
-            </svg>
-            <span className="sr-only">Søk etter tur</span>
-          </button>
-        </form>
+          to="/liste"
+          param="q"
+          value={q ?? ""}  
+        />
       </nav>
 
       <section aria-labelledby="filters-title">
@@ -89,65 +48,42 @@ export default function Filters({
         <form onSubmit={onFilterSubmit}>
           <menu className="filters" aria-label="Filtre">
             <li>
-              <select
+              <SelectFilter
                 className="chip"
-                aria-label="Velg turtype"
-                value={type ?? ""}
-                onChange={(e) =>
-                  setType((e.target.value || undefined) as TurType | undefined)
-                }
-              >
-                <option value="" aria-label="Alle typer">
-                  Alle typer
-                </option>
-                <option value="FOT" aria-label="Fottur">
-                  Fottur
-                </option>
-                <option value="SKI" aria-label="Skitur">
-                  Skitur
-                </option>
-                <option value="SYKKEL" aria-label="Sykkeltur">
-                  Sykkeltur
-                </option>
-                <option value="BREVANDRING" aria-label="Brevandring">
-                  Brevandring
-                </option>
-              </select>
+                ariaLabel="Velg turtype"
+                value={type}
+                onChange={(val) => setType(val as TurType | undefined)}
+                options={["FOT", "SKI", "SYKKEL", "BREVANDRING"]}
+                optionAriaLabels={[
+                  "Fottur",
+                  "Skitur",
+                  "Sykkeltur",
+                  "Brevandring",
+                ]}
+              />
             </li>
             <li>
-              <select
+              <SelectFilter
                 className="chip"
-                aria-label="Velg Vanskelighetsgrad"
-                value={vanskelighet ?? ""}
-                onChange={(e) =>
-                  setVanskelighet(
-                    (e.target.value || undefined) as Vanskelighet | undefined
-                  )
-                }
-              >
-                <option value="">Alle vanskelighetsgrader</option>
-                <option value="LETT">Lett</option>
-                <option value="MODERAT">Middels</option>
-                <option value="VANSKELIG">Vanskelig</option>
-              </select>
+                ariaLabel="Velg Vanskelighetsgrad"
+                value={vanskelighet}
+                onChange={(val) => setVanskelighet(val as Vanskelighet | undefined)}
+                options={["LETT", "MODERAT", "VANSKELIG"]}
+                optionAriaLabels={["Lett","Moderat","Vanskelig"]}
+              />
             </li>
             <li>
-              <select
+             <SelectFilter
                 className="chip"
-                aria-label="Sorter etter"
+                ariaLabel="Sorter etter"
                 value={sort}
-                onChange={(e) => setSort(e.target.value as TurSort)}
-              >
-                <option value="NAVN_ASC">Navn ↑</option>
-                <option value="NAVN_DESC">Navn ↓</option>
-                <option value="LENGDE_ASC">Lengde ↑</option>
-                <option value="LENGDE_DESC">Lengde ↓</option>
-                <option value="HOYDE_ASC">Høyde ↑</option>
-                <option value="HOYDE_DESC">Høyde ↓</option>
-              </select>
+                onChange={(val) => setSort(val as TurSort)}
+                sortBase={["NAVN", "LENGDE", "HOYDE"]}
+              />
             </li>
           </menu>
         </form>
+
         <button type="button" className="clear-btn" onClick={onClear}>
           ↺ Tilbakestill
         </button>
