@@ -34,7 +34,7 @@
   background: var(--nb-bg);
   border-bottom: none;
   box-shadow: none;
-  padding-block: 10px;
+  padding-block: 10px; 
 }
 
 /* Selve "pill"-containeren */
@@ -54,6 +54,8 @@
   gap: 16px;
 
   box-shadow: var(--nb-pill-shadow);
+  backdrop-filter: blur(10px);
+  
 }
 
 /* Brand/venstre side */

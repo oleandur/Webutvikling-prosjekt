@@ -1,4 +1,3 @@
-// pages/ListPage.tsx
 import "../styles/global.css";
 import "../styles/HomePage.css";
 
@@ -14,14 +13,14 @@ import EmptyState from "../components/common/EmptyStateProps";
 import { useResponsivePageSize } from "../hooks/useResponsivePageSize";
 import { useAppliedFilters } from "../hooks/useAppliedFilters";
 import ErrorMessage from "../components/ui/ErrorMessage";
-import { LoadingState } from "../components/ui/Spinner";
+
+import SkeletonCard from "../components/ui/SkeletonCard";
+
 
 export default function ListPage() {
-  // 1) Filtre + responsiv side-størrelse
   const filters = useFilterState("turfinder:filters");
   const pageSize = useResponsivePageSize();
 
-  // 2) Datahenting
   const {
     trips,
     loading,
@@ -33,8 +32,10 @@ export default function ListPage() {
     setApplied,
   } = useTurer(filters.getActiveCombo(), { PAGE_SIZE: pageSize });
 
-  // 3) Hjelpere for filtreringsskjemaet
   const { q, type, vanskelighet, sort, activateQOnly, clearFilters } = filters;
+
+  
+  
 
   const { submitFilters } = useAppliedFilters(
     filters,
@@ -96,7 +97,11 @@ export default function ListPage() {
         {error ? (
           <ErrorMessage error={error} />
         ) : loading && trips.length === 0 ? (
-          <LoadingState label="Laster turer…" />
+          <ul className="cards-list" aria-hidden="true">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <SkeletonCard key={i} />
+          ))}
+          </ul>
         ) : (
           // Innhold
           <section aria-labelledby="results">

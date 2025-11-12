@@ -1,4 +1,3 @@
-// components/reviews/ReviewsSection.tsx
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery } from "@apollo/client";
 import { Link } from "react-router-dom";
@@ -49,6 +48,7 @@ export default function ReviewsSection({ turId }: Props) {
       variables: { turId, rating, melding: melding.trim() || null },
     });
     await refetch();
+    
   }
 
   const list: ReviewItem[] = (data?.reviewsByTur ?? []) as ReviewItem[];
