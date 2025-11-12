@@ -39,11 +39,9 @@ export default function Map({
     >
       <iframe
         key={`map-${areaPadding}`}
-        title={title}
         src={src}
         style={{ border: 0, width: "100%", height: "100%" }}
         loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
       />
     </aside>
     <figcaption className="sr-only">
