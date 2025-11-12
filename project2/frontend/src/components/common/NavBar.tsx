@@ -1,6 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
-import "../styles/NavBar.css";
-import { ME } from "../graphql/auth";
+import "../../styles/NavBar.css";
+import { ME } from "../../graphql/auth";
 import { useQuery } from "@apollo/client";
 import DarkModeButton from "./DarkModeButton";
 

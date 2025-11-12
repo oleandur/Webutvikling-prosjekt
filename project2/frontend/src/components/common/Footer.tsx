@@ -1,6 +1,6 @@
-import "../styles/Footer.css";
+import "../../styles/Footer.css";
 import { useState } from "react";
-import { scrollToTop } from '../lib/scrollToTop';
+import { scrollToTop } from '../../lib/scrollToTop';
 
 export default function Footer() {
   const year = new Date().getFullYear();

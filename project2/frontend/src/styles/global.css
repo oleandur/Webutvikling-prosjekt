@@ -34,9 +34,9 @@ body {
   background-size: cover;
 }
 
-html {
+/* html {
   overflow-x: hidden;
-}
+} */
 
 header, main, footer {
   background-color: transparent;
@@ -390,6 +390,33 @@ body {
   align-items: center;
 }
 
+
+.skeleton {
+  background: #eee;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 180px;
+  animation: pulse 1.2s infinite;
+}
+.skeleton-img {
+  height: 60%;
+  background: #ddd;
+}
+.skeleton-line {
+  height: 14px;
+  margin: .4rem .6rem;
+  background: #ddd;
+  border-radius: 4px;
+}
+.skeleton-line.short {
+  width: 60%;
+}
+
+@keyframes pulse {
+  0% { opacity:.75 }
+  50% { opacity:1 }
+  100% { opacity:.75 }
+}
 
 body.dark-mode {
   background-color: #1E1E1E;

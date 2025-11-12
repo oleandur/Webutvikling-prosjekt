@@ -2,36 +2,23 @@ import "../styles/global.css";
 import "../styles/HomePage.css";
 
 import { useEffect, useMemo } from "react";
-import NavBar from "../components/NavBar";
-import TripCard from "../components/TripCard";
-import Pagination from "../components/Pagination";
-import Filters from "../components/Filters";
+import { useLocation, useNavigate } from "react-router-dom";
+import NavBar from "../components/common/NavBar";
+import TripCard from "../components/trips/TripCard";
+import Pagination from "../components/common/Pagination";
+import Filters from "../components/common/Filters";
 import { useFilterState } from "../hooks/useFilterState";
 import { useTurer } from "../hooks/useTurer";
-import Footer from "../components/Footer";
-import { useMediaQuery } from "../hooks/useMediaQuery";
-import EmptyState from "../components/EmptyStateProps";
-
-
+import Footer from "../components/common/Footer";
+import EmptyState from "../components/common/EmptyStateProps";
+import { useResponsivePageSize } from "../hooks/useResponsivePageSize";
+import { useAppliedFilters } from "../hooks/useAppliedFilters";
+import ErrorMessage from "../components/ui/ErrorMessage";
+import SkeletonCard from "../components/ui/SkeletonCard";
 
 export default function ListPage() {
   const filters = useFilterState("turfinder:filters");
-
-  const {
-    q,
-    type,
-    vanskelighet,
-    sort,
-    getActiveCombo,
-    activateQOnly,
-    activateFiltersOnly,
-    clearFilters,
-  } = filters;
-
-  const isDesktop = useMediaQuery("(min-width: 1200px)");
-  const isTablet  = useMediaQuery("(min-width: 768px)");
-
-  const pageSize = isDesktop ? 20 : isTablet ? 15 : 10;
+  const pageSize = useResponsivePageSize();
 
   const {
     trips,
@@ -42,81 +29,56 @@ export default function ListPage() {
     setPage,
     goNext,
     setApplied,
-  } = useTurer(getActiveCombo(), { PAGE_SIZE: pageSize });
+  } = useTurer(filters.getActiveCombo(), { PAGE_SIZE: pageSize });
 
-  useEffect(() => {
-    const nextApplied = {
-      q: q || "",
-      type,
-      vanskelighet,
-      sort,
-    };
-    setPage(1);
-    setApplied(nextApplied);
-    
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [type, vanskelighet, sort]);
+  const { q, type, vanskelighet, sort, clearFilters } = filters;
 
-  
-  function clearOnlySearch() {
-    // Remove only the search query but keep filters active.
-    // Assuming your filter hook exposes setQ + activateFiltersOnly:
-    filters.setQ("");
-    setPage(1);
-    activateFiltersOnly();
-    setApplied({
-      q: "",
-      type,
-      vanskelighet,
-      sort,
-    });
-  }
+  const { submitFilters } = useAppliedFilters(
+    filters,
+    [type, vanskelighet, sort],
+    setPage,
+    setApplied
+  );
 
-  const hasActiveFilters = type !== undefined || vanskelighet !== undefined;
-
-  function handleSearchSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setPage(1);
-
-    activateQOnly();
-
-    const nextApplied = {
-      q,
-      type,
-      vanskelighet,
-      sort,
-    };
-
-    setApplied(nextApplied);
-  }
-
-  function handleFilterSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setPage(1);
-
-    activateFiltersOnly();
-
-    const nextApplied = {
-      q: filters.activeQ || "",
-      type,
-      vanskelighet,
-      sort,
-    };
-
-    setApplied(nextApplied);
-  }
+  const location = useLocation();
+  const navigate = useNavigate();
 
   function handleClear() {
-    const reset = clearFilters();
+    // 1) Fjern q fra URL (slik at samme søkeord kan trigges igjen)
+    navigate({ pathname: location.pathname, search: "" }, { replace: true });
+
+    // 2) Reset state
+    const reset = clearFilters(); // nuller type/vanskelighet/sort og q i din hook
+    filters.setQ("");             // sørg for at input er tom med en gang
     setPage(1);
     setApplied(reset);
   }
 
+  const hasActiveFilters = type !== undefined || vanskelighet !== undefined;
+
   const resultsText = useMemo(() => {
-    if (loading) return "Laster turer...";
+    if (loading) return "Laster turer…";
     if (error) return "Kunne ikke laste turer.";
     return `Viser ${trips.length} turer`;
   }, [loading, error, trips.length]);
+
+  // Reager på ?q= i URL og synk både visning og "applied" søk
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const qFromUrl = (params.get("q") ?? "").trim();
+
+    // 1) Oppdater input/filters (visning)
+    filters.setQ(qFromUrl);
+
+    // 2) Apply søket
+    setPage(1);
+    setApplied({
+      q: qFromUrl,
+      type: filters.type,
+      vanskelighet: filters.vanskelighet,
+      sort: filters.sort,
+    });
+  }, [location.search]);
 
   return (
     <>
@@ -133,45 +95,59 @@ export default function ListPage() {
         <Filters
           filters={filters}
           resultsText={resultsText}
-          onSearchSubmit={handleSearchSubmit}
-          onFilterSubmit={handleFilterSubmit}
+          onFilterSubmit={submitFilters}
           onClear={handleClear}
         />
 
-        <section aria-labelledby="results">
-          <h3 id="results" className="sr-only">
-            Resultater
-          </h3>
-            {trips.length > 0 ? (
-              <ul
-            className="cards-list"
-            aria-label="Liste av TurCards"
-            aria-live="polite"
-          >
-            {trips.map((trip) => (
-              <TripCard key={trip.id} trip={trip} />
+        {error ? (
+          <ErrorMessage error={error} />
+        ) : loading && trips.length === 0 ? (
+          <ul className="cards-list" aria-hidden="true">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <SkeletonCard key={i} />
             ))}
-            </ul>
-          ) : (
-            <li className="empty-state">
-              <EmptyState
-                q={filters.activeQ ?? q}
-                hasActiveFilters={hasActiveFilters}
-                onClearAll={handleClear}
-                onClearSearch={clearOnlySearch} />
-          </li>  
-          )}
+          </ul>
+        ) : (
+          <section aria-labelledby="results">
+            <h3 id="results" className="sr-only">
+              Resultater
+            </h3>
 
-          <Pagination
-            currentPage={page}
-            totalPages={totalPages}
-            isLoading={loading}
-            onFirst={() => setPage(1)}
-            onPrev={() => setPage((p) => Math.max(1, p - 1))}
-            onNext={goNext}
-            onLast={() => totalPages && setPage(totalPages)}
-          />
-        </section>
+            {trips.length > 0 ? (
+              <ul className="cards-list" aria-label="Liste av TurCards" aria-live="polite">
+                {trips.map((trip) => (
+                  <TripCard key={trip.id} trip={trip} />
+                ))}
+              </ul>
+            ) : (
+              <li className="empty-state">
+                <EmptyState
+                  q={filters.activeQ ?? q}
+                  hasActiveFilters={hasActiveFilters}
+                  onClearAll={handleClear}
+                  onClearSearch={() => {
+                    // Fjern kun søket (ikke andre filtre)
+                    navigate({ pathname: location.pathname, search: "" }, { replace: true });
+                    filters.setQ("");
+                    setPage(1);
+                    filters.activateFiltersOnly();
+                    setApplied({ q: "", type, vanskelighet, sort });
+                  }}
+                />
+              </li>
+            )}
+
+            <Pagination
+              currentPage={page}
+              totalPages={totalPages}
+              isLoading={loading}
+              onFirst={() => setPage(1)}
+              onPrev={() => setPage((p) => Math.max(1, p - 1))}
+              onNext={goNext}
+              onLast={() => totalPages && setPage(totalPages)}
+            />
+          </section>
+        )}
       </main>
 
       <Footer />
