@@ -1,11 +1,12 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "../../styles/NavBar.css";
-import { ME } from "../../graphql/auth";
-import { useQuery } from "@apollo/client";
 import DarkModeButton from "../DarkModeButton";
+import { useState } from "react";
+import  Links  from "./LinksToOtherPage"
 
 export default function NavBar() {
-  const { data } = useQuery(ME);
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <header className="navbar" role="banner">
       <section className="navbar_container">
@@ -15,64 +16,24 @@ export default function NavBar() {
           </Link>
         </h1>
 
-        <nav aria-label="Hovedmeny" className="navbar_nav">
-          <ul>
-            <li>
-              <NavLink
-                to="/"
-                end
-                className={({ isActive }) => (isActive ? "active" : undefined)}
-              >
-                Forside
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/liste"
-                className={({ isActive }) => (isActive ? "active" : undefined)}
-              >
-                Turer
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/favoritter"
-                className={({ isActive }) => (isActive ? "active" : undefined)}
-              >
-                Favoritter
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/om"
-                className={({ isActive }) => (isActive ? "active" : undefined)}
-              >
-                Om
-              </NavLink>
-            </li>
-            <li>
-              {data?.me ? (
-                <NavLink
-                  to="/user"
-                  className={({ isActive }) =>
-                    isActive ? "active" : undefined
-                  }
-                >
-                  Bruker
-                </NavLink>
-              ) : (
-                <NavLink
-                  to="/auth"
-                  className={({ isActive }) =>
-                    isActive ? "active" : undefined
-                  }
-                >
-                  Logg inn
-                </NavLink>
-              )}
-            </li>
-          </ul>
+        <button
+          className={`navbar_toggle ${menuOpen ? "open" : ""}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Åpne eller lukke hovedmeny"
+          aria-expanded={menuOpen}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav
+          aria-label="Hovedmeny"
+          className={`navbar_nav ${menuOpen ? "open" : ""}`}
+        >
+          <Links />
         </nav>
+
         <DarkModeButton />
       </section>
     </header>

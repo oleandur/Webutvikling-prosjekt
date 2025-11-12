@@ -1,6 +1,8 @@
 import "../../styles/Footer.css";
 import { useState } from "react";
-import { scrollToTop } from '../../lib/scrollToTop';
+import { scrollToTop } from "../../lib/scrollToTop";
+import Links from "./LinksToOtherPage"
+
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -14,7 +16,7 @@ export default function Footer() {
     <footer className="app-footer container" aria-label="Bunnmeny">
       <button className="scroll-top-btn" onClick={scrollToTop}>
         Til toppen
-        </button>
+      </button>
 
       {/* Om siden */}
       <section className="footer-section">
@@ -41,7 +43,7 @@ export default function Footer() {
             />
           </svg>
         </button>
-        <div
+        <span
           className={`footer-content ${openSection === "about" ? "open" : ""}`}
         >
           <p>
@@ -50,7 +52,7 @@ export default function Footer() {
             Utforsk turer av ulike slag i hele Norge. Søk etter stedsnavn eller
             bruk vår filtrering for en flott visning av turer i hele Norge.
           </p>
-        </div>
+        </span>
       </section>
 
       {/* Andre lenker */}
@@ -78,37 +80,11 @@ export default function Footer() {
             />
           </svg>
         </button>
-        <div
+        <nav
           className={`footer-content ${openSection === "links" ? "open" : ""}`}
         >
-          <ul className="footer-links">
-            <li>
-              <a className="footer-link" href="/project2">
-                Forside
-              </a>
-            </li>
-            <li>
-              <a className="footer-link" href="/project2/favoritter">
-                Se Favoritter
-              </a>
-            </li>
-            <li>
-              <a className="footer-link" href="/project2/om">
-                Om nettsiden
-              </a>
-            </li>
-            <li>
-              <a className="footer-link" href="/project2/liste">
-                Se turer
-              </a>
-            </li>
-            <li>
-              <a className="footer-link" href="/project2/auth">
-                Logg inn
-              </a>
-            </li>
-          </ul>
-        </div>
+          <Links ulClassName="footer-links" linkClassName="footer-link"/>
+        </nav>
       </section>
 
       <section className="footer-bottom" aria-label="Opphavsrett">
