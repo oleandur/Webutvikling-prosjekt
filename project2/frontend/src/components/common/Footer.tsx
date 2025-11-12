@@ -1,13 +1,10 @@
 import "../../styles/Footer.css";
 import { useState } from "react";
 import { scrollToTop } from "../../lib/scrollToTop";
-import { ME } from "../../graphql/auth";
-import { useQuery } from "@apollo/client";
-import { NavLink } from "react-router-dom";
+import Links from "./LinksToOtherPage"
 
 
 export default function Footer() {
-  const { data } = useQuery(ME);
   const year = new Date().getFullYear();
   const [openSection, setOpenSection] = useState<string | null>(null);
 
@@ -46,7 +43,7 @@ export default function Footer() {
             />
           </svg>
         </button>
-        <div
+        <span
           className={`footer-content ${openSection === "about" ? "open" : ""}`}
         >
           <p>
@@ -55,7 +52,7 @@ export default function Footer() {
             Utforsk turer av ulike slag i hele Norge. Søk etter stedsnavn eller
             bruk vår filtrering for en flott visning av turer i hele Norge.
           </p>
-        </div>
+        </span>
       </section>
 
       {/* Andre lenker */}
@@ -83,39 +80,11 @@ export default function Footer() {
             />
           </svg>
         </button>
-        <div
+        <nav
           className={`footer-content ${openSection === "links" ? "open" : ""}`}
         >
-          <ul className="footer-links">
-            <li>
-              <NavLink to="/" className="footer-link">
-                Forside
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/favoritter" className="footer-link">
-                Se Favoritter
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/om" className="footer-link">
-                Om nettsiden
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/liste" className="footer-link">
-                Se turer
-              </NavLink>
-            </li>
-            <li>
-              {data?.me ? (
-                <NavLink to="/user" className="footer-link">Bruker</NavLink>
-              ) : (
-                <NavLink to="/auth" className="footer-link">Logg inn</NavLink>
-              )}
-            </li>
-          </ul>
-        </div>
+          <Links ulClassName="footer-links" linkClassName="footer-link"/>
+        </nav>
       </section>
 
       <section className="footer-bottom" aria-label="Opphavsrett">

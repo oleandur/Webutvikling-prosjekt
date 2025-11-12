@@ -1,12 +1,10 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "../../styles/NavBar.css";
-import { ME } from "../../graphql/auth";
-import { useQuery } from "@apollo/client";
 import DarkModeButton from "../DarkModeButton";
 import { useState } from "react";
+import  Links  from "./LinksToOtherPage"
 
 export default function NavBar() {
-  const { data } = useQuery(ME);
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -33,29 +31,7 @@ export default function NavBar() {
           aria-label="Hovedmeny"
           className={`navbar_nav ${menuOpen ? "open" : ""}`}
         >
-          <ul>
-            <li>
-              <NavLink to="/" end>
-                Forside
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/liste">Turer</NavLink>
-            </li>
-            <li>
-              <NavLink to="/favoritter">Favoritter</NavLink>
-            </li>
-            <li>
-              <NavLink to="/om">Om</NavLink>
-            </li>
-            <li>
-              {data?.me ? (
-                <NavLink to="/user">Bruker</NavLink>
-              ) : (
-                <NavLink to="/auth">Logg inn</NavLink>
-              )}
-            </li>
-          </ul>
+          <Links />
         </nav>
 
         <DarkModeButton />
