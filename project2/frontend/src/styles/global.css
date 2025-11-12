@@ -458,3 +458,7 @@ body.dark-mode select.chip{
   background-repeat: no-repeat;
   background-position: right .75rem center;
 }
+
+body.dark-mode section.empty-state{
+  background: #3A3A3A;
+}
