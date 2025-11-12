@@ -46,6 +46,8 @@ export const typeDefs = gql`
     bilderSti: String
     bilderGalleri: String
     isFavourite: Boolean!
+    lat: String
+    lon: String
   }
 
   type Favourite {
@@ -102,6 +104,8 @@ export const typeDefs = gql`
       first: Int = 50
       offset: Int = 0
       sort: TurSort = NAVN_ASC
+      lat: String
+      lon: String
     ): [Tur!]!
 
     me: User
@@ -136,6 +140,8 @@ export const typeDefs = gql`
       vanskelighetsgrad: Vanskelighet!
       bilderSti: String
       bilderGalleri: String
+      lat: String
+      lon: String
     ): Tur!
 
     register(input: RegisterInput!): AuthPayload!
@@ -194,6 +200,8 @@ export const mapRow = (r: any) => ({
   vanskelighetsgrad: fromDbVanske[r.vanskelighetsgrad] ?? "MODERAT",
   bilderSti: r.bilder_sti,
   bilderGalleri: r.bilder_galleri,
+  lat: r.lat,
+  lon: r.lon,
 });
 
 /* Hjelpere */
