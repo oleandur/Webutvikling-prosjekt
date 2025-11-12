@@ -1,4 +1,6 @@
 import "../../styles/UserPage.css";
+import { NavLink } from "react-router-dom";
+
 type Review = { id: string | number; rating: number; createdAt: string; melding?: string; turId: string | number; };
 type Props = {
   loading: boolean;
@@ -27,7 +29,7 @@ export function MyReviewsList({ loading, error, reviews }: Props) {
             </header>
             {r.melding && <p className="review_text">{r.melding}</p>}
             <footer className="review_footer">
-              <a className="knapp sekundar" href={`/tur/${r.turId}`}>Åpne tur</a>
+              <NavLink className="knapp sekundar" to={`/tur/${r.turId}`}>Åpne tur</NavLink>
             </footer>
           </li>
         ))}
