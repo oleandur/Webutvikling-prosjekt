@@ -1,7 +1,8 @@
 import "../styles/global.css";
 import "../styles/HomePage.css";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import NavBar from "../components/common/NavBar";
 import TripCard from "../components/trips/TripCard";
 import Pagination from "../components/common/Pagination";
@@ -13,9 +14,7 @@ import EmptyState from "../components/common/EmptyStateProps";
 import { useResponsivePageSize } from "../hooks/useResponsivePageSize";
 import { useAppliedFilters } from "../hooks/useAppliedFilters";
 import ErrorMessage from "../components/ui/ErrorMessage";
-
 import SkeletonCard from "../components/ui/SkeletonCard";
-
 
 export default function ListPage() {
   const filters = useFilterState("turfinder:filters");
@@ -32,10 +31,7 @@ export default function ListPage() {
     setApplied,
   } = useTurer(filters.getActiveCombo(), { PAGE_SIZE: pageSize });
 
-  const { q, type, vanskelighet, sort, activateQOnly, clearFilters } = filters;
-
-  
-  
+  const { q, type, vanskelighet, sort, clearFilters } = filters;
 
   const { submitFilters } = useAppliedFilters(
     filters,
@@ -44,22 +40,16 @@ export default function ListPage() {
     setApplied
   );
 
-  function clearOnlySearch() {
-    filters.setQ("");
-    setPage(1);
-    filters.activateFiltersOnly();
-    setApplied({ q: "", type, vanskelighet, sort });
-  }
-
-  function handleSearchSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setPage(1);
-    activateQOnly();
-    setApplied({ q, type, vanskelighet, sort });
-  }
+  const location = useLocation();
+  const navigate = useNavigate();
 
   function handleClear() {
-    const reset = clearFilters();
+    // 1) Fjern q fra URL (slik at samme søkeord kan trigges igjen)
+    navigate({ pathname: location.pathname, search: "" }, { replace: true });
+
+    // 2) Reset state
+    const reset = clearFilters(); // nuller type/vanskelighet/sort og q i din hook
+    filters.setQ("");             // sørg for at input er tom med en gang
     setPage(1);
     setApplied(reset);
   }
@@ -71,6 +61,24 @@ export default function ListPage() {
     if (error) return "Kunne ikke laste turer.";
     return `Viser ${trips.length} turer`;
   }, [loading, error, trips.length]);
+
+  // Reager på ?q= i URL og synk både visning og "applied" søk
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const qFromUrl = (params.get("q") ?? "").trim();
+
+    // 1) Oppdater input/filters (visning)
+    filters.setQ(qFromUrl);
+
+    // 2) Apply søket
+    setPage(1);
+    setApplied({
+      q: qFromUrl,
+      type: filters.type,
+      vanskelighet: filters.vanskelighet,
+      sort: filters.sort,
+    });
+  }, [location.search]);
 
   return (
     <>
@@ -84,26 +92,22 @@ export default function ListPage() {
       </header>
 
       <main id="main" className="container">
-        {/* Filtre (samme API/klasser som før) */}
         <Filters
           filters={filters}
           resultsText={resultsText}
-          onSearchSubmit={handleSearchSubmit}
           onFilterSubmit={submitFilters}
           onClear={handleClear}
         />
 
-        {/* Feil- og lastingstilstander */}
         {error ? (
           <ErrorMessage error={error} />
         ) : loading && trips.length === 0 ? (
           <ul className="cards-list" aria-hidden="true">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <SkeletonCard key={i} />
-          ))}
+            {Array.from({ length: 6 }).map((_, i) => (
+              <SkeletonCard key={i} />
+            ))}
           </ul>
         ) : (
-          // Innhold
           <section aria-labelledby="results">
             <h3 id="results" className="sr-only">
               Resultater
@@ -121,7 +125,14 @@ export default function ListPage() {
                   q={filters.activeQ ?? q}
                   hasActiveFilters={hasActiveFilters}
                   onClearAll={handleClear}
-                  onClearSearch={clearOnlySearch}
+                  onClearSearch={() => {
+                    // Fjern kun søket (ikke andre filtre)
+                    navigate({ pathname: location.pathname, search: "" }, { replace: true });
+                    filters.setQ("");
+                    setPage(1);
+                    filters.activateFiltersOnly();
+                    setApplied({ q: "", type, vanskelighet, sort });
+                  }}
                 />
               </li>
             )}
