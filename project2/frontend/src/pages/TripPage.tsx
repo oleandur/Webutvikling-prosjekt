@@ -73,8 +73,12 @@ export default function TripPage() {
         galleri: t.bilderGalleri ?? "",
         sti: t.bilderSti ?? "",
       },
+      lat: t.lat ?? "",
+      lon: t.lon ?? "", 
     };
   }, [data]);
+
+  /*console.log("Trip data:", data);*/
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -145,6 +149,8 @@ export default function TripPage() {
     info: { lengde, tid, høydemeter } = {},
     vanskelighetsgrad,
     bilder: { galleri, sti } = {},
+    lat,
+    lon,
   } = trip;
 
   const vanskelighetEtikett = cap(vanskelighetsgrad);
@@ -219,7 +225,11 @@ export default function TripPage() {
 
     <aside className="fakta-panel" aria-labelledby="kart-tittel">
       <h2 id="kart-tittel">Kart</h2>
-      <Map areaPadding={0.2} height={280} />
+      <Map
+      lat={lat}
+      lon={lon} 
+      areaPadding={0.2} height={280} 
+      />
     </aside>
   </aside>
 </article>

@@ -3,22 +3,23 @@ type MapProps = {
   height?: number;
   className?: string;
   title?: string;
+  lat?: string;
+  lon?: string;
 };
-
-const GALD_LAT = 61.6361;
-const GALD_LON = 8.3136;
 
 export default function Map({
   areaPadding = 0.2, // øk for mer zoom ut, reduser for tettere
   height = 300,
   title = "Galdhøpiggen – kart",
+  lat = "-",
+  lon = "-",
 }: MapProps) {
-  const south = GALD_LAT - areaPadding;
-  const north = GALD_LAT + areaPadding;
-  const west = GALD_LON - areaPadding * 1.6;
-  const east = GALD_LON + areaPadding * 1.6;
+  const south = parseFloat(lat) - areaPadding;
+  const north = parseFloat(lat) + areaPadding;
+  const west = parseFloat(lon) - areaPadding * 1.6;
+  const east = parseFloat(lon) + areaPadding * 1.6;
 
-  const src = `https://www.openstreetmap.org/export/embed.html?bbox=${west},${south},${east},${north}&layer=mapnik&marker=${GALD_LAT},${GALD_LON}`;
+  const src = `https://www.openstreetmap.org/export/embed.html?bbox=${west},${south},${east},${north}&layer=mapnik&marker=${lat},${lon}`;
 
   return (
   <figure
@@ -46,7 +47,7 @@ export default function Map({
       />
     </aside>
     <figcaption className="sr-only">
-      Kart med markør på Galdhøpiggen.
+      Kart med markør på destinasjonen.
     </figcaption>
   </figure>
 );
