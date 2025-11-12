@@ -96,7 +96,9 @@ export default function TripPage() {
                 <li><Link to="/liste" className="knapp sekundar">Flere turer</Link></li>
               </ul>
             </nav>
+            <ReviewsSection turId={trip.id} />
           </section>
+        
 
   {/* HØYRE KOLONNE (sticky): Facts + Kart */}
   <aside className="hoyre-kolonne" aria-label="Sidepanel">
@@ -119,8 +121,9 @@ export default function TripPage() {
       />
     </aside>
   </aside>
-  <ReviewsSection turId={trip.id} />
+  
 </article>
+
       </main>
       <Footer />
     </>

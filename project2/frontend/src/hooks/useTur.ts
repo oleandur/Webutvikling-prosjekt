@@ -26,6 +26,8 @@ export function useTur(id?: string) {
       },
       vanskelighetsgrad: mapVanske(t.vanskelighetsgrad),
       bilder: { galleri: t.bilderGalleri ?? "", sti: t.bilderSti ?? "" },
+      lat: t.lat ?? "",
+      lon : t.lon ?? "",
     };
   }, [data]);
 

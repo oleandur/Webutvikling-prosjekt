@@ -79,6 +79,7 @@ export default function Filters({
                 value={sort}
                 onChange={(val) => setSort(val as TurSort)}
                 sortBase={["NAVN", "LENGDE", "HOYDE"]}
+                options={[]}
               />
             </li>
           </menu>

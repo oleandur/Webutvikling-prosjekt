@@ -2,7 +2,7 @@ import { Link, NavLink } from "react-router-dom";
 import "../../styles/NavBar.css";
 import { ME } from "../../graphql/auth";
 import { useQuery } from "@apollo/client";
-import DarkModeButton from "./DarkModeButton";
+import DarkModeButton from "../DarkModeButton";
 
 export default function NavBar() {
   const { data } = useQuery(ME);

@@ -1,5 +1,4 @@
 import { useLocation, Routes, Route } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
 
 import HomePage from "../../pages/HomePage";
 import TripPage from "../../pages/TripPage";
@@ -14,7 +13,6 @@ export default function AppRoutes() {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<HomePage />} />
         <Route path="/user" element={<UserPage />} />
@@ -25,6 +23,5 @@ export default function AppRoutes() {
         <Route path="/liste" element={<ListPage />} />
         <Route path="*" element={<ErrorPage statusCode={404} />} />
       </Routes>
-    </AnimatePresence>
   );
 }
