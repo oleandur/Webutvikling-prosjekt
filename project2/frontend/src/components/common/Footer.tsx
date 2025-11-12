@@ -1,9 +1,10 @@
-import "../styles/Footer.css";
+import "../../styles/Footer.css";
 import { useState } from "react";
-import { scrollToTop } from "../lib/scrollToTop";
-import { ME } from "../graphql/auth";
+import { scrollToTop } from "../../lib/scrollToTop";
+import { ME } from "../../graphql/auth";
 import { useQuery } from "@apollo/client";
 import { NavLink } from "react-router-dom";
+
 
 export default function Footer() {
   const { data } = useQuery(ME);

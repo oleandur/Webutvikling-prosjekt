@@ -31,7 +31,7 @@ export const resolvers = {
       if (ctx.userId) {
         const sql = `
         SELECT t.id, t.navn, t.lokasjon, t.turtype, t.lengde_km, t.hoydemeter, t.tid,
-               t.vanskelighetsgrad, t.bilder_sti, t.bilder_galleri,
+               t.vanskelighetsgrad, t.bilder_sti, t.bilder_galleri, t.lat, t.lon,
                (f.user_id IS NOT NULL) AS is_favourite
         FROM public.tur t
         LEFT JOIN public.favourites f
@@ -46,7 +46,7 @@ export const resolvers = {
         // ikke innlogget → false
         const sql = `
         SELECT id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid,
-               vanskelighetsgrad, bilder_sti, bilder_galleri
+               vanskelighetsgrad, bilder_sti, bilder_galleri, lat, lon
         FROM public.tur
         WHERE id = $1
         LIMIT 1`;
@@ -102,7 +102,7 @@ export const resolvers = {
         const userIndex = params.push(ctx.userId);
         const sql = `
         SELECT t.id, t.navn, t.lokasjon, t.turtype, t.lengde_km, t.hoydemeter, t.tid,
-               t.vanskelighetsgrad, t.bilder_sti, t.bilder_galleri,
+               t.vanskelighetsgrad, t.bilder_sti, t.bilder_galleri, t.lat, t.lon,
                (f.user_id IS NOT NULL) AS is_favourite
         FROM public.tur t
         LEFT JOIN public.favourites f
@@ -115,7 +115,7 @@ export const resolvers = {
       } else {
         const sql = `
         SELECT t.id, t.navn, t.lokasjon, t.turtype, t.lengde_km, t.hoydemeter, t.tid,
-               t.vanskelighetsgrad, t.bilder_sti, t.bilder_galleri
+               t.vanskelighetsgrad, t.bilder_sti, t.bilder_galleri, t.lat, t.lon
         FROM public.tur t
         ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
         ORDER BY ${orderBy}
@@ -279,12 +279,14 @@ export const resolvers = {
         vanskelighetsgrad: string;
         bilderSti?: string;
         bilderGalleri?: string;
+        lat?: string;
+        lon?: string;
       }
     ) {
       const sql = `
         INSERT INTO public.tur
           (id, navn, lokasjon, turtype, lengde_km, hoydemeter, tid,
-           vanskelighetsgrad, bilder_sti, bilder_galleri)
+           vanskelighetsgrad, bilder_sti, bilder_galleri, lat, lon)
         VALUES
           ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
         ON CONFLICT (id) DO UPDATE SET
@@ -297,6 +299,8 @@ export const resolvers = {
           vanskelighetsgrad = EXCLUDED.vanskelighetsgrad,
           bilder_sti = EXCLUDED.bilder_sti,
           bilder_galleri = EXCLUDED.bilder_galleri
+          lat = EXCLUDED.lat,
+          lon = EXCLUDED.lon
         RETURNING *`;
 
       const params = [
@@ -310,6 +314,8 @@ export const resolvers = {
         toDbVanske[args.vanskelighetsgrad] ?? "moderat",
         args.bilderSti ?? null,
         args.bilderGalleri ?? null,
+        args.lat ?? null,
+        args.lon ?? null,
       ];
 
       const { rows } = await pool.query(sql, params);

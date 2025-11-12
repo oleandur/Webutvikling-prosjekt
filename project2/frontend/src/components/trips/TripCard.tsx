@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import "../styles/TripCard.css";
+import "../../styles/TripCard.css";
 import FavouriteButton from "./FavouriteButton";
+import { activityIcon, activityLabel, capitalize } from "../../utils/turUtils";
 
 export type TripInfo = {
   lengde?: string;
@@ -23,6 +24,8 @@ export type Trip = {
   vanskelighetsgrad: "lett" | "middels" | "vanskelig" | string;
   bilder?: TripImages;
   isFavourite?: boolean;
+  lat?: string;
+  lon?: string;
 };
 
 type TripCardProps = {
@@ -38,6 +41,8 @@ export default function TripCard({ trip }: TripCardProps) {
     info,
     vanskelighetsgrad = "middels",
     bilder,
+    lat,
+    lon,
   } = trip;
 
   const lengde = info?.lengde ?? "–";
@@ -46,8 +51,8 @@ export default function TripCard({ trip }: TripCardProps) {
 
   const difficultyLabel = capitalize(vanskelighetsgrad);
   const regionLabel = capitalize(lokasjon);
-  const activityIcon = getActivityIcon(turtype);
-  const difficultyIcon = getActivityIcon(vanskelighetsgrad);
+  const actIcon = activityIcon(turtype);
+  const difficultyIcon = activityIcon(vanskelighetsgrad);
 
   return (
     <li className="cards-list_item">
@@ -115,10 +120,10 @@ export default function TripCard({ trip }: TripCardProps) {
               </li>
               <li className="turkort_metaItem" title={`Turtype: ${turtype}`}>
                 <span className="turkort_metaIcon" aria-hidden="true">
-                  {activityIcon}
+                  {actIcon}
                 </span>
                 <span className="turkort_metaText">
-                  {labelForActivity(turtype)}
+                  {activityLabel(turtype)}
                 </span>
               </li>
             </ul>
@@ -130,10 +135,7 @@ export default function TripCard({ trip }: TripCardProps) {
 }
 
 // Hjelpefunksjoner
-function capitalize(s: string) {
-  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
-}
-function labelForActivity(t: string) {
+/* function labelForActivity(t: string) {
   switch (t) {
     case "fot":
       return "Fottur";
@@ -144,8 +146,8 @@ function labelForActivity(t: string) {
     default:
       return capitalize(t);
   }
-}
-function getActivityIcon(t: string) {
+} */
+/* function getActivityIcon(t: string) {
   switch (t) {
     case "fot":
       return "🥾";
@@ -157,3 +159,4 @@ function getActivityIcon(t: string) {
       return "🧭";
   }
 }
+ */

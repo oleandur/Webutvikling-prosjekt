@@ -1,4 +1,3 @@
-// utils/scrollToTop.ts
 export function scrollToTop() {
   // Kandidater i typiske React/Router-layouts
   const candidates: (HTMLElement | Element | null)[] = [

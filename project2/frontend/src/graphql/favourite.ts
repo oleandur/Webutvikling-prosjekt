@@ -32,6 +32,8 @@ export const GET_MY_FAVOURITE_TRIPS = gql`
       bilderGalleri
       bilderSti
       isFavourite
+      lat
+      lon
     }
   }
 `;
