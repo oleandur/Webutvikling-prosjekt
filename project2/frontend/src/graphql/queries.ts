@@ -30,6 +30,8 @@ export const GET_TURER = gql`
       bilderGalleri
       bilderSti
       isFavourite
+      lat
+      lon
     }
   }
 `;
@@ -48,6 +50,8 @@ export const GET_TUR = gql`
       bilderGalleri
       bilderSti
       isFavourite
+      lat
+      lon
     }
   }
 `;
