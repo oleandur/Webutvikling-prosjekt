@@ -24,6 +24,8 @@ export type Trip = {
   vanskelighetsgrad: "lett" | "middels" | "vanskelig" | string;
   bilder?: TripImages;
   isFavourite?: boolean;
+  lat?: string;
+  lon?: string;
 };
 
 type TripCardProps = {
@@ -39,6 +41,8 @@ export default function TripCard({ trip }: TripCardProps) {
     info,
     vanskelighetsgrad = "middels",
     bilder,
+    lat,
+    lon,
   } = trip;
 
   const lengde = info?.lengde ?? "–";

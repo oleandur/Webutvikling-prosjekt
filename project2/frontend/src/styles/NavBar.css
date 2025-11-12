@@ -239,3 +239,7 @@
   bottom: -10px; /* tydeligere underline */
   background: linear-gradient(90deg, var(--brand), #ff9b70);
 }
+
+body.dark-mode section.navbar_container{
+  background: lightgrey;
+}

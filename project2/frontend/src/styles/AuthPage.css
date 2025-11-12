@@ -18,7 +18,15 @@ main.container_Auth > header h1 {
   font-weight: 700;
 }
 
-.chip_Auth {
+.container_Auth {
+  background: var(--panel, #fafafa);
+}
+
+.container_Auth {
+  background: var(--panel, #fafafa);
+}
+
+.chip_Auth{
   display: inline-grid;
   padding: 0.7rem 0.9rem;
   font-size: 0.95rem;
@@ -139,5 +147,15 @@ form [role="alert"] {
   }
   .chip {
     padding: 0.7rem 0.9rem;
+  }
+}
+
+body.dark-mode .container_Auth {
+  background: #3A3A3A;
+  label{
+    color: #E0E0E0;
+  }
+  h1 {
+    color: #E0E0E0;
   }
 }

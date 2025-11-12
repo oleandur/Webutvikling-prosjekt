@@ -136,10 +136,14 @@
   color: var(--brand);
   font-weight: 700;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  span {
+    color: #9a4221;
+  }
   transition:
     transform 0.06s ease,
     box-shadow 0.15s ease,
     background 0.15s ease;
+  
 }
 .fav:hover {
   transform: translateY(-1px);
@@ -149,7 +153,7 @@
   color: #fff;
   border-color: transparent;
   color: black;
-  box-shadow: 0 10px 22px gold;
+  box-shadow: 0 10px 20px gold;
   animation: fav-pop 0.16s ease-out;
 }
 @keyframes fav-pop {
@@ -169,4 +173,21 @@
 }
 .turkort_bilde {
   filter: saturate(1.03);
+}
+
+body.dark-mode article.turkort, body.dark-mode .fakta-panel {
+  background: #3A3A3A;
+}
+
+body.dark-mode textarea{
+  background: lightgray;
+}
+
+body.dark-mode .fav[data-active="true"]{
+  box-shadow: 0 0px 10px gold;
+  span{color: #9a4221;}
+}
+
+body.dark-mode .fav {
+  span{color: #9a4221;}
 }
