@@ -1,8 +1,12 @@
 import "../styles/Footer.css";
 import { useState } from "react";
-import { scrollToTop } from '../lib/scrollToTop';
+import { scrollToTop } from "../lib/scrollToTop";
+import { ME } from "../graphql/auth";
+import { useQuery } from "@apollo/client";
+import { NavLink } from "react-router-dom";
 
 export default function Footer() {
+  const { data } = useQuery(ME);
   const year = new Date().getFullYear();
   const [openSection, setOpenSection] = useState<string | null>(null);
 
@@ -14,7 +18,7 @@ export default function Footer() {
     <footer className="app-footer container" aria-label="Bunnmeny">
       <button className="scroll-top-btn" onClick={scrollToTop}>
         Til toppen
-        </button>
+      </button>
 
       {/* Om siden */}
       <section className="footer-section">
@@ -83,29 +87,31 @@ export default function Footer() {
         >
           <ul className="footer-links">
             <li>
-              <a className="footer-link" href="/project2">
+              <NavLink to="/" className="footer-link">
                 Forside
-              </a>
+              </NavLink>
             </li>
             <li>
-              <a className="footer-link" href="/project2/favoritter">
+              <NavLink to="/favoritter" className="footer-link">
                 Se Favoritter
-              </a>
+              </NavLink>
             </li>
             <li>
-              <a className="footer-link" href="/project2/om">
+              <NavLink to="/om" className="footer-link">
                 Om nettsiden
-              </a>
+              </NavLink>
             </li>
             <li>
-              <a className="footer-link" href="/project2/liste">
+              <NavLink to="/liste" className="footer-link">
                 Se turer
-              </a>
+              </NavLink>
             </li>
             <li>
-              <a className="footer-link" href="/project2/auth">
-                Logg inn
-              </a>
+              {data?.me ? (
+                <NavLink to="/user" className="footer-link">Bruker</NavLink>
+              ) : (
+                <NavLink to="/auth" className="footer-link">Logg inn</NavLink>
+              )}
             </li>
           </ul>
         </div>
