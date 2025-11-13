@@ -21,7 +21,7 @@ export default function AppRoutes() {
         <Route path="/favoritter" element={<FavouritePage />} />
         <Route path="/om" element={<AboutPage />} />
         <Route path="/liste" element={<ListPage />} />
-        <Route path="*" element={<ErrorPage statusCode={404} />} />
+        <Route path="*" element={<ErrorPage />} />
       </Routes>
   );
 }
