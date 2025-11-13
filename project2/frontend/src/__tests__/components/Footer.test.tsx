@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import Footer from '../../components/Footer';
+import Footer from '../../components/common/Footer';
 import { describe, expect, test, vi } from 'vitest';
 
 describe('Footer scroll-to-top', () => {
