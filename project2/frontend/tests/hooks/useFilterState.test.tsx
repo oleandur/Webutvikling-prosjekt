@@ -53,7 +53,7 @@ describe('useFilterState', () => {
     const { result } = renderHook(() => useFilterState('testkey'), { wrapper })
 
     act(() => {
-      result.current.activateQOnly('nytur')
+      result.current.activateQOnly()
     })
 
     // Hookens nåværende oppførsel: beholder tidligere activeQ fra URL ('skog')
