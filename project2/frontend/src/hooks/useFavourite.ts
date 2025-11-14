@@ -1,65 +1,82 @@
 import { useEffect, useMemo, useState } from "react";
-import { useMutation, useQuery } from "@apollo/client";
-import { ME } from "../graphql/auth";
+import { ApolloCache, useMutation} from "@apollo/client";
+
 import { TOGGLE_FAVOURITE, GET_MY_FAVOURITE_TRIPS } from "../graphql/favourite";
 import { isFavourite, addFavourite, removeFavourite } from "../lib/favourites";
 import type { Trip } from "../components/trips/TripCard";
+import { useMe } from "./useMe";
+
+
+type ToggleFavouriteData = { toggleFavourite: boolean };
+type ToggleFavouriteVars = { turId: number };
+
+type MyFavouriteTripsData = { myFavouriteTrips: Trip[] };
+type MyFavouriteTripsVars = { first: number; offset: number };
 
 export function useFavourite(trip: Trip) {
-  const { data: meData } = useQuery(ME);
-  const loggedIn = !!meData?.me;
+  const { me }= useMe();
+  const loggedIn = !!me
 
   const initialFav = useMemo(
     () =>
-      typeof trip.isFavourite === "boolean"
-        ? trip.isFavourite
-        : isFavourite(trip.id),
+      typeof trip.isFavourite === "boolean" ? trip.isFavourite : isFavourite(trip.id),
     [trip.id, trip.isFavourite]
   );
-  const [fav, setFav] = useState(initialFav);
+  const [fav, setFav] = useState<boolean>(initialFav);
   useEffect(() => setFav(initialFav), [initialFav]);
 
-  const [toggleFavourite, { loading }] = useMutation(TOGGLE_FAVOURITE, {
+  const [toggleFavourite, { loading }] = useMutation<
+    ToggleFavouriteData,
+    ToggleFavouriteVars
+  >(TOGGLE_FAVOURITE, {
     variables: { turId: trip.id },
-    optimisticResponse: () => ({ toggleFavourite: !fav }),
-    update(cache, { data }) {
+    optimisticResponse: { toggleFavourite: !fav },
+    update(cache: ApolloCache<ToggleFavouriteData>, { data }) {
       const next = data?.toggleFavourite ?? !fav;
-      const id = cache.identify({ __typename: "Tur", id: String(trip.id) });
-      if (id) {
-        cache.modify({ id, fields: { isFavourite: () => next } });
+
+      const cacheId = cache.identify({ __typename: "Tur", id: String(trip.id) });
+      if (cacheId) {
+        cache.modify({
+          id: cacheId,
+          fields: {
+            isFavourite: () => next,
+          },
+        });
       }
       try {
-        cache.updateQuery(
+        cache.updateQuery<MyFavouriteTripsData, MyFavouriteTripsVars>(
           {
             query: GET_MY_FAVOURITE_TRIPS,
             variables: { first: 50, offset: 0 },
           },
-          (prev: any) => {
+          (prev) => {
             if (!prev) return prev;
-            const exists = prev.myFavouriteTrips?.some(
-              (t: any) => Number(t.id) === trip.id
-            );
+
+            const list = prev.myFavouriteTrips ?? [];
+            const exists = list.some((t) => Number((t as { id: number | string }).id) === trip.id);
+
             if (next && !exists) {
               return {
                 ...prev,
-                myFavouriteTrips: [
-                  { ...trip, isFavourite: true },
-                  ...(prev.myFavouriteTrips ?? []),
-                ],
+                myFavouriteTrips: [{ ...trip, isFavourite: true }, ...list],
               };
             }
+
             if (!next && exists) {
               return {
                 ...prev,
-                myFavouriteTrips: prev.myFavouriteTrips.filter(
-                  (t: any) => Number(t.id) !== trip.id
+                myFavouriteTrips: list.filter(
+                  (t) => Number((t as { id: number | string }).id) !== trip.id
                 ),
               };
             }
+
             return prev;
           }
         );
-      } catch {}
+      } catch {
+          //
+      }
     },
     onError() {
       setFav((x) => !x);

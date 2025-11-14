@@ -1,8 +1,36 @@
 import * as service from "./service.js";
+import type { Pool } from "pg";
+import { buildLoaders } from "../../common/dataloaders.js";
+
+type TurParent = {
+  id: number;
+  isFavourite?: boolean;
+};
+
+type UpsertTurArgs = {
+  id: number;
+  navn: string;
+  lokasjon?: string;
+  turtype: string;
+  lengdeKm?: number;
+  hoydemeter?: number;
+  tid?: string;
+  vanskelighetsgrad: string;
+  bilderSti?: string;
+  bilderGalleri?: string;
+  lat?: string;
+  lon?: string;
+};
+
+type GraphQLContext = {
+  userId: string;
+  pool: Pool;
+  loaders: ReturnType<typeof buildLoaders>;
+};
 
 export const resolvers = {
   Tur: {
-    isFavourite: (parent: any, _: any, ctx: any) => {
+    isFavourite: (parent: TurParent, _: unknown, ctx: GraphQLContext) => {
       if (typeof parent.isFavourite === "boolean") return parent.isFavourite;
       if (!ctx.userId) return false;
       return ctx.loaders.favouriteByTurId.load(parent.id);
@@ -10,15 +38,21 @@ export const resolvers = {
   },
 
   Query: {
-    tur: (_: any, { id }: { id: number }, ctx: any) =>
+    tur: (_: unknown, { id }: { id: number }, ctx: GraphQLContext) =>
       service.getTur(ctx, Number(id)),
 
-    turer: (_: any, args: any, ctx: any) => service.listTurer(ctx, args),
+    turer: (_: unknown, args: Record<string, unknown>, ctx: GraphQLContext) =>
+      service.listTurer(ctx, args),
 
-    turerCount: (_: any, args: any, ctx: any) => service.turerCount(ctx, args),
+    turerCount: (
+      _: unknown,
+      args: Record<string, unknown>,
+      ctx: GraphQLContext
+    ) => service.turerCount(ctx, args),
   },
 
   Mutation: {
-    upsertTur: (_: any, args: any, ctx: any) => service.upsertTur(ctx, args),
+    upsertTur: (_: unknown, args: UpsertTurArgs, ctx: GraphQLContext) =>
+      service.upsertTur(ctx, args),
   },
 };

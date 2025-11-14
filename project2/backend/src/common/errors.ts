@@ -55,8 +55,7 @@ export function toGraphQLError(err: unknown): GraphQLError {
  * Skjuler detaljer ved interne feil, lar domenefeil passere.
  */
 export function formatError(
-  formattedError: GraphQLFormattedError,
-  _rawError: unknown
+  formattedError: GraphQLFormattedError
 ): GraphQLFormattedError {
   const code = formattedError.extensions?.["code"];
 

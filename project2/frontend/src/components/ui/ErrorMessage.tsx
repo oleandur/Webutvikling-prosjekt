@@ -6,6 +6,15 @@ type Props = {
   className?: string;
 };
 
+function hasMessage(x: unknown): x is { message: string } {
+  return (
+    typeof x === "object" &&
+    x !== null &&
+    "message" in x &&
+    typeof (x as { message?: unknown }).message === "string"
+  );
+}
+
 export default function ErrorMessage({
   title = "Noe gikk galt",
   error,
@@ -17,7 +26,9 @@ export default function ErrorMessage({
     details ??
     (typeof error === "string"
       ? error
-      : ((error as any)?.message ?? "Kunne ikke laste innholdet. Prøv igjen."));
+      : hasMessage(error)
+      ? error.message
+      : "Kunne ikke laste innholdet. Prøv igjen.");
 
   return (
     <section

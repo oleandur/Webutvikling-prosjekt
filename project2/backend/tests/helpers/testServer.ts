@@ -3,16 +3,32 @@ import http from "http";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { ApolloServer } from "@apollo/server";
-import { expressMiddleware } from "@apollo/server/express4";
+import { expressMiddleware, type ExpressContextFunctionArgument, } from "@apollo/server/express4";
 import { ApolloServerPluginDrainHttpServer } from "@apollo/server/plugin/drainHttpServer";
+import type { GraphQLFormattedError } from "graphql";
 import { typeDefs, resolvers } from "../../src/api/schema.js";
 import { createContext } from "../../src/api/context.js";
 
 // Keep errors readable in tests
-const testFormatError = (formattedError: any, fullError: any) => {
-    const original = (fullError as any)?.originalError as Error | undefined;
-    const msg = original?.message || formattedError?.message || "Error";
-    return { ...formattedError, message: msg };
+const testFormatError = (
+    formattedError: GraphQLFormattedError, 
+    fullError: unknown
+): GraphQLFormattedError => {
+  let original: Error | undefined;
+
+  if (fullError instanceof Error) {
+    original = fullError;
+  } else if (
+    typeof fullError === "object" &&
+    fullError !== null &&
+    "originalError" in fullError &&
+    (fullError as { originalError?: unknown }).originalError instanceof Error
+  ) {
+    original = (fullError as { originalError?: undefined }).originalError;
+  }
+
+  const msg = original?.message || formattedError.message || "Error";
+  return { ...formattedError, message: msg };
 };
 
 export async function start() {
@@ -36,8 +52,8 @@ export async function start() {
     app.use(
         '/graphql',
         expressMiddleware(apollo, {
-            context: async ({ req, res }) => {
-                const ctx = createContext(req as any, res as any);
+            context: async ({ req, res }: ExpressContextFunctionArgument) => {
+                const ctx = createContext(req, res);
                 // Test override: allow forcing a userId via header `x-test-user-id`
                 const forced = req.headers?.['x-test-user-id'];
                 if (forced) return { ...ctx, userId: String(forced) };

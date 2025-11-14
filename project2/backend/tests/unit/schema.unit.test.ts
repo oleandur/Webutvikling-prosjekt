@@ -13,7 +13,7 @@ import { signJwt } from '../../src/common/auth.js';
 import { toIso } from '../../src/common/util/dates.js';
 import * as reviewService from '../../src/modules/review/service.js';
 import * as reviewRepo from '../../src/modules/review/repo.js';
-import jwt from 'jsonwebtoken';
+import jwt, { type JwtPayload } from 'jsonwebtoken';
 
 
 describe('Enum mappers', () => {
@@ -66,7 +66,9 @@ describe('mapRow', () => {
       tid: '2 timer',
       vanskelighetsgrad: 'moderat',
       bilder_sti: '/images/test.jpg',
-      bilder_galleri: '/gallery/test'
+      bilder_galleri: '/gallery/test',
+      lat: null,
+      lon: null
     };
 
     const result = mapRow(dbRow);
@@ -81,7 +83,9 @@ describe('mapRow', () => {
       tid: '2 timer',
       vanskelighetsgrad: 'MODERAT',
       bilderSti: '/images/test.jpg',
-      bilderGalleri: '/gallery/test'
+      bilderGalleri: '/gallery/test',
+      lat: null,
+      lon: null
     });
   });
 
@@ -96,7 +100,9 @@ describe('mapRow', () => {
       tid: null,
       vanskelighetsgrad: 'lett',
       bilder_sti: null,
-      bilder_galleri: null
+      bilder_galleri: null,
+      lat: null,
+      lon: null
     };
 
     const result = mapRow(dbRow);
@@ -117,7 +123,9 @@ describe('mapRow', () => {
       tid: '3 timer',
       vanskelighetsgrad: 'unknown_difficulty',
       bilder_sti: null,
-      bilder_galleri: null
+      bilder_galleri: null,
+      lat: null,
+      lon: null
     };
 
     const result = mapRow(dbRow);
@@ -147,13 +155,16 @@ describe('sortToSql', () => {
 describe('signJwt', () => {
   it('oppretter gyldig JWT token', () => {
     const token = signJwt('123');              // <—
-    const decoded = jwt.verify(token, "dev-secret") as any;
+    const decoded = jwt.verify(token, "dev-secret") as JwtPayload;
     expect(decoded.uid).toBe('123');
   });
 
   it('inkluderer utløpsdato på 7 dager', () => {
     const token = signJwt('456');              // <—
-    const decoded = jwt.verify(token, "dev-secret") as any;
+    const decoded = jwt.verify(token, "dev-secret") as JwtPayload;
+    if (decoded.exp === undefined || decoded.iat === undefined) {
+      throw new Error('Token mangler exp eller iat');
+    }
     expect(decoded.exp - decoded.iat).toBe(7 * 24 * 60 * 60);
   });
 });
@@ -194,9 +205,10 @@ describe('mapReview', () => {
     };
 
     // Mock the repo used by the service so reviewsByTur returns our row
-    vi.spyOn(reviewRepo, 'listByTur' as any).mockResolvedValueOnce([dbRow as any]);
+    vi.spyOn(reviewRepo, 'listByTur').mockResolvedValueOnce([dbRow]);
 
-    const res = await reviewService.reviewsByTur({} as any, { turId: 10 });
+    const res = await reviewService.reviewsByTur(
+      {} as unknown as Parameters<typeof reviewService.reviewsByTur>[0], { turId: 10 });
     const result = res[0];
     expect(result).toBeDefined();
 
@@ -222,9 +234,10 @@ describe('mapReview', () => {
       user_id: '456',
     };
 
-    vi.spyOn(reviewRepo, 'listByTur' as any).mockResolvedValueOnce([dbRow as any]);
+    vi.spyOn(reviewRepo, 'listByTur').mockResolvedValueOnce([dbRow]);
 
-    const res = await reviewService.reviewsByTur({} as any, { turId: 20 });
+    const res = await reviewService.reviewsByTur(
+      {} as unknown as Parameters<typeof reviewService.reviewsByTur>[0], { turId: 20 });
     const result = res[0];
     expect(result).toBeDefined();
 

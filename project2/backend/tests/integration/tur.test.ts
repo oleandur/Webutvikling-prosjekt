@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import request from 'supertest';
+import jwt from 'jsonwebtoken';
 import { mockPool } from '../helpers/mockDb.js';
 
 process.env.VITEST = 'true';
@@ -60,7 +61,7 @@ describe('Query.tur (integration)', () => {
         mockPool.query.mockResolvedValueOnce({ rows: [{ exists: true }] });
 
         const app = await start();
-        const token = require('jsonwebtoken').sign({ uid: '1' }, process.env.JWT_SECRET);
+        const token = jwt.sign({ uid: '1' }, process.env.JWT_SECRET as string);
         const res = await request(app)
             .post('/graphql')
             .set('x-test-user-id', '1')

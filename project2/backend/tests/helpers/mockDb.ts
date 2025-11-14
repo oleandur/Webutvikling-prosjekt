@@ -1,17 +1,9 @@
 import { vi } from 'vitest';
-/* import { pool } from '../../db.js' */
 
-    
-
-type QueryResult = { rows: any[] };
-type QueryFn = (sql: any, params?: any[]) => Promise<QueryResult>;
+type QueryResult<Row = unknown> = { rows: Row[] };
+type QueryFn = (sql: string | {text?: string }, params?: unknown[]) => Promise<QueryResult>;
 
 export const mockPool = {
   query: vi.fn<QueryFn>(),
 };
 
-
-/* vi.mock('../../db.js', () => ({
-  pool: mockPool,
-}));
- */

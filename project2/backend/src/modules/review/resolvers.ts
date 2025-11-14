@@ -1,33 +1,54 @@
 import * as service from "./service.js";
+import type { Pool } from "pg";
+import { buildLoaders } from "../../common/dataloaders.js";
+
+type ReviewParent = {
+  userId: string;
+};
+
+type GraphQLContext = {
+  userId: string;
+  pool: Pool;
+  loaders: ReturnType<typeof buildLoaders>;
+};
 
 export const resolvers = {
   Review: {
-    user: (parent: any, _: any, ctx: any) =>
+    user: (parent: ReviewParent, _: unknown, ctx: GraphQLContext) =>
       ctx.loaders.userById.load(parent.userId),
   },
 
   Query: {
     reviewsByTur: (
-      _: any,
+      _: unknown,
       args: { turId: number; first?: number; offset?: number },
-      ctx: any
+      ctx: GraphQLContext
     ) => service.reviewsByTur(ctx, args),
 
-    turRating: (_: any, { turId }: { turId: number }, ctx: any) =>
-      service.turRating(ctx, turId),
+    turRating: (
+      _: unknown,
+      { turId }: { turId: number },
+      ctx: GraphQLContext
+    ) => service.turRating(ctx, turId),
 
-    myReviews: (_: any, args: { first?: number; offset?: number }, ctx: any) =>
-      service.myReviews(ctx, args),
+    myReviews: (
+      _: unknown,
+      args: { first?: number; offset?: number },
+      ctx: GraphQLContext
+    ) => service.myReviews(ctx, args),
   },
 
   Mutation: {
     upsertReview: (
-      _: any,
+      _: unknown,
       args: { turId: number; rating: number; melding?: string | null },
-      ctx: any
+      ctx: GraphQLContext
     ) => service.upsertReview(ctx, args),
 
-    deleteMyReview: (_: any, { turId }: { turId: number }, ctx: any) =>
-      service.deleteMyReview(ctx, { turId }),
+    deleteMyReview: (
+      _: unknown,
+      { turId }: { turId: number },
+      ctx: GraphQLContext
+    ) => service.deleteMyReview(ctx, { turId }),
   },
 };

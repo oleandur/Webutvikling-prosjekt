@@ -290,10 +290,11 @@ function TerminalPanel({
   const inputRef = useRef<HTMLInputElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
+  
   useEffect(() => {
     if (focused) inputRef.current?.focus();
     onFocusChange?.(focused);
-  }, [focused]);
+  }, [focused, onFocusChange]);
 
   useEffect(() => {
     // autoscroll on new output
@@ -523,6 +524,9 @@ export default function LostDog404Canvas() {
   const [dog] = useState<Pos>(dogStart);
   const [found, setFound] = useState(false);
   const [terminalActive, setTerminalActive] = useState(false);
+  const handleTerminalFocusChange = React.useCallback((f: boolean) => {
+    setTerminalActive(f);
+  }, []);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const worldCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -541,19 +545,69 @@ export default function LostDog404Canvas() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
   // Offscreen world
+  const redraw = React.useCallback(() => {
+  const ctx = ctxRef.current;
+  const world = worldCanvasRef.current;
+  if (!ctx || !world) return;
+
+  const camX = player.x * TILE + TILE / 2 - VIEW_W / 2;
+  const camY = player.y * TILE + TILE / 2 - VIEW_H / 2;
+  const cam = { x: Math.round(camX), y: Math.round(camY) };
+
+  ctx.clearRect(0, 0, VIEW_W, VIEW_H);
+  ctx.fillStyle = COL_PATH;
+  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(world, -cam.x, -cam.y);
+
+  const toScreen = (wx: number, wy: number) => ({ x: wx - cam.x, y: wy - cam.y });
+
+  if (!found) {
+    const d = toScreen(dog.x * TILE, dog.y * TILE);
+    const pad = 6;
+    ctx.fillStyle = "#f5f5f5";
+    ctx.fillRect(d.x + pad / 2, d.y + pad / 2, TILE - pad, TILE - pad);
+    ctx.font = "18px system-ui, Apple Color Emoji, Segoe UI Emoji";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("🐕", d.x + TILE / 2, d.y + TILE / 2);
+  }
+
+  const p = toScreen(player.x * TILE, player.y * TILE);
+  const pad = 6;
+  ctx.fillStyle = COL_PLAYER;
+  roundRect(ctx, p.x + pad / 2, p.y + pad / 2, TILE - pad, TILE - pad, 8);
+  ctx.fill();
+
+  // Fog
+  const fogCx = p.x + TILE / 2;
+  const fogCy = p.y + TILE / 2;
+  const g = ctx.createRadialGradient(fogCx, fogCy, 0, fogCx, fogCy, FOG_RADIUS);
+  g.addColorStop(0, "rgba(0,0,0,0)");
+  g.addColorStop(Math.max(0, (FOG_RADIUS - 0.5) / FOG_RADIUS), "rgba(0,0,0,0)");
+  g.addColorStop(1, "rgba(0,0,0,0.9)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+
+  ctx.font = "16px system-ui, Segoe UI, Roboto";
+  ctx.fillStyle = COL_TEXT;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+}, [player.x, player.y, dog.x, dog.y, found]);
+
   useEffect(() => {
     const off = renderWorldToCanvas(walls, TILE, COL_PATH, COL_WALL);
     worldCanvasRef.current = off;
     if (ctxRef.current) redraw();
-  }, [walls]);
+  }, [walls, redraw]);
 
   // On-screen canvas
   useEffect(() => {
     if (!canvasRef.current) return;
     ctxRef.current = setupHiDPICanvas(canvasRef.current, VIEW_W, VIEW_H);
     redraw();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [canvasRef.current, worldCanvasRef.current]);
+     
+  }, [redraw]);
 
   // Movement (disabled when a modal is open)
   useEffect(() => {
@@ -577,12 +631,12 @@ export default function LostDog404Canvas() {
       });
     };
     window.addEventListener("keydown", onKeyDown, { passive: false });
-    return () => window.removeEventListener("keydown", onKeyDown as any);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [found, width, height, walls, showHelp, terminalActive]);
 
   // Konami: teleport to best neighbor near the dog
   const konamiIdxRef = React.useRef(0);
-  const KONAMI = [
+  const KONAMI = React.useRef([
     "arrowup",
     "arrowup",
     "arrowdown",
@@ -593,7 +647,7 @@ export default function LostDog404Canvas() {
     "arrowright",
     "b",
     "a",
-  ];
+  ] as const).current;
 
   useEffect(() => {
     function onKonami(e: KeyboardEvent) {
@@ -617,77 +671,16 @@ export default function LostDog404Canvas() {
     // IMPORTANT: capture=true so we see keys even if the terminal stops propagation
     window.addEventListener("keydown", onKonami, true);
     return () => window.removeEventListener("keydown", onKonami, true);
-  }, [player, dog, walls, showHelp]);
+  }, [player, dog, walls, showHelp, KONAMI]);
 
   // Win + redraw
   useEffect(() => {
     if (player.x === dog.x && player.y === dog.y) setFound(true);
     redraw();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [player, dog, found]);
+     
+  }, [player, dog, found, redraw]);
 
-  function redraw() {
-    const ctx = ctxRef.current;
-    const world = worldCanvasRef.current;
-    if (!ctx || !world) return;
-
-    const camX = player.x * TILE + TILE / 2 - VIEW_W / 2;
-    const camY = player.y * TILE + TILE / 2 - VIEW_H / 2;
-    const cam = { x: Math.round(camX), y: Math.round(camY) };
-
-    ctx.clearRect(0, 0, VIEW_W, VIEW_H);
-    ctx.fillStyle = COL_PATH;
-    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(world, -cam.x, -cam.y);
-
-    const toScreen = (wx: number, wy: number) => ({
-      x: wx - cam.x,
-      y: wy - cam.y,
-    });
-
-    if (!found) {
-      const d = toScreen(dog.x * TILE, dog.y * TILE);
-      const pad = 6;
-      ctx.fillStyle = "#f5f5f5";
-      ctx.fillRect(d.x + pad / 2, d.y + pad / 2, TILE - pad, TILE - pad);
-      ctx.font = "18px system-ui, Apple Color Emoji, Segoe UI Emoji";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("🐕", d.x + TILE / 2, d.y + TILE / 2);
-    }
-
-    const p = toScreen(player.x * TILE, player.y * TILE);
-    const pad = 6;
-    ctx.fillStyle = COL_PLAYER;
-    roundRect(ctx, p.x + pad / 2, p.y + pad / 2, TILE - pad, TILE - pad, 8);
-    ctx.fill();
-
-    // Fog
-    const fogCx = p.x + TILE / 2;
-    const fogCy = p.y + TILE / 2;
-    const g = ctx.createRadialGradient(
-      fogCx,
-      fogCy,
-      0,
-      fogCx,
-      fogCy,
-      FOG_RADIUS
-    );
-    g.addColorStop(0, "rgba(0,0,0,0)");
-    g.addColorStop(
-      Math.max(0, (FOG_RADIUS - 0.5) / FOG_RADIUS),
-      "rgba(0,0,0,0)"
-    );
-    g.addColorStop(1, "rgba(0,0,0,0.9)");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-
-    ctx.font = "16px system-ui, Segoe UI, Roboto";
-    ctx.fillStyle = COL_TEXT;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "alphabetic";
-  }
+  
   function roundRect(
     ctx: CanvasRenderingContext2D,
     x: number,
@@ -746,7 +739,7 @@ export default function LostDog404Canvas() {
       {/* Left: interactive terminal */}
       {isWide && (
         <TerminalPanel
-          onFocusChange={(f) => setTerminalActive(f)}
+          onFocusChange={handleTerminalFocusChange}
           navigateTo={(path) => nav(path)}
         />
       )}
