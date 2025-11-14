@@ -8,14 +8,26 @@ export type UserRow = {
   createdAt: string;
 };
 
-function mapUserRow(r: any): UserRow {
+type DbUserRow = {
+  id: string;
+  email: string;
+  display_name?: string | null;
+  displayName?: string | null;
+  created_at?: Date | string;
+  createdAt?: Date | string;
+};
+
+function mapUserRow(r: DbUserRow): UserRow {
+  const created = r.created_at ?? r.createdAt;
+
+  const createdAt =
+    created instanceof Date ? created.toISOString() : String(created);
+
   return {
     id: r.id,
     email: r.email,
     displayName: r.display_name ?? r.displayName ?? null,
-    createdAt:
-      (r.created_at ?? r.createdAt)?.toISOString?.() ??
-      String(r.created_at ?? r.createdAt),
+    createdAt,
   };
 }
 
@@ -45,7 +57,7 @@ export function buildLoaders(pool: Pool, userId?: string) {
        WHERE id = ANY($1::uuid[])`,
       [ids]
     );
-    return orderResults(ids, rows, (r: any) => r.id).map((r) =>
+    return orderResults(ids, rows, (r) => r.id).map((r) =>
       r ? mapUserRow(r) : null
     );
   });
@@ -59,7 +71,7 @@ export function buildLoaders(pool: Pool, userId?: string) {
        WHERE user_id = $1 AND tur_id = ANY($2::int[])`,
       [userId, turIds]
     );
-    const set = new Set(rows.map((r: any) => r.tur_id));
+    const set = new Set(rows.map((r) => r.tur_id));
     return turIds.map((id) => set.has(id));
   });
 
@@ -76,7 +88,7 @@ export function buildLoaders(pool: Pool, userId?: string) {
       [turIds]
     );
     const map = new Map<number, { count: number; average: number | null }>();
-    rows.forEach((r: any) =>
+    rows.forEach((r) =>
       map.set(r.tur_id, { count: r.count, average: r.average })
     );
     return turIds.map((id) => map.get(id) ?? { count: 0, average: null });

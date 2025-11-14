@@ -1,28 +1,43 @@
 import * as service from "./service.js";
+import type { Pool } from "pg";
+
+type GraphQLContext = {
+  userId?: string;
+  pool: Pool;
+};
 
 export const resolvers = {
   Query: {
     myFavouriteTrips: (
-      _: any,
+      _: unknown,
       args: { first?: number; offset?: number },
-      ctx: any
+      ctx: GraphQLContext
     ) => service.myFavouriteTrips(ctx, args),
 
     myFavourites: (
-      _: any,
+      _: unknown,
       args: { first?: number; offset?: number },
-      ctx: any
+      ctx: GraphQLContext
     ) => service.myFavourites(ctx, args),
   },
 
   Mutation: {
-    addFavourite: (_: any, { turId }: { turId: number }, ctx: any) =>
-      service.addFavourite(ctx, turId),
+    addFavourite: (
+      _: unknown,
+      { turId }: { turId: number },
+      ctx: GraphQLContext
+    ) => service.addFavourite(ctx, turId),
 
-    removeFavourite: (_: any, { turId }: { turId: number }, ctx: any) =>
-      service.removeFavourite(ctx, turId),
+    removeFavourite: (
+      _: unknown,
+      { turId }: { turId: number },
+      ctx: GraphQLContext
+    ) => service.removeFavourite(ctx, turId),
 
-    toggleFavourite: (_: any, { turId }: { turId: number }, ctx: any) =>
-      service.toggleFavourite(ctx, turId),
+    toggleFavourite: (
+      _: unknown,
+      { turId }: { turId: number },
+      ctx: GraphQLContext
+    ) => service.toggleFavourite(ctx, turId),
   },
 };

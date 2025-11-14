@@ -1,4 +1,6 @@
-export function toIso(v: any): string {
+type DateInput = Date | string | number;
+
+export function toIso(v: DateInput): string {
   const d = v instanceof Date ? v : new Date(v);
   return d.toISOString();
 }
@@ -7,7 +9,7 @@ export function nowIso(): string {
   return new Date().toISOString();
 }
 
-export function pgToIso(v: any): string | null {
+export function pgToIso(v: DateInput): string | null {
   if (v === null || v === undefined) return null;
   if (v instanceof Date) return v.toISOString();
   const d = new Date(v);

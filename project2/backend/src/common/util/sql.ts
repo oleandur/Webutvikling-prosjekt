@@ -13,7 +13,9 @@ export async function withTx<T>(
   } catch (e) {
     try {
       await client.query("ROLLBACK");
-    } catch {}
+    } catch {
+      // Ignore rollback errors – original error `e` is what we care about
+    }
     throw e;
   } finally {
     client.release();
@@ -23,13 +25,13 @@ export async function withTx<T>(
 /* Bygger WHERE-klause og params trinnvis */
 export class WhereBuilder {
   private clauses: string[] = [];
-  private params: any[] = [];
+  private params: unknown[] = [];
 
   addRaw(sql: string) {
     this.clauses.push(sql);
     return this;
   }
-  addEq(column: string, value: any) {
+  addEq(column: string, value: unknown) {
     if (value === undefined || value === null) return this;
     this.params.push(value);
     this.clauses.push(`${column} = $${this.params.length}`);
@@ -60,13 +62,17 @@ export class WhereBuilder {
 }
 
 /* Lager riktig placeholder for IN/ANY og legger på param */
-export function anyIntArray(params: any[], values?: number[]): string {
+export function anyIntArray(params: unknown[], values?: number[]): string {
   const arr = Array.isArray(values) ? values : [];
   params.push(arr);
   return `$${params.length}::int[]`;
 }
 
-export function limitOffset(params: any[], limit?: number, offset?: number) {
+export function limitOffset(
+  params: unknown[],
+  limit?: number,
+  offset?: number
+) {
   const limIdx = params.push(limit ?? 50);
   const offIdx = params.push(offset ?? 0);
   return { limIdx, offIdx };

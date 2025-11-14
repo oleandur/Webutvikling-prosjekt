@@ -48,7 +48,7 @@ export async function listFavouriteTrips(
   userId: string,
   first = 50,
   offset = 0
-): Promise<any[]> {
+): Promise<unknown[]> {
   const { rows } = await pool.query(
     `
     SELECT t.*

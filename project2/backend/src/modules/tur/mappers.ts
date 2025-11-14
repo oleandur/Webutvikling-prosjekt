@@ -26,9 +26,28 @@ export const fromDbVanske: Record<string, string> = {
   vanskelig: "VANSKELIG",
 };
 
+export type DbTurRow = {
+  id: number;
+  navn: string;
+  lokasjon: string | null;
+  turtype: string;
+  lengde_km: number | null;
+  hoydemeter: number | null;
+  tid: string | null;
+  vanskelighetsgrad: string | null;
+  bilder_sti: string | null;
+  bilder_galleri: string | null;
+  lat: number | null;
+  lon: number | null;
+};
+
+export type DbTurRowWithFavourite = DbTurRow & {
+  is_favourite: boolean;
+};
+
 /* Row → GraphQL */
 
-export const mapRow = (r: any) => ({
+export const mapRow = (r: DbTurRow) => ({
   id: r.id,
   navn: r.navn,
   lokasjon: r.lokasjon,
@@ -36,7 +55,7 @@ export const mapRow = (r: any) => ({
   lengdeKm: r.lengde_km !== null ? Number(r.lengde_km) : null,
   hoydemeter: r.hoydemeter,
   tid: r.tid,
-  vanskelighetsgrad: fromDbVanske[r.vanskelighetsgrad] ?? "MODERAT",
+  vanskelighetsgrad: fromDbVanske[r.vanskelighetsgrad ?? ""] ?? "MODERAT",
   bilderSti: r.bilder_sti,
   bilderGalleri: r.bilder_galleri,
   lat: r.lat,

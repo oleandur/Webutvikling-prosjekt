@@ -51,8 +51,8 @@ export async function register(
       displayName: displayName ?? null,
       passwordHash: pwdHash,
     });
-  } catch (err: any) {
-    const msg = String(err?.message || "");
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err ?? "");
     if (msg.toLowerCase().includes("unique") || msg.includes("duplicate key")) {
       throw new Error("E-post er allerede i bruk");
     }
@@ -79,8 +79,7 @@ export async function login(
   const jwt = signJwt(row.id);
   ctx.setAuthCookie(jwt);
 
-  const { password_hash, ...safe } = row as any;
-  return { user: mapUser(safe) };
+  return { user: mapUser(row as repo.UserRow) };
 }
 
 export async function logout(ctx: Ctx): Promise<boolean> {

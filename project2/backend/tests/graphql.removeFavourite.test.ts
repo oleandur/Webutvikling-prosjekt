@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import request from 'supertest';
-import jwt from 'jsonwebtoken';
 import { mockPool } from './helpers/mockDb.js';
 
 process.env.NODE_ENV = 'test';

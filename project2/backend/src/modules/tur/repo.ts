@@ -1,4 +1,5 @@
 import type { Pool } from "pg";
+import { type DbTurRowWithFavourite, type DbTurRow } from "../tur/mappers.js";
 
 export type ListFilters = {
   sok?: string | undefined;
@@ -14,7 +15,7 @@ export async function getById(
   pool: Pool,
   id: number,
   forUserId?: string
-): Promise<any | null> {
+): Promise<DbTurRowWithFavourite | null> {
   if (forUserId) {
     const { rows } = await pool.query(
       `
@@ -30,7 +31,7 @@ export async function getById(
     );
     return rows[0] ?? null;
   } else {
-    const { rows } = await pool.query(
+    const { rows } = await pool.query<DbTurRowWithFavourite>(
       `
       SELECT t.*, false AS is_favourite
       FROM public.tur t
@@ -47,7 +48,7 @@ export async function list(
   pool: Pool,
   filters: ListFilters,
   forUserId?: string
-): Promise<any[]> {
+): Promise<DbTurRowWithFavourite[]> {
   const {
     sok,
     type,
@@ -59,7 +60,7 @@ export async function list(
   } = filters;
 
   const where: string[] = [];
-  const params: any[] = [];
+  const params: unknown[] = [];
 
   if (sok && sok.trim() !== "") {
     params.push(`%${sok.trim()}%`);
@@ -90,7 +91,7 @@ export async function list(
   const limIdx = params.push(first);
   const offIdx = params.push(offset);
 
-  const { rows } = await pool.query(
+  const { rows } = await pool.query<DbTurRowWithFavourite>(
     `
     SELECT t.*, ${favSel}
     FROM public.tur t
@@ -110,7 +111,7 @@ export async function count(
 ): Promise<number> {
   const { sok, type, vanskelighet, lokasjon } = filters;
   const where: string[] = [];
-  const params: any[] = [];
+  const params: unknown[] = [];
 
   if (sok && sok.trim() !== "") {
     params.push(`%${sok.trim()}%`);
@@ -157,7 +158,7 @@ export type UpsertArgsDb = {
   lon?: string | null;
 };
 
-export async function upsert(pool: Pool, a: UpsertArgsDb): Promise<any> {
+export async function upsert(pool: Pool, a: UpsertArgsDb): Promise<DbTurRow> {
   const { rows } = await pool.query(
     `
     INSERT INTO public.tur
