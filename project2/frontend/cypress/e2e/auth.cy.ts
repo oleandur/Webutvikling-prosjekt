@@ -1,8 +1,7 @@
 // cypress/e2e/auth.cy.ts
 /// <reference types="cypress" />
 
-const EMAIL = "din-testbruker@eksempel.no";
-const PASSWORD = "dittPassord123";
+import { EMAIL, PASSWORD } from "../support/e2e";
 
 describe("Registrering – validering", () => {
   it("viser feilmelding når passord ikke matcher", () => {
@@ -20,6 +19,31 @@ describe("Registrering – validering", () => {
   });
 });
 
+describe("Registrering – validering", () => {
+  beforeEach(() => {
+    cy.clearCookies();
+    cy.clearLocalStorage();
+  });
+  it("Registrerer en ny bruker", () => {
+    cy.visit("/auth?mode=register");
+
+    const random = Math.floor(Math.random() * 10000);
+    const uniqueEmail = `din-testbruker+${random}@eksempel.no`;
+    const uniqueName = `E2E+${random} Bruker`
+
+    cy.get("#email").type(uniqueEmail);
+    cy.get("#displayName").type(uniqueEmail);
+    cy.get("#password").type("dittPassord123");
+    cy.get("#confirm").type("dittPassord123");
+
+    cy.get("form").submit();
+
+    cy.get('nav[aria-label="Hovedmeny"]', { timeout: 10000 })
+      .contains("Bruker")
+      .should("be.visible");
+  });
+});
+
 describe("Innlogging – navbar endrer seg", () => {
   beforeEach(() => {
     cy.clearCookies();
@@ -34,7 +58,7 @@ describe("Innlogging – navbar endrer seg", () => {
       .should("be.visible");
 
     // Gå til innlogging
-    cy.visit("/auth?mode=login");
+    cy.visit("/auth");
 
     cy.get("#email").type(EMAIL);
     cy.get("#password").type(PASSWORD);

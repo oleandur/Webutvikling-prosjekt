@@ -2,6 +2,8 @@
 
 /// <reference types="cypress" />
 
+import { EMAIL, PASSWORD } from "../support/e2e";
+
 describe("HomePage (/)", () => {
   it("viser hero og søkefelt", () => {
     cy.visit("/");
@@ -58,9 +60,7 @@ describe("ListPage (/liste)", () => {
     cy.visit("/liste");
 
     // Forutsetter at TripCard har en <a> til /tur/:id inne i cards-list
-    cy.get("ul.cards-list a")
-      .first()
-      .click();
+    cy.get("ul.cards-list a").first().click();
 
     cy.url().should("match", /\/tur\/[^/]+$/);
   });
@@ -71,9 +71,7 @@ describe("TripPage (/tur/:id)", () => {
     // Start fra liste og klikk på første tur
     cy.visit("/liste");
 
-    cy.get("ul.cards-list a")
-      .first()
-      .click();
+    cy.get("ul.cards-list a").first().click();
 
     // Nå står vi på /tur/:id
     cy.url().should("include", "/tur/");
@@ -90,7 +88,9 @@ describe("TripPage (/tur/:id)", () => {
 
     // Knapp "Tilbake" og lenke til flere turer
     cy.contains("button", "Tilbake").should("be.visible");
-    cy.contains("a", "Flere turer").should("have.attr", "href").and("include", "/liste");
+    cy.contains("a", "Flere turer")
+      .should("have.attr", "href")
+      .and("include", "/liste");
   });
 });
 
@@ -98,8 +98,8 @@ describe("AuthPage (/auth)", () => {
   it("viser innloggingsskjema med e-post og passord", () => {
     cy.visit("/auth");
 
-    cy.get('input#email').should("be.visible");
-    cy.get('input#password').should("be.visible");
+    cy.get("input#email").should("be.visible");
+    cy.get("input#password").should("be.visible");
 
     // Hjelpetekst under skjemaet
     cy.contains("Passord lagres som sikker hash").should("be.visible");
@@ -135,7 +135,7 @@ describe("UserPage (/user)", () => {
   it("viser 'du må være innlogget' når man ikke er innlogget", () => {
     cy.visit("/user");
 
-    cy.contains("h3", "Bruker").should("be.visible");
+    cy.contains("h2", "Bruker").should("be.visible");
     cy.contains("Du må være innlogget for å se denne siden.").should(
       "be.visible"
     );
@@ -143,6 +143,25 @@ describe("UserPage (/user)", () => {
     cy.contains("a", "Logg inn")
       .should("have.attr", "href")
       .and("include", "/auth");
+  });
+});
+
+describe("UserPage (/user)", () => {
+  it("viser anvnet til brukeren når logget inn", () => {
+    cy.visit("/auth");
+
+    cy.get("#email").type(EMAIL);
+    cy.get("#password").type(PASSWORD);
+    cy.get("form").submit();
+
+    cy.get('nav[aria-label="Hovedmeny"]')
+      .find('a[href="/project2/user"]')
+      .click();
+
+    cy.contains("h2", "E2E Bruker").should("be.visible");
+    cy.contains(EMAIL);
+
+    cy.contains("button", "Vis mine omtaler");
   });
 });
 
@@ -178,9 +197,9 @@ describe("ErrorPage (fallback / 404)", () => {
     cy.visit("/noe-som-ikke-finnes", { failOnStatusCode: false });
 
     cy.contains("404 – Not Found?").should("be.visible");
-    cy.contains("Find the dog. You can only see a small area around you.").should(
-      "be.visible"
-    );
+    cy.contains(
+      "Find the dog. You can only see a small area around you."
+    ).should("be.visible");
 
     // Det skal være et canvas (maze)
     cy.get("canvas").should("exist");

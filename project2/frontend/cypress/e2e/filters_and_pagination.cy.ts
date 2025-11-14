@@ -45,6 +45,8 @@ describe("Paginering på /liste", () => {
   it("viser paginering og kan gå til neste side", () => {
     cy.visit("/liste");
 
+    cy.get('ul.cards-list li').should('have.length.at.least', 1);
+
     // Paginering-nav
     cy.get('nav[aria-label="Side-navigasjon for søkeresultater"]').as("pager");
 
@@ -61,7 +63,7 @@ describe("Paginering på /liste", () => {
 
         // Etter klikk: current page-indikator (tekst, aria eller lignende) – 
         // juster denne testen hvis du har egen visning av side-nummeret
-        cy.get("@pager").contains("button[aria-label='Forrige side']").should("not.be.disabled");
+        cy.get("@pager").find("button[aria-label='Forrige side']").should("not.be.disabled");
       });
   });
 });
