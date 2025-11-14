@@ -50,7 +50,7 @@ export default function ListPage() {
 
     // 2) Reset state
     const reset = clearFilters(); // nuller type/vanskelighet/sort og q i din hook
-    filters.setQ("");             // sørg for at input er tom med en gang
+    filters.setQ(""); // sørg for at input er tom med en gang
     setPage(1);
     setApplied(reset);
   }
@@ -127,7 +127,11 @@ export default function ListPage() {
             </h3>
 
             {trips.length > 0 ? (
-              <ul className="cards-list" aria-label="Liste av TurCards" aria-live="polite">
+              <ul
+                className="cards-list"
+                aria-label="Liste av TurCards"
+                aria-live="polite"
+              >
                 {trips.map((trip) => (
                   <TripCard key={trip.id} trip={trip} />
                 ))}
@@ -140,7 +144,10 @@ export default function ListPage() {
                   onClearAll={handleClear}
                   onClearSearch={() => {
                     // Fjern kun søket (ikke andre filtre)
-                    navigate({ pathname: location.pathname, search: "" }, { replace: true });
+                    navigate(
+                      { pathname: location.pathname, search: "" },
+                      { replace: true }
+                    );
                     filters.setQ("");
                     setPage(1);
                     filters.activateFiltersOnly();

@@ -2,11 +2,17 @@ import * as service from "./service.js";
 
 export const resolvers = {
   Query: {
-    myFavouriteTrips: (_: any, args: { first?: number; offset?: number }, ctx: any) =>
-      service.myFavouriteTrips(ctx, args),
+    myFavouriteTrips: (
+      _: any,
+      args: { first?: number; offset?: number },
+      ctx: any
+    ) => service.myFavouriteTrips(ctx, args),
 
-    myFavourites: (_: any, args: { first?: number; offset?: number }, ctx: any) =>
-      service.myFavourites(ctx, args),
+    myFavourites: (
+      _: any,
+      args: { first?: number; offset?: number },
+      ctx: any
+    ) => service.myFavourites(ctx, args),
   },
 
   Mutation: {

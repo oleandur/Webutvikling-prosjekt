@@ -25,7 +25,9 @@ export default function ReviewsForm({
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (saving || rating < 1) {
       e.preventDefault();
-      setErrorMessage("Du må legge til en stjernerating for å publisere omtale.");
+      setErrorMessage(
+        "Du må legge til en stjernerating for å publisere omtale."
+      );
       setSuccessMessage("");
     } else {
       setErrorMessage("");
@@ -93,28 +95,30 @@ export default function ReviewsForm({
 
         <menu className="reviews_toolbar" type="toolbar">
           <li>
-            <button
-              className="knapp"
-              type="submit"
-              onClick={handleClick}
-            >
+            <button className="knapp" type="submit" onClick={handleClick}>
               {saving
                 ? "Lagrer…"
                 : hasMyReview
-                ? "Oppdater omtale"
-                : "Publiser omtale"}
+                  ? "Oppdater omtale"
+                  : "Publiser omtale"}
             </button>
           </li>
         </menu>
 
         {errorMessage && (
-          <p className="reviews_error" style={{ color: "red", marginTop: "0.5rem" }}>
+          <p
+            className="reviews_error"
+            style={{ color: "red", marginTop: "0.5rem" }}
+          >
             {errorMessage}
           </p>
         )}
 
         {successMessage && (
-          <p className="reviews_success" style={{ color: "green", marginTop: "0.5rem" }}>
+          <p
+            className="reviews_success"
+            style={{ color: "green", marginTop: "0.5rem" }}
+          >
             {successMessage}
           </p>
         )}

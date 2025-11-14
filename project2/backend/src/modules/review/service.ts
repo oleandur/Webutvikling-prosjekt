@@ -22,7 +22,11 @@ function mapReviewRow(r: repo.ReviewRow) {
 
 export async function reviewsByTur(
   ctx: Ctx,
-  { turId, first = 20, offset = 0 }: { turId: number; first?: number; offset?: number }
+  {
+    turId,
+    first = 20,
+    offset = 0,
+  }: { turId: number; first?: number; offset?: number }
 ) {
   const rows = await repo.listByTur(ctx.pool, turId, first, offset);
   return rows.map(mapReviewRow);
@@ -39,12 +43,22 @@ export async function myReviews(
 
 export async function upsertReview(
   ctx: Ctx,
-  { turId, rating, melding }: { turId: number; rating: number; melding?: string | null }
+  {
+    turId,
+    rating,
+    melding,
+  }: { turId: number; rating: number; melding?: string | null }
 ) {
   const userId = requireAuth(ctx.userId);
   if (rating < 1 || rating > 5) throw new Error("Rating må være 1–5");
 
-  const r = await repo.upsertReview(ctx.pool, turId, userId, rating, melding ?? null);
+  const r = await repo.upsertReview(
+    ctx.pool,
+    turId,
+    userId,
+    rating,
+    melding ?? null
+  );
   return mapReviewRow(r);
 }
 

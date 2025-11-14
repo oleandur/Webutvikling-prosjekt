@@ -31,11 +31,16 @@ export async function me(ctx: Ctx) {
 
 export async function register(
   ctx: Ctx,
-  { email, password, displayName }: { email: string; password: string; displayName?: string | null }
+  {
+    email,
+    password,
+    displayName,
+  }: { email: string; password: string; displayName?: string | null }
 ) {
   const e = normalizeEmail(email);
   if (!/^\S+@\S+\.\S+$/.test(e)) throw new Error("Ugyldig e-post");
-  if (String(password).length < 8) throw new Error("Passord må være minst 8 tegn");
+  if (String(password).length < 8)
+    throw new Error("Passord må være minst 8 tegn");
 
   const pwdHash = await hashPassword(password);
 

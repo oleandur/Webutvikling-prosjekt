@@ -27,7 +27,9 @@ function generateMazeStringsRandom(): string[] {
   const W = cols * 2 + 1;
   const H = rows * 2 + 1;
 
-  const grid: boolean[][] = Array.from({ length: H }, () => Array(W).fill(true));
+  const grid: boolean[][] = Array.from({ length: H }, () =>
+    Array(W).fill(true)
+  );
 
   for (let cy = 0; cy < rows; cy++) {
     for (let cx = 0; cx < cols; cx++) {
@@ -35,16 +37,25 @@ function generateMazeStringsRandom(): string[] {
     }
   }
 
-  const visited: boolean[][] = Array.from({ length: rows }, () => Array(cols).fill(false));
+  const visited: boolean[][] = Array.from({ length: rows }, () =>
+    Array(cols).fill(false)
+  );
   const stack: Array<{ cx: number; cy: number }> = [{ cx: 0, cy: 0 }];
   visited[0][0] = true;
-  const dirs: Pos[] = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }];
+  const dirs: Pos[] = [
+    { x: 1, y: 0 },
+    { x: -1, y: 0 },
+    { x: 0, y: 1 },
+    { x: 0, y: -1 },
+  ];
 
   while (stack.length) {
     const { cx, cy } = stack[stack.length - 1];
-    const neighbors: Array<{ nx: number; ny: number; dx: number; dy: number }> = [];
+    const neighbors: Array<{ nx: number; ny: number; dx: number; dy: number }> =
+      [];
     for (const d of dirs) {
-      const nx = cx + d.x, ny = cy + d.y;
+      const nx = cx + d.x,
+        ny = cy + d.y;
       if (nx >= 0 && ny >= 0 && nx < cols && ny < rows && !visited[ny][nx]) {
         neighbors.push({ nx, ny, dx: d.x, dy: d.y });
       }
@@ -90,16 +101,31 @@ function isWalkableChar(chars: string[][], x: number, y: number) {
 function farthestReachable(chars: string[][], start: Pos): Pos {
   const H = chars.length;
   const W = chars[0].length;
-  const q: Array<{ x: number; y: number; d: number }> = [{ x: start.x, y: start.y, d: 0 }];
+  const q: Array<{ x: number; y: number; d: number }> = [
+    { x: start.x, y: start.y, d: 0 },
+  ];
   const seen = new Set<string>([`${start.x},${start.y}`]);
-  const deltas = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }];
+  const deltas = [
+    { x: 1, y: 0 },
+    { x: -1, y: 0 },
+    { x: 0, y: 1 },
+    { x: 0, y: -1 },
+  ];
   let best = { ...start, d: 0 };
   while (q.length) {
     const cur = q.shift()!;
     if (cur.d > best.d) best = cur;
     for (const d of deltas) {
-      const nx = cur.x + d.x, ny = cur.y + d.y;
-      if (nx >= 0 && ny >= 0 && nx < W && ny < H && chars[ny][nx] !== "#" && !seen.has(`${nx},${ny}`)) {
+      const nx = cur.x + d.x,
+        ny = cur.y + d.y;
+      if (
+        nx >= 0 &&
+        ny >= 0 &&
+        nx < W &&
+        ny < H &&
+        chars[ny][nx] !== "#" &&
+        !seen.has(`${nx},${ny}`)
+      ) {
         seen.add(`${nx},${ny}`);
         q.push({ x: nx, y: ny, d: cur.d + 1 });
       }
@@ -111,7 +137,9 @@ function farthestReachable(chars: string[][], start: Pos): Pos {
 function parseMap(lines: string[]) {
   const height = lines.length;
   const width = lines[0].length;
-  const walls: boolean[][] = Array.from({ length: height }, () => Array(width).fill(true));
+  const walls: boolean[][] = Array.from({ length: height }, () =>
+    Array(width).fill(true)
+  );
   let start: Pos | null = null;
   let dog: Pos | null = null;
   for (let y = 0; y < height; y++) {
@@ -132,7 +160,11 @@ function parseMap(lines: string[]) {
 }
 
 /** HiDPI + world rendering */
-function setupHiDPICanvas(canvas: HTMLCanvasElement, cssW: number, cssH: number) {
+function setupHiDPICanvas(
+  canvas: HTMLCanvasElement,
+  cssW: number,
+  cssH: number
+) {
   const dpr = window.devicePixelRatio || 1;
   canvas.width = Math.floor(cssW * dpr);
   canvas.height = Math.floor(cssH * dpr);
@@ -143,7 +175,12 @@ function setupHiDPICanvas(canvas: HTMLCanvasElement, cssW: number, cssH: number)
   return ctx;
 }
 
-function renderWorldToCanvas(walls: boolean[][], tile: number, pathColor: string, wallColor: string) {
+function renderWorldToCanvas(
+  walls: boolean[][],
+  tile: number,
+  pathColor: string,
+  wallColor: string
+) {
   const height = walls.length;
   const width = walls[0].length;
   const off = document.createElement("canvas");
@@ -163,16 +200,30 @@ function renderWorldToCanvas(walls: boolean[][], tile: number, pathColor: string
 
 /** BFS distances for teleport helper */
 function bfsDistances(walls: boolean[][], start: Pos): number[][] {
-  const H = walls.length, W = walls[0].length;
+  const H = walls.length,
+    W = walls[0].length;
   const dist = Array.from({ length: H }, () => Array(W).fill(Infinity));
   const q: Pos[] = [start];
   dist[start.y][start.x] = 0;
-  const deltas = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }];
+  const deltas = [
+    { x: 1, y: 0 },
+    { x: -1, y: 0 },
+    { x: 0, y: 1 },
+    { x: 0, y: -1 },
+  ];
   while (q.length) {
     const cur = q.shift()!;
     for (const d of deltas) {
-      const nx = cur.x + d.x, ny = cur.y + d.y;
-      if (nx >= 0 && ny >= 0 && ny < H && nx < W && !walls[ny][nx] && dist[ny][nx] === Infinity) {
+      const nx = cur.x + d.x,
+        ny = cur.y + d.y;
+      if (
+        nx >= 0 &&
+        ny >= 0 &&
+        ny < H &&
+        nx < W &&
+        !walls[ny][nx] &&
+        dist[ny][nx] === Infinity
+      ) {
         dist[ny][nx] = dist[cur.y][cur.x] + 1;
         q.push({ x: nx, y: ny });
       }
@@ -181,13 +232,25 @@ function bfsDistances(walls: boolean[][], start: Pos): number[][] {
   return dist;
 }
 
-function findBestTeleportNearDog(walls: boolean[][], player: Pos, dog: Pos): Pos | null {
-  const H = walls.length, W = walls[0].length;
-  const deltas = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }];
+function findBestTeleportNearDog(
+  walls: boolean[][],
+  player: Pos,
+  dog: Pos
+): Pos | null {
+  const H = walls.length,
+    W = walls[0].length;
+  const deltas = [
+    { x: 1, y: 0 },
+    { x: -1, y: 0 },
+    { x: 0, y: 1 },
+    { x: 0, y: -1 },
+  ];
   const candidates: Pos[] = [];
   for (const d of deltas) {
-    const nx = dog.x + d.x, ny = dog.y + d.y;
-    if (nx >= 0 && ny >= 0 && nx < W && ny < H && !walls[ny][nx]) candidates.push({ x: nx, y: ny });
+    const nx = dog.x + d.x,
+      ny = dog.y + d.y;
+    if (nx >= 0 && ny >= 0 && nx < W && ny < H && !walls[ny][nx])
+      candidates.push({ x: nx, y: ny });
   }
   if (!candidates.length) return null;
   const dist = bfsDistances(walls, player);
@@ -208,8 +271,8 @@ function findBestTeleportNearDog(walls: boolean[][], player: Pos, dog: Pos): Pos
 type TerminalLine = { type: "out" | "in"; text: string };
 
 function TerminalPanel({
-  onFocusChange,        // (focused: boolean) => void (parent disables movement)
-  navigateTo,           // (path: string) => void
+  onFocusChange, // (focused: boolean) => void (parent disables movement)
+  navigateTo, // (path: string) => void
 }: {
   onFocusChange: (focused: boolean) => void;
   navigateTo: (path: string) => void;
@@ -239,7 +302,10 @@ function TerminalPanel({
 
   function printOut(text: string | string[]) {
     const arr = Array.isArray(text) ? text : [text];
-    setLines(prev => [...prev, ...arr.map(t => ({ type: "out" as const, text: t }))]);
+    setLines((prev) => [
+      ...prev,
+      ...arr.map((t) => ({ type: "out" as const, text: t })),
+    ]);
   }
 
   function clearOut() {
@@ -284,10 +350,26 @@ function TerminalPanel({
       clearOut();
       return;
     }
-    if (c === "home()")      { navigateTo("/"); printOut("> navigating: /"); return; }
-    if (c === "om()")     { navigateTo("/om");   printOut("> navigating: /om"); return; }
-    if (c === "liste()")  { navigateTo("/liste");printOut("> navigating: /liste"); return; }
-    if (c === "login()")   { navigateTo("/login"); printOut("> navigating: /login"); return; }
+    if (c === "home()") {
+      navigateTo("/");
+      printOut("> navigating: /");
+      return;
+    }
+    if (c === "om()") {
+      navigateTo("/om");
+      printOut("> navigating: /om");
+      return;
+    }
+    if (c === "liste()") {
+      navigateTo("/liste");
+      printOut("> navigating: /liste");
+      return;
+    }
+    if (c === "login()") {
+      navigateTo("/login");
+      printOut("> navigating: /login");
+      return;
+    }
 
     printOut(`> ${cmd}: command not found`);
   }
@@ -297,7 +379,20 @@ function TerminalPanel({
 
     // Prevent the game from seeing keys while terminal is focused
     // (blocks WASD + arrows + B/A etc.)
-    const block = ["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright","b","a","enter","escape"];
+    const block = [
+      "w",
+      "a",
+      "s",
+      "d",
+      "arrowup",
+      "arrowdown",
+      "arrowleft",
+      "arrowright",
+      "b",
+      "a",
+      "enter",
+      "escape",
+    ];
     if (block.includes(k)) {
       e.stopPropagation();
       // for movement keys, also preventDefault to stop page scroll, etc.
@@ -324,7 +419,7 @@ function TerminalPanel({
     if (k === "arrowdown") {
       const nextIdx = Math.max(-1, histIdx - 1);
       setHistIdx(nextIdx);
-      setInput(nextIdx === -1 ? "" : hist[nextIdx] ?? "");
+      setInput(nextIdx === -1 ? "" : (hist[nextIdx] ?? ""));
       return;
     }
   }
@@ -351,7 +446,10 @@ function TerminalPanel({
       }}
     >
       {/* Scrollable output */}
-      <div ref={scrollRef} style={{ maxHeight: 280, overflow: "auto", paddingRight: 6 }}>
+      <div
+        ref={scrollRef}
+        style={{ maxHeight: 280, overflow: "auto", paddingRight: 6 }}
+      >
         {lines.map((l, i) => (
           <div key={i} style={{ opacity: l.type === "out" ? 0.95 : 1 }}>
             {l.text}
@@ -360,7 +458,9 @@ function TerminalPanel({
       </div>
 
       {/* Prompt line with blinking block cursor AT the writing line */}
-      <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 6 }}>
+      <div
+        style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 6 }}
+      >
         <div>&gt;</div>
 
         <div style={{ position: "relative", flex: 1, maxWidth: 260 }}>
@@ -406,16 +506,18 @@ function TerminalPanel({
   );
 }
 
-
 /** ---------------- Component ---------------- */
 export default function LostDog404Canvas() {
   const nav = useNavigate();
 
   const [mapStrings] = useState(() => generateMazeStringsRandom());
-  const { walls, width, height, start, dog: dogStart } = useMemo(
-    () => parseMap(mapStrings),
-    [mapStrings]
-  );
+  const {
+    walls,
+    width,
+    height,
+    start,
+    dog: dogStart,
+  } = useMemo(() => parseMap(mapStrings), [mapStrings]);
 
   const [player, setPlayer] = useState<Pos>(start);
   const [dog] = useState<Pos>(dogStart);
@@ -428,17 +530,16 @@ export default function LostDog404Canvas() {
 
   const [showHelp, setShowHelp] = useState(false);
 
-
-const [isWide, setIsWide] = useState(() => window.innerWidth >= 1200);
-useEffect(() => {
-  function onResize() {
-    setIsWide(window.innerWidth >= 1200);
-  }
-  window.addEventListener("resize", onResize);
-  // run once as well
-  onResize();
-  return () => window.removeEventListener("resize", onResize);
-}, []);
+  const [isWide, setIsWide] = useState(() => window.innerWidth >= 1200);
+  useEffect(() => {
+    function onResize() {
+      setIsWide(window.innerWidth >= 1200);
+    }
+    window.addEventListener("resize", onResize);
+    // run once as well
+    onResize();
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
   // Offscreen world
   useEffect(() => {
     const off = renderWorldToCanvas(walls, TILE, COL_PATH, COL_WALL);
@@ -459,7 +560,8 @@ useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (found || showHelp || terminalActive) return;
       const k = e.key.toLowerCase();
-      let dx = 0, dy = 0;
+      let dx = 0,
+        dy = 0;
       if (k === "arrowup" || k === "w") dy = -1;
       else if (k === "arrowdown" || k === "s") dy = 1;
       else if (k === "arrowleft" || k === "a") dx = -1;
@@ -480,34 +582,42 @@ useEffect(() => {
 
   // Konami: teleport to best neighbor near the dog
   const konamiIdxRef = React.useRef(0);
-const KONAMI = [
-  "arrowup","arrowup","arrowdown","arrowdown",
-  "arrowleft","arrowright","arrowleft","arrowright","b","a"
-];
+  const KONAMI = [
+    "arrowup",
+    "arrowup",
+    "arrowdown",
+    "arrowdown",
+    "arrowleft",
+    "arrowright",
+    "arrowleft",
+    "arrowright",
+    "b",
+    "a",
+  ];
 
-useEffect(() => {
-  function onKonami(e: KeyboardEvent) {
-    if (showHelp) return; // block while modal is open (optional)
-    const k = e.key.toLowerCase();
-    const idx = konamiIdxRef.current;
+  useEffect(() => {
+    function onKonami(e: KeyboardEvent) {
+      if (showHelp) return; // block while modal is open (optional)
+      const k = e.key.toLowerCase();
+      const idx = konamiIdxRef.current;
 
-    if (k === KONAMI[idx]) {
-      konamiIdxRef.current = idx + 1;
-      if (konamiIdxRef.current === KONAMI.length) {
-        konamiIdxRef.current = 0;
-        const best = findBestTeleportNearDog(walls, player, dog);
-        if (best) setPlayer(best);
+      if (k === KONAMI[idx]) {
+        konamiIdxRef.current = idx + 1;
+        if (konamiIdxRef.current === KONAMI.length) {
+          konamiIdxRef.current = 0;
+          const best = findBestTeleportNearDog(walls, player, dog);
+          if (best) setPlayer(best);
+        }
+      } else {
+        // smart reset
+        konamiIdxRef.current = k === KONAMI[0] ? 1 : 0;
       }
-    } else {
-      // smart reset
-      konamiIdxRef.current = (k === KONAMI[0]) ? 1 : 0;
     }
-  }
 
-  // IMPORTANT: capture=true so we see keys even if the terminal stops propagation
-  window.addEventListener("keydown", onKonami, true);
-  return () => window.removeEventListener("keydown", onKonami, true);
-}, [player, dog, walls, showHelp]);
+    // IMPORTANT: capture=true so we see keys even if the terminal stops propagation
+    window.addEventListener("keydown", onKonami, true);
+    return () => window.removeEventListener("keydown", onKonami, true);
+  }, [player, dog, walls, showHelp]);
 
   // Win + redraw
   useEffect(() => {
@@ -531,7 +641,10 @@ useEffect(() => {
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(world, -cam.x, -cam.y);
 
-    const toScreen = (wx: number, wy: number) => ({ x: wx - cam.x, y: wy - cam.y });
+    const toScreen = (wx: number, wy: number) => ({
+      x: wx - cam.x,
+      y: wy - cam.y,
+    });
 
     if (!found) {
       const d = toScreen(dog.x * TILE, dog.y * TILE);
@@ -553,9 +666,19 @@ useEffect(() => {
     // Fog
     const fogCx = p.x + TILE / 2;
     const fogCy = p.y + TILE / 2;
-    const g = ctx.createRadialGradient(fogCx, fogCy, 0, fogCx, fogCy, FOG_RADIUS);
+    const g = ctx.createRadialGradient(
+      fogCx,
+      fogCy,
+      0,
+      fogCx,
+      fogCy,
+      FOG_RADIUS
+    );
     g.addColorStop(0, "rgba(0,0,0,0)");
-    g.addColorStop(Math.max(0, (FOG_RADIUS - 0.5) / FOG_RADIUS), "rgba(0,0,0,0)");
+    g.addColorStop(
+      Math.max(0, (FOG_RADIUS - 0.5) / FOG_RADIUS),
+      "rgba(0,0,0,0)"
+    );
     g.addColorStop(1, "rgba(0,0,0,0.9)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
@@ -566,82 +689,131 @@ useEffect(() => {
     ctx.textBaseline = "alphabetic";
   }
   function roundRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number
-) {
-  const min = Math.min(w, h) / 2;
-  if (r > min) r = min;
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
-}
-
+    ctx: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    r: number
+  ) {
+    const min = Math.min(w, h) / 2;
+    if (r > min) r = min;
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
 
   return (
-    <div style={{
-      minHeight: "100vh",
-      background: BG,
-      display: "grid",
-      placeItems: "center",
-      padding: 16,
-      position: "relative",
-      overflow: "hidden"
-    }}>
+    <div
+      style={{
+        minHeight: "100vh",
+        background: BG,
+        display: "grid",
+        placeItems: "center",
+        padding: 16,
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
       {/* CRT Scanline overlay */}
-      <div style={{
-        position: "absolute", inset: 0, pointerEvents: "none",
-        background: "repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0, rgba(0,0,0,0.12) 1px, transparent 2px)"
-      }} />
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          pointerEvents: "none",
+          background:
+            "repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0, rgba(0,0,0,0.12) 1px, transparent 2px)",
+        }}
+      />
 
       {/* Title */}
-      <div style={{ textAlign: "center", color: COL_TEXT, marginBottom: 8, zIndex: 1 }}>
+      <div
+        style={{
+          textAlign: "center",
+          color: COL_TEXT,
+          marginBottom: 8,
+          zIndex: 1,
+        }}
+      >
         <h1 style={{ margin: 0, letterSpacing: 1 }}>404 – Not Found?</h1>
         <div>Find the dog. You can only see a small area around you.</div>
       </div>
 
       {/* Left: interactive terminal */}
       {isWide && (
-  <TerminalPanel
-    onFocusChange={(f) => setTerminalActive(f)}
-    navigateTo={(path) => nav(path)}
-  />
-)}
+        <TerminalPanel
+          onFocusChange={(f) => setTerminalActive(f)}
+          navigateTo={(path) => nav(path)}
+        />
+      )}
 
-{isWide && (
-  <div style={{
-    position: "absolute",
-    right: 24,
-    top: "50%",
-    transform: "translateY(-50%)",
-    color: COL_TERM,
-    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-    fontSize: 14,
-    textAlign: "right",
-    lineHeight: 1.6,
-    zIndex: 1,
-    opacity: 0.85
-  }}>
-        <div>&gt; <a href="/" style={{ color: COL_TERM, textDecoration: "none" }}>home()</a></div>
-        <div>&gt; <a href="/om" style={{ color: COL_TERM, textDecoration: "none" }}>om()</a></div>
-        <div>&gt; <a href="/liste" style={{ color: COL_TERM, textDecoration: "none" }}>liste()</a></div>
-        <div>&gt; <a href="/auth" style={{ color: COL_TERM, textDecoration: "none" }}>login()</a></div>
-        <div style={{ marginTop: 16, opacity: 0.85 }}>
-          &gt; secret: <a href="#lostdog-log" onClick={(e) => { e.preventDefault(); alert("> you found the true path. woof."); }} style={{ color: "#FFD166", textDecoration: "none" }}>lostdog.log</a>
+      {isWide && (
+        <div
+          style={{
+            position: "absolute",
+            right: 24,
+            top: "50%",
+            transform: "translateY(-50%)",
+            color: COL_TERM,
+            fontFamily:
+              "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            fontSize: 14,
+            textAlign: "right",
+            lineHeight: 1.6,
+            zIndex: 1,
+            opacity: 0.85,
+          }}
+        >
+          <div>
+            &gt;{" "}
+            <a href="/" style={{ color: COL_TERM, textDecoration: "none" }}>
+              home()
+            </a>
+          </div>
+          <div>
+            &gt;{" "}
+            <a href="/om" style={{ color: COL_TERM, textDecoration: "none" }}>
+              om()
+            </a>
+          </div>
+          <div>
+            &gt;{" "}
+            <a
+              href="/liste"
+              style={{ color: COL_TERM, textDecoration: "none" }}
+            >
+              liste()
+            </a>
+          </div>
+          <div>
+            &gt;{" "}
+            <a href="/auth" style={{ color: COL_TERM, textDecoration: "none" }}>
+              login()
+            </a>
+          </div>
+          <div style={{ marginTop: 16, opacity: 0.85 }}>
+            &gt; secret:{" "}
+            <a
+              href="#lostdog-log"
+              onClick={(e) => {
+                e.preventDefault();
+                alert("> you found the true path. woof.");
+              }}
+              style={{ color: "#FFD166", textDecoration: "none" }}
+            >
+              lostdog.log
+            </a>
+          </div>
+          <div style={{ marginTop: 16, opacity: 0.7 }}>
+            <div>// easter egg: try the konami code</div>
+            <div>// ↑↑↓↓←→←→BA</div>
+          </div>
         </div>
-        <div style={{ marginTop: 16, opacity: 0.7 }}>
-          <div>// easter egg: try the konami code</div>
-          <div>// ↑↑↓↓←→←→BA</div>
-        </div>
-      </div>
-)}
+      )}
       {/* Game frame */}
       <div
         style={{
@@ -652,7 +824,7 @@ useEffect(() => {
           borderRadius: 12,
           boxShadow: "0 10px 30px rgba(0,0,0,.35)",
           background: COL_PATH,
-          zIndex: 1
+          zIndex: 1,
         }}
       >
         <canvas ref={canvasRef} style={{ display: "block" }} />
@@ -682,7 +854,9 @@ useEffect(() => {
                 textAlign: "center",
               }}
             >
-              <div style={{ fontSize: 18, marginBottom: 6 }}>200 – Dog Found! 🎉</div>
+              <div style={{ fontSize: 18, marginBottom: 6 }}>
+                200 – Dog Found! 🎉
+              </div>
               <div style={{ fontSize: 14, opacity: 0.85, marginBottom: 12 }}>
                 You found the dog in the 404 maze.
               </div>
@@ -729,22 +903,33 @@ useEffect(() => {
               borderRadius: 12,
               width: 420,
               maxWidth: "90vw",
-              fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              fontFamily:
+                "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
             }}
           >
             <div style={{ fontSize: 18, marginBottom: 10 }}>help()</div>
             <div style={{ fontSize: 14, opacity: 0.95, marginBottom: 12 }}>
               Commands:
               <ul style={{ marginTop: 8 }}>
-                <li><code>help()</code> – open this help</li>
-                <li><code>home()</code>, <code>om()</code>, <code>liste()</code>, <code>login()</code></li>
-                <li><code>version()</code>, <code>clear()</code></li>
+                <li>
+                  <code>help()</code> – open this help
+                </li>
+                <li>
+                  <code>home()</code>, <code>om()</code>, <code>liste()</code>,{" "}
+                  <code>login()</code>
+                </li>
+                <li>
+                  <code>version()</code>, <code>clear()</code>
+                </li>
               </ul>
               Tips:
               <ul style={{ marginTop: 8 }}>
                 <li>Move with Arrow keys / WASD</li>
                 <li>Konami code: ↑↑↓↓←→←→BA (teleports next to 🐕)</li>
-                <li>Press <strong>Esc</strong> to exit this window or to unfocus the terminal</li>
+                <li>
+                  Press <strong>Esc</strong> to exit this window or to unfocus
+                  the terminal
+                </li>
               </ul>
             </div>
             <div style={{ textAlign: "right" }}>

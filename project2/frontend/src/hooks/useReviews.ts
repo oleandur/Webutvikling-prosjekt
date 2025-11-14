@@ -13,7 +13,10 @@ type ReviewItem = {
 
 type Summary = { turId: number; count: number; average: number };
 
-export function useReviews(turId: number, opts?: { first?: number; offset?: number }) {
+export function useReviews(
+  turId: number,
+  opts?: { first?: number; offset?: number }
+) {
   const { data, loading, error, refetch } = useQuery(REVIEWS_BY_TUR, {
     variables: { turId, first: opts?.first ?? 50, offset: opts?.offset ?? 0 },
     fetchPolicy: "cache-and-network",

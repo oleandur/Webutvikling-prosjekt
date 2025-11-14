@@ -1,7 +1,11 @@
 import "../../styles/global.css";
 import "../../styles/HomePage.css";
 import { type FormEvent } from "react";
-import { type TurType, type Vanskelighet, type TurSort } from "../../hooks/useTurer";
+import {
+  type TurType,
+  type Vanskelighet,
+  type TurSort,
+} from "../../hooks/useTurer";
 import { useFilterState } from "../../hooks/useFilterState";
 import SearchBar from "./SearchBar";
 import SelectFilter from "../filter/SelectFilter";
@@ -19,15 +23,8 @@ export default function Filters({
   onFilterSubmit,
   onClear,
 }: FiltersProps) {
-  const {
-    q,
-    type,
-    setType,
-    vanskelighet,
-    setVanskelighet,
-    sort,
-    setSort,
-  } = filters;
+  const { q, type, setType, vanskelighet, setVanskelighet, sort, setSort } =
+    filters;
 
   return (
     <>
@@ -39,7 +36,7 @@ export default function Filters({
           className="searchbar"
           to="/liste"
           param="q"
-          value={q ?? ""}  
+          value={q ?? ""}
         />
       </nav>
 
@@ -67,13 +64,15 @@ export default function Filters({
                 className="chip"
                 ariaLabel="Velg Vanskelighetsgrad"
                 value={vanskelighet}
-                onChange={(val) => setVanskelighet(val as Vanskelighet | undefined)}
+                onChange={(val) =>
+                  setVanskelighet(val as Vanskelighet | undefined)
+                }
                 options={["LETT", "MODERAT", "VANSKELIG"]}
-                optionAriaLabels={["Lett","Moderat","Vanskelig"]}
+                optionAriaLabels={["Lett", "Moderat", "Vanskelig"]}
               />
             </li>
             <li>
-             <SelectFilter
+              <SelectFilter
                 className="chip"
                 ariaLabel="Sorter etter"
                 value={sort}

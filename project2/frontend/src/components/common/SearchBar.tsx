@@ -46,7 +46,9 @@ export default function SearchBar({
         });
       }}
     >
-      <label htmlFor={id} className="sr-only">Hvor vil du på tur?</label>
+      <label htmlFor={id} className="sr-only">
+        Hvor vil du på tur?
+      </label>
       <input
         id={id}
         ref={inputRef}
@@ -55,9 +57,27 @@ export default function SearchBar({
         className="search-input"
       />
       <button type="submit" className="search-submit" aria-label="Søk">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" strokeWidth="2" stroke="currentColor" fill="none" />
-          <path d="M20 20l-3.5-3.5" strokeWidth="2" stroke="currentColor" fill="none" />
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          aria-hidden="true"
+        >
+          <circle
+            cx="11"
+            cy="11"
+            r="7"
+            strokeWidth="2"
+            stroke="currentColor"
+            fill="none"
+          />
+          <path
+            d="M20 20l-3.5-3.5"
+            strokeWidth="2"
+            stroke="currentColor"
+            fill="none"
+          />
         </svg>
         <span className="sr-only">Søk</span>
       </button>

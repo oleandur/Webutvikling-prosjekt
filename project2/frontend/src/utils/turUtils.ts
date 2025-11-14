@@ -4,27 +4,39 @@ export function capitalize(s: string): string {
 
 export function activityLabel(t: string): string {
   switch (t) {
-    case "fot": return "Fottur";
-    case "ski": return "Skitur";
-    case "sykkel": return "Sykkeltur";
-    default: return capitalize(t);
+    case "fot":
+      return "Fottur";
+    case "ski":
+      return "Skitur";
+    case "sykkel":
+      return "Sykkeltur";
+    default:
+      return capitalize(t);
   }
 }
 
 export function activityIcon(t: string): string {
   switch (t) {
-    case "fot": return "🥾";
-    case "ski": return "🎿";
-    case "sykkel": return "🚴";
-    default: return "🧭";
+    case "fot":
+      return "🥾";
+    case "ski":
+      return "🎿";
+    case "sykkel":
+      return "🚴";
+    default:
+      return "🧭";
   }
 }
 
 export function mapVanske(v?: string): "lett" | "middels" | "vanskelig" {
   switch (v) {
-    case "LETT": return "lett";
-    case "MODERAT": return "middels";
-    case "VANSKELIG": return "vanskelig";
-    default: return "middels";
+    case "LETT":
+      return "lett";
+    case "MODERAT":
+      return "middels";
+    case "VANSKELIG":
+      return "vanskelig";
+    default:
+      return "middels";
   }
 }

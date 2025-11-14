@@ -1,8 +1,8 @@
 type Props = {
-  title?: string;                 // overskrift
-  error?: unknown;                // Error | ApolloError | string
-  details?: string;               // overstyr tekst
-  onRetry?: () => void;           // valgfri "Prøv igjen"
+  title?: string; // overskrift
+  error?: unknown; // Error | ApolloError | string
+  details?: string; // overstyr tekst
+  onRetry?: () => void; // valgfri "Prøv igjen"
   className?: string;
 };
 
@@ -17,8 +17,7 @@ export default function ErrorMessage({
     details ??
     (typeof error === "string"
       ? error
-      : (error as any)?.message ??
-        "Kunne ikke laste innholdet. Prøv igjen.");
+      : ((error as any)?.message ?? "Kunne ikke laste innholdet. Prøv igjen."));
 
   return (
     <section

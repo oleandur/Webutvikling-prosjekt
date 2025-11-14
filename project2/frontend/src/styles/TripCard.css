@@ -11,12 +11,14 @@
 }
 
 .card-list .card-list_item {
-  transition: box-shadow .15s ease, transform .15s ease;
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
 }
 
 .card-list .card-list_item:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 
 .turkort {
@@ -31,7 +33,7 @@
     box-shadow 0.12s ease;
   opacity: 0;
   transform: translateY(4px);
-  animation: cardFade .5s ease forwards;
+  animation: cardFade 0.5s ease forwards;
 }
 @keyframes cardFade {
   to {
@@ -143,7 +145,6 @@
     transform 0.06s ease,
     box-shadow 0.15s ease,
     background 0.15s ease;
-  
 }
 .fav:hover {
   transform: translateY(-1px);
@@ -175,23 +176,28 @@
   filter: saturate(1.03);
 }
 
-body.dark-mode article.turkort, body.dark-mode .fakta-panel {
-  background: #3A3A3A;
+body.dark-mode article.turkort,
+body.dark-mode .fakta-panel {
+  background: #3a3a3a;
 }
 
 .fakta-panel {
   margin-top: 1rem;
 }
 
-body.dark-mode textarea{
+body.dark-mode textarea {
   background: lightgray;
 }
 
-body.dark-mode .fav[data-active="true"]{
+body.dark-mode .fav[data-active="true"] {
   box-shadow: 0 0px 10px gold;
-  span{color: #9a4221;}
+  span {
+    color: #9a4221;
+  }
 }
 
 body.dark-mode .fav {
-  span{color: #9a4221;}
+  span {
+    color: #9a4221;
+  }
 }

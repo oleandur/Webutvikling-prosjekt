@@ -8,17 +8,22 @@ import "../styles/AuthPage.css";
 export default function AuthPage() {
   const [search] = useSearchParams();
   const initialMode = (search.get("mode") as Mode) || "login";
-  const { mode, switchMode, fields, submit, busy, formError, title } = useAuthForm(initialMode);
+  const { mode, switchMode, fields, submit, busy, formError, title } =
+    useAuthForm(initialMode);
 
   return (
     <>
       <NavBar />
-      <main className="container_Auth" style={{ maxWidth: 560, marginTop: "2rem" }}>
+      <main
+        className="container_Auth"
+        style={{ maxWidth: 560, marginTop: "2rem" }}
+      >
         <header style={{ marginBottom: "1rem" }}>
           <h1 style={{ margin: 0 }}>{title}</h1>
           <p style={{ color: "#666", marginTop: ".5rem" }}>
-            {mode === "login" ? "Velkommen tilbake! Logg inn for å lagre og finne turer."
-                              : "Lag en konto for å lagre favoritter og egne turer."}
+            {mode === "login"
+              ? "Velkommen tilbake! Logg inn for å lagre og finne turer."
+              : "Lag en konto for å lagre favoritter og egne turer."}
           </p>
         </header>
 

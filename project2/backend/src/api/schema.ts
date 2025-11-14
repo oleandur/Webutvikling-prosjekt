@@ -21,5 +21,12 @@ const baseTypeDefs = `
   type Mutation { _empty: String }
 `;
 
-export const typeDefs = mergeTypeDefs([baseTypeDefs, turTD, userTD, reviewTD, favTD, statsTD,]);
-export const resolvers = mergeResolvers([turR, userR, reviewR, favR, statsR,]);
+export const typeDefs = mergeTypeDefs([
+  baseTypeDefs,
+  turTD,
+  userTD,
+  reviewTD,
+  favTD,
+  statsTD,
+]);
+export const resolvers = mergeResolvers([turR, userR, reviewR, favR, statsR]);

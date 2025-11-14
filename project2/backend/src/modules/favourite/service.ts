@@ -15,13 +15,19 @@ export async function addFavourite(ctx: Ctx, turId: number): Promise<boolean> {
   return true;
 }
 
-export async function removeFavourite(ctx: Ctx, turId: number): Promise<boolean> {
+export async function removeFavourite(
+  ctx: Ctx,
+  turId: number
+): Promise<boolean> {
   const userId = requireAuth(ctx.userId);
   await repo.removeFavourite(ctx.pool, userId, turId);
   return true;
 }
 
-export async function toggleFavourite(ctx: Ctx, turId: number): Promise<boolean> {
+export async function toggleFavourite(
+  ctx: Ctx,
+  turId: number
+): Promise<boolean> {
   const userId = requireAuth(ctx.userId);
   return repo.toggleFavourite(ctx.pool, userId, turId);
 }

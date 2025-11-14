@@ -21,31 +21,31 @@ export default function Map({
   const src = `https://www.openstreetmap.org/export/embed.html?bbox=${west},${south},${east},${north}&layer=mapnik&marker=${lat},${lon}`;
 
   return (
-  <figure
-    className="fakta-panel"
-    style={{
-      width: "100%",
-      marginLeft: "0%", 
-    }}
-  >
-    <aside
+    <figure
+      className="fakta-panel"
       style={{
         width: "100%",
-        height: `${height}px`,
-        borderRadius: "12px",
-        overflow: "hidden",
+        marginLeft: "0%",
       }}
     >
-      <iframe
-        key={`map-${areaPadding}`}
-        src={src}
-        style={{ border: 0, width: "100%", height: "100%" }}
-        loading="lazy"
-      />
-    </aside>
-    <figcaption className="sr-only">
-      Kart med markør på destinasjonen.
-    </figcaption>
-  </figure>
-);
+      <aside
+        style={{
+          width: "100%",
+          height: `${height}px`,
+          borderRadius: "12px",
+          overflow: "hidden",
+        }}
+      >
+        <iframe
+          key={`map-${areaPadding}`}
+          src={src}
+          style={{ border: 0, width: "100%", height: "100%" }}
+          loading="lazy"
+        />
+      </aside>
+      <figcaption className="sr-only">
+        Kart med markør på destinasjonen.
+      </figcaption>
+    </figure>
+  );
 }

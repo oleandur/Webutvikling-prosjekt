@@ -10,7 +10,10 @@ export function useFavourite(trip: Trip) {
   const loggedIn = !!meData?.me;
 
   const initialFav = useMemo(
-    () => (typeof trip.isFavourite === "boolean" ? trip.isFavourite : isFavourite(trip.id)),
+    () =>
+      typeof trip.isFavourite === "boolean"
+        ? trip.isFavourite
+        : isFavourite(trip.id),
     [trip.id, trip.isFavourite]
   );
   const [fav, setFav] = useState(initialFav);
@@ -27,15 +30,31 @@ export function useFavourite(trip: Trip) {
       }
       try {
         cache.updateQuery(
-          { query: GET_MY_FAVOURITE_TRIPS, variables: { first: 50, offset: 0 } },
+          {
+            query: GET_MY_FAVOURITE_TRIPS,
+            variables: { first: 50, offset: 0 },
+          },
           (prev: any) => {
             if (!prev) return prev;
-            const exists = prev.myFavouriteTrips?.some((t: any) => Number(t.id) === trip.id);
+            const exists = prev.myFavouriteTrips?.some(
+              (t: any) => Number(t.id) === trip.id
+            );
             if (next && !exists) {
-              return { ...prev, myFavouriteTrips: [{ ...trip, isFavourite: true }, ...(prev.myFavouriteTrips ?? [])] };
+              return {
+                ...prev,
+                myFavouriteTrips: [
+                  { ...trip, isFavourite: true },
+                  ...(prev.myFavouriteTrips ?? []),
+                ],
+              };
             }
             if (!next && exists) {
-              return { ...prev, myFavouriteTrips: prev.myFavouriteTrips.filter((t: any) => Number(t.id) !== trip.id) };
+              return {
+                ...prev,
+                myFavouriteTrips: prev.myFavouriteTrips.filter(
+                  (t: any) => Number(t.id) !== trip.id
+                ),
+              };
             }
             return prev;
           }

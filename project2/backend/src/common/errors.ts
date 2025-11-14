@@ -1,8 +1,5 @@
 // common/errors.ts
-import {
-  GraphQLError,
-  type GraphQLFormattedError,
-} from "graphql";
+import { GraphQLError, type GraphQLFormattedError } from "graphql";
 
 export class DomainError extends Error {
   code: string;
@@ -66,7 +63,9 @@ export function formatError(
   if (!code || code === "INTERNAL_SERVER_ERROR") {
     return {
       message: "Uventet feil",
-      ...(formattedError.locations ? { locations: formattedError.locations } : {}),
+      ...(formattedError.locations
+        ? { locations: formattedError.locations }
+        : {}),
       ...(formattedError.path ? { path: formattedError.path } : {}),
       extensions: { code: "INTERNAL_SERVER_ERROR" },
     };

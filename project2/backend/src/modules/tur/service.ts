@@ -32,7 +32,9 @@ export async function listTurer(
     {
       sok: args.sok,
       type: args.type ? toDbTurtype[args.type] : undefined,
-      vanskelighet: args.vanskelighet ? toDbVanske[args.vanskelighet] : undefined,
+      vanskelighet: args.vanskelighet
+        ? toDbVanske[args.vanskelighet]
+        : undefined,
       lokasjon: args.lokasjon,
       first: args.first ?? 50,
       offset: args.offset ?? 0,
@@ -66,7 +68,7 @@ export async function upsertTur(
     id: number;
     navn: string;
     lokasjon?: string;
-    turtype: string; 
+    turtype: string;
     lengdeKm?: number;
     hoydemeter?: number;
     tid?: string;

@@ -48,7 +48,6 @@ export default function ReviewsSection({ turId }: Props) {
       variables: { turId, rating, melding: melding.trim() || null },
     });
     await refetch();
-    
   }
 
   const list: ReviewItem[] = (data?.reviewsByTur ?? []) as ReviewItem[];

@@ -16,7 +16,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Gjende_from_Besseggen.jpg/960px-Gjende_from_Besseggen.webp",
     },
-    lat:"61.504147",
+    lat: "61.504147",
     lon: "8.731565",
   },
   {
@@ -35,7 +35,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Gipfel_Galdh%C3%B8piggen.jpg/960px-Gipfel_Galdh%C3%B8piggen.webp",
     },
-    lat:"61.636471",
+    lat: "61.636471",
     lon: "8.312443",
   },
   {
@@ -54,7 +54,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/A_lot_of_White_-_Flickr_-_Graham_Grinner_Lewis.jpg/960px-A_lot_of_White_-_Flickr_-_Graham_Grinner_Lewis.webp",
     },
-    lat:"60.518448",
+    lat: "60.518448",
     lon: "8.209908",
   },
   {
@@ -73,7 +73,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Storebj%C3%B8rn_mountain_in_Jotunheimen_Nasjonal_Park.jpg/960px-Storebj%C3%B8rn_mountain_in_Jotunheimen_Nasjonal_Park.webp",
     },
-    lat:"61.548448",
+    lat: "61.548448",
     lon: "8.137122",
   },
   {
@@ -92,7 +92,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Preikestolen_%28Pulpit_Rock%29_-_Norway_-_panoramio.jpg/960px-Preikestolen_%28Pulpit_Rock%29_-_Norway_-_panoramio.webp",
     },
-    lat:"58.986476",
+    lat: "58.986476",
     lon: "6.188169",
   },
   {
@@ -111,7 +111,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Rauma%2C_Norway_-_panoramio_%2868%29.jpg/960px-Rauma%2C_Norway_-_panoramio_%2868%29.webp",
     },
-    lat:"62.547475",
+    lat: "62.547475",
     lon: "7.749358",
   },
   {
@@ -130,7 +130,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Trolltunga_2017.jpg/960px-Trolltunga_2017.webp",
     },
-    lat:"60.133215",
+    lat: "60.133215",
     lon: "6.754523",
   },
   {
@@ -149,7 +149,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Tinn_gaustatoppen_rjukan_IMG_0058.JPG/960px-Tinn_gaustatoppen_rjukan_IMG_0058.webp",
     },
-    lat:"59.854237",
+    lat: "59.854237",
     lon: "8.649344",
   },
   {
@@ -168,7 +168,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Kjeragbolten_Ovenifra.JPG/960px-Kjeragbolten_Ovenifra.webp",
     },
-    lat:"59.0336373",
+    lat: "59.0336373",
     lon: "6.593306",
   },
   {
@@ -187,7 +187,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Reine_at_Reinefjorden%2C_2010_September.jpg/960px-Reine_at_Reinefjorden%2C_2010_September.webp",
     },
-    lat:"67.927671",
+    lat: "67.927671",
     lon: "13.066429",
   },
   {
@@ -206,7 +206,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Dovre_Sn%C3%B6heim_IMG_9109.JPG/960px-Dovre_Sn%C3%B6heim_IMG_9109.webp",
     },
-    lat:"62.319860",
+    lat: "62.319860",
     lon: "9.267586",
   },
   {
@@ -225,7 +225,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/JaktaSlogen.jpg/960px-JaktaSlogen.webp",
     },
-    lat:"62.207961",
+    lat: "62.207961",
     lon: "6.672941",
   },
   {
@@ -244,7 +244,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/View_from_Bynuten_to_Storatj%C3%B8rn.jpg/960px-View_from_Bynuten_to_Storatj%C3%B8rn.webp",
     },
-    lat:"58.848943",
+    lat: "58.848943",
     lon: "6.071865",
   },
   {
@@ -263,7 +263,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/%C3%98ksnes%2C_Norway_2023-07-13_%2803%29.jpg/960px-%C3%98ksnes%2C_Norway_2023-07-13_%2803%29.webp",
     },
-    lat:"69.018720",
+    lat: "69.018720",
     lon: "15.109199",
   },
   {
@@ -282,7 +282,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Rallarvegen_Finse-Sand%C3%A5_Rallarvegen_2018_%28110037%29.jpg/960px-Rallarvegen_Finse-Sand%C3%A5_Rallarvegen_2018_%28110037%29.webp",
     },
-    lat:"60.682970",
+    lat: "60.682970",
     lon: "7.226482",
   },
   {
@@ -301,7 +301,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Nigardsbreen_from_afar.jpg/960px-Nigardsbreen_from_afar.webp",
     },
-    lat:"61.692150",
+    lat: "61.692150",
     lon: "7.182584",
   },
   {
@@ -320,7 +320,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Cabo_Norte%2C_Noruega%2C_2019-09-03%2C_DD_16.jpg/960px-Cabo_Norte%2C_Noruega%2C_2019-09-03%2C_DD_16.webp",
     },
-    lat:"71.170850",
+    lat: "71.170850",
     lon: "25.783447",
   },
   {
@@ -339,7 +339,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Bessh%C3%B8FromVeslfjellet.jpg/960px-Bessh%C3%B8FromVeslfjellet.webp",
     },
-    lat:"61.503843",
+    lat: "61.503843",
     lon: "8.764894",
   },
   {
@@ -358,7 +358,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/1961_Aurlandsdalen_mot_Nesb%C3%B8galden-og-Nesb%C3%B8.jpg/960px-1961_Aurlandsdalen_mot_Nesb%C3%B8galden-og-Nesb%C3%B8.webp",
     },
-    lat:"60.866835",
+    lat: "60.866835",
     lon: "7.382199",
   },
   {
@@ -377,7 +377,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Rondane_National_Park_Norway_%2896666715%29.jpeg/960px-Rondane_National_Park_Norway_%2896666715%29.webp",
     },
-    lat:"61.931510",
+    lat: "61.931510",
     lon: "9.789053",
   },
   {
@@ -396,7 +396,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Storheia_Trondheim.jpg/960px-Storheia_Trondheim.webp",
     },
-    lat:"63.416733",
+    lat: "63.416733",
     lon: "10.266974",
   },
   {
@@ -415,7 +415,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Sukkertoppen_2017a.jpg/960px-Sukkertoppen_2017a.webp",
     },
-    lat:"62.459622",
+    lat: "62.459622",
     lon: "6.098964",
   },
   {
@@ -434,7 +434,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Skogshorn_sett_fra_s%C3%B8r-vest.jpg/960px-Skogshorn_sett_fra_s%C3%B8r-vest.webp",
     },
-    lat:"60.881491",
+    lat: "60.881491",
     lon: "8.695370",
   },
   {
@@ -453,7 +453,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Keipen_%282%29.jpg/960px-Keipen_%282%29.webp",
     },
-    lat:"69.495183",
+    lat: "69.495183",
     lon: "17.7223071",
   },
   {
@@ -472,7 +472,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/TrollhettaFromSnota.jpg/960px-TrollhettaFromSnota.webp",
     },
-    lat:"62.851352",
+    lat: "62.851352",
     lon: "9.322622",
   },
   {
@@ -491,7 +491,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Hornelen_sea_cliff_Bremanger.jpg/960px-Hornelen_sea_cliff_Bremanger.webp",
     },
-    lat:"61.857434",
+    lat: "61.857434",
     lon: "5.246655",
   },
   {
@@ -510,7 +510,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/View_towards_Ryten_and_Middagstinden_over_K%C3%A5kersundet_in_Flakstad%2C_Nordland%2C_Norway%2C_2022_June.jpg/960px-View_towards_Ryten_and_Middagstinden_over_K%C3%A5kersundet_in_Flakstad%2C_Nordland%2C_Norway%2C_2022_June.webp",
     },
-    lat:"68.087678",
+    lat: "68.087678",
     lon: "13.092628",
   },
   {
@@ -529,7 +529,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Saksa_from_%C3%98ye%2C_%C3%98rsta%2C_M%C3%B8re_og_Romsdal%2C_Norway%2C_2025_June.jpg/960px-Saksa_from_%C3%98ye%2C_%C3%98rsta%2C_M%C3%B8re_og_Romsdal%2C_Norway%2C_2025_June.webp",
     },
-    lat:"62.230990",
+    lat: "62.230990",
     lon: "6.550789",
   },
   {
@@ -548,7 +548,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/1961_Aurlandsdalen_mot_Nesb%C3%B8galden-og-Nesb%C3%B8.jpg/960px-1961_Aurlandsdalen_mot_Nesb%C3%B8galden-og-Nesb%C3%B8.webp",
     },
-    lat:"63.403155",
+    lat: "63.403155",
     lon: "10.200984",
   },
   {
@@ -567,7 +567,7 @@ export default [
       galleri:
         "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Innerdalst%C3%A5rnet_cows.jpg/960px-Innerdalst%C3%A5rnet_cows.webp",
     },
-    lat:"62.705157",
+    lat: "62.705157",
     lon: "8.787429",
   },
   {

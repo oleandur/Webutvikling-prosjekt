@@ -13,15 +13,12 @@ export const resolvers = {
     tur: (_: any, { id }: { id: number }, ctx: any) =>
       service.getTur(ctx, Number(id)),
 
-    turer: (_: any, args: any, ctx: any) =>
-      service.listTurer(ctx, args),
+    turer: (_: any, args: any, ctx: any) => service.listTurer(ctx, args),
 
-    turerCount: (_: any, args: any, ctx: any) =>
-      service.turerCount(ctx, args),
+    turerCount: (_: any, args: any, ctx: any) => service.turerCount(ctx, args),
   },
 
   Mutation: {
-    upsertTur: (_: any, args: any, ctx: any) =>
-      service.upsertTur(ctx, args),
+    upsertTur: (_: any, args: any, ctx: any) => service.upsertTur(ctx, args),
   },
 };

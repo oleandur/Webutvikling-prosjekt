@@ -5,5 +5,11 @@ export function useMe() {
   const { data, loading, error, refetch } = useQuery(ME, {
     fetchPolicy: "cache-and-network",
   });
-  return { me: data?.me ?? null, loading, error, refetch, loggedIn: !!data?.me };
+  return {
+    me: data?.me ?? null,
+    loading,
+    error,
+    refetch,
+    loggedIn: !!data?.me,
+  };
 }

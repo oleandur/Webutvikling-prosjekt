@@ -1,4 +1,4 @@
-import '../../styles/global.css'
+import "../../styles/global.css";
 export default function SkeletonCard() {
   return (
     <li className="card skeleton">

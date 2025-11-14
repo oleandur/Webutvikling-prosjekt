@@ -7,7 +7,10 @@ type LinksProps = {
   linkClassName?: string;
 };
 
-export default function LinksToOtherPage({ ulClassName, linkClassName }: LinksProps) {
+export default function LinksToOtherPage({
+  ulClassName,
+  linkClassName,
+}: LinksProps) {
   const { data } = useQuery(ME);
 
   return (

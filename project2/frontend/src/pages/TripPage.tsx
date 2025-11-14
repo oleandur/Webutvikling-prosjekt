@@ -21,22 +21,35 @@ export default function TripPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = trip ? `${trip.navn} – Turfinder` : "Tur ikke funnet – Turfinder";
+    document.title = trip
+      ? `${trip.navn} – Turfinder`
+      : "Tur ikke funnet – Turfinder";
   }, [trip]);
 
   if (loading) {
-    return (<><NavBar /><main id="main" className="container"><p>Laster tur…</p></main></>);
+    return (
+      <>
+        <NavBar />
+        <main id="main" className="container">
+          <p>Laster tur…</p>
+        </main>
+      </>
+    );
   }
   if (error) {
     return (
       <>
         <NavBar />
         <ErrorBoundary>
-        <main id="main" className="container">
-          <h1>Kunne ikke laste turen</h1>
-          <p>{String(error.message)}</p>
-          <p><button className="knapp" onClick={() => navigate(-1)}>← Tilbake</button></p>
-        </main>
+          <main id="main" className="container">
+            <h1>Kunne ikke laste turen</h1>
+            <p>{String(error.message)}</p>
+            <p>
+              <button className="knapp" onClick={() => navigate(-1)}>
+                ← Tilbake
+              </button>
+            </p>
+          </main>
         </ErrorBoundary>
       </>
     );
@@ -47,11 +60,22 @@ export default function TripPage() {
         <NavBar />
         <main id="main" className="container">
           <nav aria-label="Brødsmuler" className="breadcrumbs">
-            <ol><li><Link to="/">Forside</Link></li><li aria-current="page">Ukjent tur</li></ol>
+            <ol>
+              <li>
+                <Link to="/">Forside</Link>
+              </li>
+              <li aria-current="page">Ukjent tur</li>
+            </ol>
           </nav>
           <h1>Fant ikke turen</h1>
-          <p>Beklager, turen med id <code>{id}</code> finnes ikke.</p>
-          <p><Link className="link" to="/">Tilbake til forsiden</Link></p>
+          <p>
+            Beklager, turen med id <code>{id}</code> finnes ikke.
+          </p>
+          <p>
+            <Link className="link" to="/">
+              Tilbake til forsiden
+            </Link>
+          </p>
         </main>
       </>
     );
@@ -74,11 +98,18 @@ export default function TripPage() {
     <>
       <NavBar />
       <main id="main" className="container">
-        <section className="turnavn"><h1>{navn}</h1></section>
+        <section className="turnavn">
+          <h1>{navn}</h1>
+        </section>
 
         <section className="hero" aria-label="Hovedbilde">
           <figure className="hero_media">
-            <img className="hero_img" src={galleri || sti} alt={`${navn} – illustrasjonsbilde`} loading="eager" />
+            <img
+              className="hero_img"
+              src={galleri || sti}
+              alt={`${navn} – illustrasjonsbilde`}
+              loading="eager"
+            />
             <figcaption className="sr-only">{navn}</figcaption>
           </figure>
         </section>
@@ -87,27 +118,43 @@ export default function TripPage() {
           <section className="hovedinnhold" aria-labelledby="seksjon-om-turen">
             <h2 id="seksjon-om-turen">Om turen</h2>
             <p>
-              Dette er en {activityLabel(turtype).toLowerCase()} i {capitalize(lokasjon ?? "")}.
-              Vurder vær og føre før avgang, og ta med nødvendig utstyr for sikker ferdsel.
+              Dette er en {activityLabel(turtype).toLowerCase()} i{" "}
+              {capitalize(lokasjon ?? "")}. Vurder vær og føre før avgang, og ta
+              med nødvendig utstyr for sikker ferdsel.
             </p>
 
             <nav aria-label="Sekundær navigasjon" className="bunnnav">
               <ul className="knapperad">
-                <li><button type="button" className="knapp" onClick={() => navigate(-1)} aria-label="Gå tilbake">← Tilbake</button></li>
-                <li><Link to="/liste?resetFilters=1" className="knapp sekundar">Flere turer</Link></li>
+                <li>
+                  <button
+                    type="button"
+                    className="knapp"
+                    onClick={() => navigate(-1)}
+                    aria-label="Gå tilbake"
+                  >
+                    ← Tilbake
+                  </button>
+                </li>
+                <li>
+                  <Link to="/liste?resetFilters=1" className="knapp sekundar">
+                    Flere turer
+                  </Link>
+                </li>
               </ul>
             </nav>
             <ReviewsSection turId={trip.id} />
 
             {navn === "Galdhøpiggen" && (
               <>
-                <button 
-                  type="button" 
-                  className="knapp" 
-                  onClick={() => setShowModel(!showModel)} 
+                <button
+                  type="button"
+                  className="knapp"
+                  onClick={() => setShowModel(!showModel)}
                   aria-label="Vis 3D-modell"
                 >
-                  {showModel ? "Skjul 3D-modell" : "Vis 3D-modell (Svekker bærekraften til siden)"}
+                  {showModel
+                    ? "Skjul 3D-modell"
+                    : "Vis 3D-modell (Svekker bærekraften til siden)"}
                 </button>
 
                 {showModel && (
@@ -136,15 +183,10 @@ export default function TripPage() {
 
             <aside className="fakta-panel" aria-labelledby="kart-tittel">
               <h2 id="kart-tittel">Kart</h2>
-              <Map
-                lat={lat}
-                lon={lon} 
-                areaPadding={0.2} height={280} 
-              />
+              <Map lat={lat} lon={lon} areaPadding={0.2} height={280} />
             </aside>
           </aside>
         </article>
-
       </main>
       <Footer />
     </>

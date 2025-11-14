@@ -1,6 +1,10 @@
 import type { Pool } from "pg";
 
-export async function addFavourite(pool: Pool, userId: string, turId: number): Promise<void> {
+export async function addFavourite(
+  pool: Pool,
+  userId: string,
+  turId: number
+): Promise<void> {
   await pool.query(
     `INSERT INTO public.favourites (user_id, tur_id)
      VALUES ($1, $2)
@@ -9,14 +13,22 @@ export async function addFavourite(pool: Pool, userId: string, turId: number): P
   );
 }
 
-export async function removeFavourite(pool: Pool, userId: string, turId: number): Promise<void> {
+export async function removeFavourite(
+  pool: Pool,
+  userId: string,
+  turId: number
+): Promise<void> {
   await pool.query(
     `DELETE FROM public.favourites WHERE user_id=$1 AND tur_id=$2`,
     [userId, turId]
   );
 }
 
-export async function toggleFavourite(pool: Pool, userId: string, turId: number): Promise<boolean> {
+export async function toggleFavourite(
+  pool: Pool,
+  userId: string,
+  turId: number
+): Promise<boolean> {
   const del = await pool.query(
     `DELETE FROM public.favourites WHERE user_id=$1 AND tur_id=$2`,
     [userId, turId]

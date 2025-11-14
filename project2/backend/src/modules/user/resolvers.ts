@@ -5,7 +5,8 @@ export const resolvers = {
     me: (_: any, __: any, ctx: any) => service.me(ctx),
   },
   Mutation: {
-    register: (_: any, { input }: any, ctx: any) => service.register(ctx, input),
+    register: (_: any, { input }: any, ctx: any) =>
+      service.register(ctx, input),
     login: (_: any, args: { email: string; password: string }, ctx: any) =>
       service.login(ctx, args),
     logout: (_: any, __: any, ctx: any) => service.logout(ctx),

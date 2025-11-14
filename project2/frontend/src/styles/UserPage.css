@@ -133,10 +133,10 @@
   cursor: not-allowed;
 }
 
-body.dark-mode .review_card{
-  background: #3A3A3A;
+body.dark-mode .review_card {
+  background: #3a3a3a;
 }
 
-body.dark-mode .review_stars{
+body.dark-mode .review_stars {
   color: gold;
 }

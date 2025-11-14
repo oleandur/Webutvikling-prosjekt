@@ -1,8 +1,7 @@
 import "../../styles/Footer.css";
 import { useState } from "react";
 import { scrollToTop } from "../../lib/scrollToTop";
-import Links from "./LinksToOtherPage"
-
+import Links from "./LinksToOtherPage";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -83,7 +82,7 @@ export default function Footer() {
         <nav
           className={`footer-content ${openSection === "links" ? "open" : ""}`}
         >
-          <Links ulClassName="footer-links" linkClassName="footer-link"/>
+          <Links ulClassName="footer-links" linkClassName="footer-link" />
         </nav>
       </section>
 

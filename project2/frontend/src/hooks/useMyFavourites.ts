@@ -25,10 +25,10 @@ export function useMyFavourites(opts = { first: 50, offset: 0 }) {
           t.vanskelighetsgrad === "LETT"
             ? "lett"
             : t.vanskelighetsgrad === "MODERAT"
-            ? "middels"
-            : t.vanskelighetsgrad === "VANSKELIG"
-            ? "vanskelig"
-            : "middels",
+              ? "middels"
+              : t.vanskelighetsgrad === "VANSKELIG"
+                ? "vanskelig"
+                : "middels",
         bilder: { galleri: t.bilderGalleri ?? "", sti: t.bilderSti ?? "" },
         isFavourite: true,
       })),

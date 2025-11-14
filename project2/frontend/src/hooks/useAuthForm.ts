@@ -23,21 +23,30 @@ export function useAuthForm(initialMode: Mode = "login") {
   }, [meData, navigate]);
 
   const busy = loggingIn || registering;
-  const title = useMemo(() => (mode === "login" ? "Logg inn" : "Opprett bruker"), [mode]);
+  const title = useMemo(
+    () => (mode === "login" ? "Logg inn" : "Opprett bruker"),
+    [mode]
+  );
 
   async function submit(e?: React.FormEvent) {
     e?.preventDefault();
     setFormError(null);
 
     if (!email.includes("@")) return setFormError("Ugyldig e-postadresse.");
-    if (password.length < 8) return setFormError("Passord må være minst 8 tegn.");
-    if (mode === "register" && password !== confirm) return setFormError("Passordene er ikke like.");
+    if (password.length < 8)
+      return setFormError("Passord må være minst 8 tegn.");
+    if (mode === "register" && password !== confirm)
+      return setFormError("Passordene er ikke like.");
 
     try {
       if (mode === "login") {
         await doLogin({ variables: { email, password } });
       } else {
-        await doRegister({ variables: { input: { email, password, displayName: displayName || null } } });
+        await doRegister({
+          variables: {
+            input: { email, password, displayName: displayName || null },
+          },
+        });
       }
       await refetchMe();
       navigate("/", { replace: true });
@@ -52,8 +61,21 @@ export function useAuthForm(initialMode: Mode = "login") {
   }
 
   return {
-    mode, switchMode,
-    fields: { email, setEmail, displayName, setDisplayName, password, setPassword, confirm, setConfirm },
-    submit, busy, formError, title,
+    mode,
+    switchMode,
+    fields: {
+      email,
+      setEmail,
+      displayName,
+      setDisplayName,
+      password,
+      setPassword,
+      confirm,
+      setConfirm,
+    },
+    submit,
+    busy,
+    formError,
+    title,
   };
 }

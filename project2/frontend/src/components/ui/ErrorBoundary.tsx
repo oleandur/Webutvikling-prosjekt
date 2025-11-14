@@ -24,14 +24,12 @@ export default class ErrorBoundary extends React.Component<Props, State> {
   render() {
     if (this.state.error) {
       if (this.props.fallback) {
-        return this.props.fallback({ error: this.state.error, reset: this.reset });
+        return this.props.fallback({
+          error: this.state.error,
+          reset: this.reset,
+        });
       }
-      return (
-        <ErrorMessage
-          error={this.state.error}
-          onRetry={this.reset}
-        />
-      );
+      return <ErrorMessage error={this.state.error} onRetry={this.reset} />;
     }
     return this.props.children;
   }

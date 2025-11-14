@@ -64,5 +64,5 @@ export default function ErrorPage({ statusCode }: Props) {
 import LostDog404 from "../components/common/Game";
 
 export default function ErrorPage() {
-return <LostDog404 />;
-} 
+  return <LostDog404 />;
+}

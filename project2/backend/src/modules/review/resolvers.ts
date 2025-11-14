@@ -2,12 +2,16 @@ import * as service from "./service.js";
 
 export const resolvers = {
   Review: {
-    user: (parent: any, _: any, ctx: any) => ctx.loaders.userById.load(parent.userId),
+    user: (parent: any, _: any, ctx: any) =>
+      ctx.loaders.userById.load(parent.userId),
   },
 
   Query: {
-    reviewsByTur: (_: any, args: { turId: number; first?: number; offset?: number }, ctx: any) =>
-      service.reviewsByTur(ctx, args),
+    reviewsByTur: (
+      _: any,
+      args: { turId: number; first?: number; offset?: number },
+      ctx: any
+    ) => service.reviewsByTur(ctx, args),
 
     turRating: (_: any, { turId }: { turId: number }, ctx: any) =>
       service.turRating(ctx, turId),
@@ -17,8 +21,11 @@ export const resolvers = {
   },
 
   Mutation: {
-    upsertReview: (_: any, args: { turId: number; rating: number; melding?: string | null }, ctx: any) =>
-      service.upsertReview(ctx, args),
+    upsertReview: (
+      _: any,
+      args: { turId: number; rating: number; melding?: string | null },
+      ctx: any
+    ) => service.upsertReview(ctx, args),
 
     deleteMyReview: (_: any, { turId }: { turId: number }, ctx: any) =>
       service.deleteMyReview(ctx, { turId }),

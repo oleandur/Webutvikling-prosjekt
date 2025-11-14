@@ -13,15 +13,15 @@ export default function AppRoutes() {
   const location = useLocation();
 
   return (
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/user" element={<UserPage />} />
-        <Route path="/auth" element={<AuthPage />} />
-        <Route path="/tur/:id" element={<TripPage />} />
-        <Route path="/favoritter" element={<FavouritePage />} />
-        <Route path="/om" element={<AboutPage />} />
-        <Route path="/liste" element={<ListPage />} />
-        <Route path="*" element={<ErrorPage />} />
-      </Routes>
+    <Routes location={location} key={location.pathname}>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/user" element={<UserPage />} />
+      <Route path="/auth" element={<AuthPage />} />
+      <Route path="/tur/:id" element={<TripPage />} />
+      <Route path="/favoritter" element={<FavouritePage />} />
+      <Route path="/om" element={<AboutPage />} />
+      <Route path="/liste" element={<ListPage />} />
+      <Route path="*" element={<ErrorPage />} />
+    </Routes>
   );
 }

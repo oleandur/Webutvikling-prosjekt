@@ -12,14 +12,22 @@ export default function FavouriteButton({ trip }: Props) {
       type="button"
       className="fav"
       data-active={fav}
-      onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggle(); }}
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggle();
+      }}
       aria-pressed={fav}
       aria-busy={loading || undefined}
       aria-label={fav ? "Fjern fra favoritter" : "Legg til i favoritter"}
       title={
         loggedIn
-          ? fav ? "Fjern fra favoritter" : "Legg til i favoritter"
-          : fav ? "Fjern lokal favoritt" : "Legg til lokal favoritt"
+          ? fav
+            ? "Fjern fra favoritter"
+            : "Legg til i favoritter"
+          : fav
+            ? "Fjern lokal favoritt"
+            : "Legg til lokal favoritt"
       }
     >
       <span aria-hidden="true">{fav ? "★" : "☆"}</span>

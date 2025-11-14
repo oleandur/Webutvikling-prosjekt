@@ -10,10 +10,15 @@ import FavouriteList from "../components/favourites/FavouriteList";
 import FavouritesEmptyState from "../components/favourites/FavouritesEmptyState";
 
 export default function FavouritePage() {
-  const { data: meData, loading: loadingMe } = useQuery(ME, { fetchPolicy: "cache-and-network" });
+  const { data: meData, loading: loadingMe } = useQuery(ME, {
+    fetchPolicy: "cache-and-network",
+  });
   const loggedIn = !!meData?.me;
 
-  const { trips, loading, error, count } = useMyFavourites({ first: 50, offset: 0 });
+  const { trips, loading, error, count } = useMyFavourites({
+    first: 50,
+    offset: 0,
+  });
   const resultsText = useMemo(() => {
     if (loadingMe || (loggedIn && loading)) return "Laster favoritter…";
     if (!loggedIn) return "Du må være innlogget for å se favoritter.";
@@ -26,18 +31,29 @@ export default function FavouritePage() {
     <>
       <NavBar />
       <main id="main" className="container">
-        <header className="page-header" style={{ marginTop: "1rem", marginBottom: "1rem" }}>
+        <header
+          className="page-header"
+          style={{ marginTop: "1rem", marginBottom: "1rem" }}
+        >
           <h1 className="section__title">Favoritter</h1>
           <p className="subtitle">Se dine tur favoritter!</p>
-          <p className="results-info" role="status" aria-live="polite">{resultsText}</p>
+          <p className="results-info" role="status" aria-live="polite">
+            {resultsText}
+          </p>
         </header>
 
         {!loggedIn ? (
           <section aria-labelledby="login-needed" style={{ marginTop: "1rem" }}>
-            <h2 id="login-needed" className="sr-only">Krever innlogging</h2>
+            <h2 id="login-needed" className="sr-only">
+              Krever innlogging
+            </h2>
             <article className="article-login-needed">
               <p>Logg inn for å se dine favoritter fra databasen.</p>
-              <p><a className="knapp" href="/project2/auth">Logg inn</a></p>
+              <p>
+                <a className="knapp" href="/project2/auth">
+                  Logg inn
+                </a>
+              </p>
             </article>
           </section>
         ) : error ? (

@@ -125,7 +125,7 @@ export function useTurer(
         },
         isFavourite: Boolean(t.isFavourite),
         lat: t.lat ?? "",
-        lon : t.lon ?? "",
+        lon: t.lon ?? "",
       })),
     [data]
   );

@@ -1,6 +1,9 @@
 import type { Pool, PoolClient } from "pg";
 
-export async function withTx<T>(pool: Pool, fn: (client: PoolClient) => Promise<T>): Promise<T> {
+export async function withTx<T>(
+  pool: Pool,
+  fn: (client: PoolClient) => Promise<T>
+): Promise<T> {
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
@@ -8,7 +11,9 @@ export async function withTx<T>(pool: Pool, fn: (client: PoolClient) => Promise<
     await client.query("COMMIT");
     return result;
   } catch (e) {
-    try { await client.query("ROLLBACK"); } catch {}
+    try {
+      await client.query("ROLLBACK");
+    } catch {}
     throw e;
   } finally {
     client.release();
@@ -47,7 +52,9 @@ export class WhereBuilder {
     return this;
   }
   build(prefix = "WHERE") {
-    const where = this.clauses.length ? `${prefix} ${this.clauses.join(" AND ")}` : "";
+    const where = this.clauses.length
+      ? `${prefix} ${this.clauses.join(" AND ")}`
+      : "";
     return { where, params: this.params.slice() };
   }
 }

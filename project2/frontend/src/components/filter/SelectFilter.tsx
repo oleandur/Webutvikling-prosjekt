@@ -25,8 +25,14 @@ export default function SelectFilter({
   // Hvis sortering, generer ASC/DESC
   const sortOptions =
     sortBase?.flatMap((base) => [
-      { value: `${base}_ASC`, label: `${base.charAt(0)}${base.slice(1).toLowerCase()} ↑` },
-      { value: `${base}_DESC`, label: `${base.charAt(0)}${base.slice(1).toLowerCase()} ↓` },
+      {
+        value: `${base}_ASC`,
+        label: `${base.charAt(0)}${base.slice(1).toLowerCase()} ↑`,
+      },
+      {
+        value: `${base}_DESC`,
+        label: `${base.charAt(0)}${base.slice(1).toLowerCase()} ↓`,
+      },
     ]) ?? [];
 
   return (
@@ -38,7 +44,11 @@ export default function SelectFilter({
     >
       {/* Tomt valg */}
       <option value="">
-        {sortBase ? "Sorter etter:" : (options.length > 3 ? "Turtype" : "Vanskelighetsgrad" )}
+        {sortBase
+          ? "Sorter etter:"
+          : options.length > 3
+            ? "Turtype"
+            : "Vanskelighetsgrad"}
       </option>
 
       {/* Vanlige alternativer */}

@@ -13,7 +13,9 @@ function mapUserRow(r: any): UserRow {
     id: r.id,
     email: r.email,
     displayName: r.display_name ?? r.displayName ?? null,
-    createdAt: (r.created_at ?? r.createdAt)?.toISOString?.() ?? String(r.created_at ?? r.createdAt),
+    createdAt:
+      (r.created_at ?? r.createdAt)?.toISOString?.() ??
+      String(r.created_at ?? r.createdAt),
   };
 }
 
@@ -26,7 +28,8 @@ function orderResults<K, V>(
   rows.forEach((row) => {
     const k = getKey(row);
     const arr = map.get(k);
-    if (arr) arr.push(row); else map.set(k, [row]);
+    if (arr) arr.push(row);
+    else map.set(k, [row]);
   });
   return keys.map((k) => {
     const arr = map.get(k);
@@ -61,22 +64,23 @@ export function buildLoaders(pool: Pool, userId?: string) {
   });
 
   // Sammendrag (count/average) for ratings per tur
-  const ratingSummaryByTurId = new DataLoader<number, { count: number; average: number | null }>(
-    async (turIds) => {
-      const { rows } = await pool.query(
-        `SELECT tur_id, COUNT(*)::int AS count, AVG(rating)::float AS average
+  const ratingSummaryByTurId = new DataLoader<
+    number,
+    { count: number; average: number | null }
+  >(async (turIds) => {
+    const { rows } = await pool.query(
+      `SELECT tur_id, COUNT(*)::int AS count, AVG(rating)::float AS average
          FROM public.tur_review
          WHERE tur_id = ANY($1::int[])
          GROUP BY tur_id`,
-        [turIds]
-      );
-      const map = new Map<number, { count: number; average: number | null }>();
-      rows.forEach((r: any) =>
-        map.set(r.tur_id, { count: r.count, average: r.average })
-      );
-      return turIds.map((id) => map.get(id) ?? { count: 0, average: null });
-    }
-  );
+      [turIds]
+    );
+    const map = new Map<number, { count: number; average: number | null }>();
+    rows.forEach((r: any) =>
+      map.set(r.tur_id, { count: r.count, average: r.average })
+    );
+    return turIds.map((id) => map.get(id) ?? { count: 0, average: null });
+  });
 
   return {
     userById,

@@ -50,16 +50,24 @@
   .page-btn.next,
   .page-btn.last {
     font-size: 0.9rem;
-    padding: 0.30rem;
+    padding: 0.3rem;
     position: relative;
     color: transparent; /* skjul tekst */
   }
 
   /* Fjern teksten og vis bare symbolene */
-  .page-btn.first::before { content: "«"; }
-  .page-btn.prev::before { content: "←"; }
-  .page-btn.next::after { content: "→"; }
-  .page-btn.last::after { content: "»"; }
+  .page-btn.first::before {
+    content: "«";
+  }
+  .page-btn.prev::before {
+    content: "←";
+  }
+  .page-btn.next::after {
+    content: "→";
+  }
+  .page-btn.last::after {
+    content: "»";
+  }
 
   .page-btn.first::before,
   .page-btn.prev::before,

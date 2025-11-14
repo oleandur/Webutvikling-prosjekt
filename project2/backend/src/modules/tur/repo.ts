@@ -71,7 +71,7 @@ export async function list(
     where.push(`t.turtype = $${params.length}`);
   }
   if (vanskelighet) {
-    params.push(vanskelighet); 
+    params.push(vanskelighet);
     where.push(`t.vanskelighetsgrad = $${params.length}`);
   }
   if (lokasjon && lokasjon.trim() !== "") {

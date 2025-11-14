@@ -48,7 +48,9 @@ export default function EmptyState({
       </p>
 
       {(hasActiveFilters || hasSearch) && (
-        <main style={{ display: "flex", gap: ".5rem", justifyContent: "center" }}>
+        <main
+          style={{ display: "flex", gap: ".5rem", justifyContent: "center" }}
+        >
           {hasSearch && onClearSearch && (
             <button className="clear-btn" onClick={onClearSearch}>
               Fjern søk

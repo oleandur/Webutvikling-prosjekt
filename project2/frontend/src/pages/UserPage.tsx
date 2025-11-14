@@ -14,14 +14,34 @@ export default function UserPage() {
   const { me, loading, error } = useMe();
   const { logout, loading: loggingOut } = useLogout();
 
-  const [loadReviews, { data: revData, loading: loadingReviews, called, error: reviewsError }] =
-    useLazyQuery(MY_REVIEWS, { variables: { first: 20, offset: 0 }, fetchPolicy: "cache-and-network" });
+  const [
+    loadReviews,
+    { data: revData, loading: loadingReviews, called, error: reviewsError },
+  ] = useLazyQuery(MY_REVIEWS, {
+    variables: { first: 20, offset: 0 },
+    fetchPolicy: "cache-and-network",
+  });
 
   if (loading) {
-    return (<><NavBar/><main className="container"><p>Laster brukerdata…</p></main></>);
+    return (
+      <>
+        <NavBar />
+        <main className="container">
+          <p>Laster brukerdata…</p>
+        </main>
+      </>
+    );
   }
   if (error) {
-    return (<><NavBar/><main className="container"><h1>Bruker</h1><p>Kunne ikke hente brukerinfo: {String(error.message)}</p></main></>);
+    return (
+      <>
+        <NavBar />
+        <main className="container">
+          <h1>Bruker</h1>
+          <p>Kunne ikke hente brukerinfo: {String(error.message)}</p>
+        </main>
+      </>
+    );
   }
 
   return (
@@ -32,7 +52,11 @@ export default function UserPage() {
           <section aria-labelledby="user-not-logged">
             <h2 id="user-not-logged">Bruker</h2>
             <p>Du må være innlogget for å se denne siden.</p>
-            <p><Link className="knapp" to="/auth?mode=login">Logg inn</Link></p>
+            <p>
+              <Link className="knapp" to="/auth?mode=login">
+                Logg inn
+              </Link>
+            </p>
           </section>
         ) : (
           <>

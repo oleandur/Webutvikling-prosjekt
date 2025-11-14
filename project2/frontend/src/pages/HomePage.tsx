@@ -21,7 +21,11 @@ export default function HomePage() {
       <NavBar />
       <main>
         <section className="hero">
-          <section className="hero-wrap hero-bleed" aria-labelledby="hero-title" style={{ backgroundImage: `url(${FALLBACK_HERO})` }}>
+          <section
+            className="hero-wrap hero-bleed"
+            aria-labelledby="hero-title"
+            style={{ backgroundImage: `url(${FALLBACK_HERO})` }}
+          >
             <span className="hero-overlay" />
             <div className="hero-inner">
               <h1 id="hero-title">Finn din tur</h1>
@@ -41,28 +45,48 @@ export default function HomePage() {
               { key: "BREVANDRING", label: "Brevandring" },
             ]}
             onSelect={(key) => {
-              navigate({ pathname: "/liste", search: `?${createSearchParams({ type: String(key) })}` });
+              navigate({
+                pathname: "/liste",
+                search: `?${createSearchParams({ type: String(key) })}`,
+              });
             }}
           />
         </section>
 
-        <section className="community-stats section" aria-labelledby="community-stats-title">
-          <h2 id="community-stats-title" className="section-title">Tall fra fellesskapet</h2>
+        <section
+          className="community-stats section"
+          aria-labelledby="community-stats-title"
+        >
+          <h2 id="community-stats-title" className="section-title">
+            Tall fra fellesskapet
+          </h2>
           <section className="community-stats-grid">
             <article className="community-stat">
-              <h3 className="community-stat-number">{stats.turer.toLocaleString("no-NO")}+</h3>
+              <h3 className="community-stat-number">
+                {stats.turer.toLocaleString("no-NO")}+
+              </h3>
               <p className="community-stat-label">turer</p>
-              <p className="community-stat-text">Utforsk vakre turer over hele landet</p>
+              <p className="community-stat-text">
+                Utforsk vakre turer over hele landet
+              </p>
             </article>
             <article className="community-stat">
-              <h3 className="community-stat-number">{stats.brukere.toLocaleString("no-NO")}+</h3>
+              <h3 className="community-stat-number">
+                {stats.brukere.toLocaleString("no-NO")}+
+              </h3>
               <p className="community-stat-label">brukere</p>
-              <p className="community-stat-text">Del din turopplevelse og les andre sine erfaringer</p>
+              <p className="community-stat-text">
+                Del din turopplevelse og les andre sine erfaringer
+              </p>
             </article>
             <article className="community-stat">
-              <h3 className="community-stat-number">{stats.kilometer.toLocaleString("no-NO")}+</h3>
+              <h3 className="community-stat-number">
+                {stats.kilometer.toLocaleString("no-NO")}+
+              </h3>
               <p className="community-stat-label">loggede kilometere</p>
-              <p className="community-stat-text">Naviger deg rundt og oppdag nye turer</p>
+              <p className="community-stat-text">
+                Naviger deg rundt og oppdag nye turer
+              </p>
             </article>
           </section>
         </section>

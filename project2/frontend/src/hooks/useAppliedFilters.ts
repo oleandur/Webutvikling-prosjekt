@@ -12,7 +12,12 @@ type Filters = {
   clearFilters: () => any;
 };
 
-export function useAppliedFilters(filters: Filters, deps: any[], setPage: (n: number) => void, setApplied: (a: any) => void) {
+export function useAppliedFilters(
+  filters: Filters,
+  deps: any[],
+  setPage: (n: number) => void,
+  setApplied: (a: any) => void
+) {
   const { q, type, vanskelighet, sort, activateFiltersOnly } = filters;
 
   // Når filtrene endres (unntatt q), “apply” dem

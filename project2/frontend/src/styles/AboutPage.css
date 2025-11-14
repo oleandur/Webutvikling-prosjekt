@@ -150,6 +150,6 @@ details > summary {
   scroll-margin-top: calc(var(--nb-height, 64px) + 85px);
 }
 
-body.dark-mode details{
+body.dark-mode details {
   color: var(--muted);
 }
