@@ -7,9 +7,9 @@ type Props = {
 
 const placeholders: string[] = [
   "https://www.grisport.co.uk/blog/wp-content/uploads/2021/07/hiking-1024x684.jpeg",
-  "https://www.mountainbikingbc.ca/site/assets/files/1996/230728silverstar-bcbp5336.1350x760p65x43.webp",
+  "https://www.mountainbikingbc.ca/site/assets/files/1991/240816-oneill-00524-_or33527-enhanced-nr-2_reduced-1.800x580p42x53.webp",
   "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Trip_to_Skorafjell_1.jpg/330px-Trip_to_Skorafjell_1.webp",
-  "https://cdn.sanity.io/images/dws6q1nc/production/239c989f19dfd091a82bd131aed06b3eb37a134d-1024x683.jpg?q=75&fit=max&auto=format&w=2048",
+  "https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,h_740,q_65,w_1100/v1/clients/sognefjord/Austdalsbreen_Foto_Falkeblikk_9343ffe8-3079-4c2d-b559-7ba694e4afec.webp",
 ];
 
 export default function ActivitiesSection({ activities, onSelect }: Props) {
