@@ -18,7 +18,7 @@ export default function LinksToOtherPage({ ulClassName, linkClassName }: LinksPr
         </NavLink>
       </li>
       <li>
-        <NavLink to="/liste" className={linkClassName}>
+        <NavLink to="/liste?resetFilters=1" className={linkClassName}>
           Turer
         </NavLink>
       </li>
