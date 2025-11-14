@@ -124,6 +124,8 @@ export function useTurer(
           sti: t.bilderSti ?? "",
         },
         isFavourite: Boolean(t.isFavourite),
+        lat: t.lat ?? "",
+        lon : t.lon ?? "",
       })),
     [data]
   );

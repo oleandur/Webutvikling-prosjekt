@@ -9,8 +9,8 @@ import { useTur } from "../hooks/useTur";
 import { activityIcon, activityLabel, capitalize } from "../utils/turUtils";
 import ReviewsSection from "../components/reviews/ReviewsSection";
 import ErrorBoundary from "../components/ui/ErrorBoundary";
-import Map from "../components/Map";
-import Facts from "../components/Facts";
+import Map from "../components/trips/Map";
+import Facts from "../components/trips/Facts";
 
 export default function TripPage() {
   const { id } = useParams();

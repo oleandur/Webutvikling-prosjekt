@@ -1,0 +1,141 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`UserProfileCard snapshot > matches snapshot for default view 1`] = `
+<div>
+  <section
+    aria-labelledby="user-title"
+    class="user_card"
+  >
+    <header
+      class="user_header"
+    >
+      <span
+        aria-hidden="true"
+        class="user_avatar"
+      >
+        <span
+          class="user_avatarEmoji"
+        >
+          👤
+        </span>
+      </span>
+      <div
+        class="user_identity"
+      >
+        <h2
+          class="user_name"
+          id="user-title"
+        >
+          Ola Nordmann
+        </h2>
+        <p
+          class="user_email"
+        >
+          ola@example.com
+        </p>
+      </div>
+    </header>
+    <menu
+      aria-label="Brukerhandlinger"
+      class="user_actions"
+      type="toolbar"
+    >
+      <li>
+        <button
+          aria-pressed="false"
+          class="knapp"
+        >
+          Vis mine omtaler
+        </button>
+      </li>
+      <li>
+        <button
+          class="knapp sekundar"
+        >
+          ← Tilbake
+        </button>
+      </li>
+      <li
+        class="user_actionsRight"
+      >
+        <button
+          aria-busy="false"
+          class="knapp fare"
+        >
+          Logg ut
+        </button>
+      </li>
+    </menu>
+  </section>
+</div>
+`;
+
+exports[`UserProfileCard snapshot > matches snapshot when showing reviews 1`] = `
+<div>
+  <section
+    aria-labelledby="user-title"
+    class="user_card"
+  >
+    <header
+      class="user_header"
+    >
+      <span
+        aria-hidden="true"
+        class="user_avatar"
+      >
+        <span
+          class="user_avatarEmoji"
+        >
+          👤
+        </span>
+      </span>
+      <div
+        class="user_identity"
+      >
+        <h2
+          class="user_name"
+          id="user-title"
+        >
+          Ola Nordmann
+        </h2>
+        <p
+          class="user_email"
+        >
+          ola@example.com
+        </p>
+      </div>
+    </header>
+    <menu
+      aria-label="Brukerhandlinger"
+      class="user_actions"
+      type="toolbar"
+    >
+      <li>
+        <button
+          aria-pressed="true"
+          class="knapp"
+        >
+          Vis mine omtaler
+        </button>
+      </li>
+      <li>
+        <button
+          class="knapp sekundar"
+        >
+          ← Tilbake
+        </button>
+      </li>
+      <li
+        class="user_actionsRight"
+      >
+        <button
+          aria-busy="false"
+          class="knapp fare"
+        >
+          Logg ut
+        </button>
+      </li>
+    </menu>
+  </section>
+</div>
+`;
