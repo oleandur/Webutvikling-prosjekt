@@ -4,8 +4,10 @@ import { renderWithProviders } from "../../test-utils";
 import Map from "../../../src/components/trips/Map";
 
 describe("Map", () => {
-  it("renders iframe with title", () => {
+  it("renders accessible caption for map", () => {
     renderWithProviders(<Map title="Kart over Oslo" lat="59.91" lon="10.75" />);
-    expect(screen.getByTitle(/kart over oslo/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/kart med markør på destinasjonen/i)
+    ).toBeInTheDocument();
   });
 });
