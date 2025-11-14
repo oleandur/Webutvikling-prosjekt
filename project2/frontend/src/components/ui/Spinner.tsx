@@ -1,5 +1,4 @@
-// components/ui/Spinner.tsx
-import React from "react";
+import { CSSProperties, ReactNode } from "react";
 
 type Props = {
   label?: string;          // Skjermleser-tekst (default "Laster…")
@@ -16,7 +15,7 @@ export default function Spinner({
   className,
   inline,
 }: Props) {
-  const boxStyle: React.CSSProperties = inline
+  const boxStyle: CSSProperties = inline
     ? { display: "inline-flex", verticalAlign: "middle" }
     : { display: "inline-flex" };
 
@@ -71,7 +70,7 @@ export default function Spinner({
 export function LoadingState({
   label = "Laster…",
   children,
-}: { label?: string; children?: React.ReactNode }) {
+}: { label?: string; children?: ReactNode }) {
   return (
     <span
       role="status"

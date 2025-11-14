@@ -1,6 +1,3 @@
-// components/ui/ErrorMessage.tsx
-import React from "react";
-
 type Props = {
   title?: string;                 // overskrift
   error?: unknown;                // Error | ApolloError | string

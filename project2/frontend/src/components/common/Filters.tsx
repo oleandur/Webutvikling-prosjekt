@@ -1,6 +1,6 @@
 import "../../styles/global.css";
 import "../../styles/HomePage.css";
-import React from "react";
+import { FormEvent } from "react";
 import { TurType, Vanskelighet, TurSort } from "../../hooks/useTurer";
 import { useFilterState } from "../../hooks/useFilterState";
 import SearchBar from "./SearchBar";
@@ -9,7 +9,7 @@ import SelectFilter from "../filter/SelectFilter";
 type FiltersProps = {
   filters: ReturnType<typeof useFilterState>;
   resultsText: string;
-  onFilterSubmit: (e: React.FormEvent) => void;
+  onFilterSubmit: (e: FormEvent) => void;
   onClear: () => void;
 };
 

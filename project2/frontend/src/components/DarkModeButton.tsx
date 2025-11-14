@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Sun, Moon } from 'lucide-react';
 
 const DarkModeButton: React.FC = () => {
@@ -24,7 +24,7 @@ const DarkModeButton: React.FC = () => {
   };
 
   return (
-    <button onClick={toggleDarkMode} style={buttonStyle}>
+    <button aria-label="Toggle dark mode" onClick={toggleDarkMode} style={buttonStyle}>
       {isDarkMode ? <Sun /> : <Moon />}
     </button>
   );
