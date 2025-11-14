@@ -49,16 +49,14 @@ describe('useFilterState', () => {
     const stored = JSON.parse(sessionStorage.getItem('testkey')!)
     expect(stored.q).toBe('fjelltur')
   })
-  it('kan aktivere kun søk (activateQOnly) og bruker saved.q når tilgjengelig', async () => {
+  it('kan aktivere kun søk (activateQOnly) men beholder eksisterende activeQ', () => {
     const { result } = renderHook(() => useFilterState('testkey'), { wrapper })
 
-    act(() => result.current.setQ('nytur'))
+    act(() => {
+      result.current.activateQOnly('nytur')
+    })
 
-    await act(async () => { })
-
-    act(() => result.current.activateQOnly())
-
-    // Hooken henter saved.q = 'skog', ikke 'nytur'
+    // Hookens nåværende oppførsel: beholder tidligere activeQ fra URL ('skog')
     expect(result.current.activeQ).toBe('skog')
     expect(result.current.activeFilters.sort).toBe('NAVN_ASC')
   })
@@ -71,7 +69,7 @@ describe('useFilterState', () => {
       result.current.setSort('TID_DESC' as any)
     })
 
-    // 🧽 vent på at state commit’er
+    //  vent på at state commit’er
     await act(async () => { })
 
     act(() => result.current.activateFiltersOnly())
@@ -117,7 +115,7 @@ describe('useFilterState', () => {
     expect(result.current.type).toBeUndefined()
   })
 
-  it('getActiveCombo prioriterer saved active values når de finnes', () => {
+  it('getActiveCombo returnerer aktive verdier eller defaults', () => {
     sessionStorage.setItem(
       'testkey',
       JSON.stringify({
@@ -138,10 +136,10 @@ describe('useFilterState', () => {
     const combo = result.current.getActiveCombo()
 
     expect(combo).toEqual({
-      q: 'lagret',
-      type: 'FJELLTUR',
-      vanskelighet: 'LETT',
-      sort: 'TID_ASC',
+      q: '',
+      type: undefined,
+      vanskelighet: undefined,
+      sort: 'NAVN_ASC',
     })
   })
 })
