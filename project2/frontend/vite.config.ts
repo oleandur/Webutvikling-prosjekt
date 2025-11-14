@@ -7,7 +7,7 @@ export default defineConfig({
   base: '/project2',
   test: {
     environment: 'jsdom',
-    setupFiles: './src/setupTests.ts',
+    setupFiles: './tests/setupTests.ts',
     globals: true,
   },
 })
