@@ -11,7 +11,7 @@ Dette dokumentet beskriver hvordan vi tester prosjektet, hvilke verktøy vi bruk
   - [Kjøre E2E-tester](#kjøre-e2e-tester)
 - [Enhets- og komponenttester (Vitest)](#enhets--og-komponenttester-vitest)
   - [Hva vi tester med Vitest](#hva-vi-tester-med-vitest)
-  - [Mocking av GraphQL og auth](#mocking-av-graphql-og-auth)
+  - [Mocking av GraphQL](#mocking-av-graphql)
   - [Kjøre Vitest-tester](#kjøre-vitest-tester)
 - [Begrunnelse for testopplegg](#begrunnelse-for-valg-av-testopplegg)
 
@@ -56,21 +56,21 @@ Cypress er konfigurert til å bruke prosjektets base-URL (VM), slik at vi kan kj
 
 Vi har definert flere E2E-tester (eksempler):
 
-- **`login.cy.ts`**  
+- **`auth.cy.ts`**  
   - Tester innlogging  
   - Tester at brukerdata og sider som krever auth fungerer  
 
-- **`filtering.cy.ts`**  
-  - Tester innlogging (der det er relevant)  
+- **`filters_and_pagination.cy.ts`**   
   - Tester filtrering av turer (for eksempel vanskelighetsgrad, turtype)  
-  - Verifiserer at UI og resultatliste oppdateres som forventet  
+  - Verifiserer at UI og resultatliste oppdateres som forventet
+  - Sjekker at man kan gå til neste side
 
 - **Flere scenarier**  
   I tillegg har vi E2E-tester som dekker:
   - Navigasjon mellom forsiden, listesiden og turdetaljside    
-  - Eventuelle favoritter/brukersider 
+  - Favoritter og brukersider 
 
-Målet med E2E-testene er ikke å teste hver eneste komponent, men å se på de store strøkene ved applikasjonen
+Målet med E2E-testene er ikke å teste hver eneste komponent, men å se på de store strøkene ved brukerflyten
 
 ### Kjøre E2E-tester
 
@@ -81,17 +81,18 @@ For å kjøre E2E-tester med Cypress:
 3. Kjør:
 
 ```bash
-npm cy:open
+npm install
+npm run cy:open
 ```
- dette åpner cypress-GUI. velg: 
+ Dette åpner cypress-GUI. Velg: 
  - E2e Testing
  - Velg din foretrukkne nettleser.
- - vilg hvilke testfiler du vil kjøre
+ - velg hvilke testfiler du vil kjøre
 
  ## Enhets- og komponenttester (vitest)
  I tillegg til E2E-testene har vi komponent- og enhetstester, som ligger i __tests__-mappen.
 
- disse testene brukes for til å
+ Disse testene brukes for til å
  - verifisere enkeltkomponent oppførsel
  - teste at hooks håndterer data riktig
 
@@ -103,21 +104,34 @@ For komponenter som er avhengig av data fra backend og innloggingsstatus, bruker
 Mocking gjør at testene kan kjøres isolert, samtidig som de oppfører seg realistisk. 
 
 ## kjøre Vitest-tester
-For å kjøre testene
-1. Gå til frontend-mappen
-2. kjør:
-```Bash
-npm test
-```
+- For å kjøre testene frontend
+  1. Gå til frontend-mappen
+  ```Bash
+  cd project2/frontend
+  ```
+  2. kjør:
+  ```Bash
+  npm test
+  ```
+
+- For å kjøre testene backend
+  1. Gå til backend-mappen
+  ```Bash
+  cd project2/backend
+  ```
+  2. kjør:
+  ```Bash
+  npm test
+  ```
 da vil dette:
 - kjøre vitest
 - vise hvilke tester som passerer eller feiler
 
-## begrunnelse fo testopplegg
+## Begrunnelse for testopplegg
 Vi valgte å kombinere E2E tester og komponenttester fordi
 - **E2E-Tester** gir et helhetlig bilde av applikasjonen
-    - Tester interaskjonen mellom frontend og backend.
-    - Tester ekter brukerflyt mellom de forskjellige sidene.
+    - Tester interaksjonen mellom frontend og backend.
+    - Tester ekte brukerflyt mellom de forskjellige sidene.
 - **KomponentTester** gir rask tilbakemelding, og er flinke til å teste
     - Mindre funksjoner
     - Logikk i isolasjon
