@@ -90,7 +90,7 @@ npm run cy:open
  - velg hvilke testfiler du vil kjøre
 
  ## Enhets- og komponenttester (vitest)
- I tillegg til E2E-testene har vi komponent- og enhetstester, som ligger i __tests__-mappen.
+ I tillegg til E2E-testene har vi komponent- og enhetstester, som ligger i tests-mappen.
 
  Disse testene brukes for til å
  - verifisere enkeltkomponent oppførsel
