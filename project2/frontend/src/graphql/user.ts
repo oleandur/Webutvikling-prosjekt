@@ -1,4 +1,3 @@
-
 import { gql } from "@apollo/client";
 export const MY_REVIEWS = gql`
   query MyReviews($first: Int, $offset: Int) {
@@ -8,7 +7,6 @@ export const MY_REVIEWS = gql`
       rating
       melding
       createdAt
-
-       }
+    }
   }
 `;

@@ -1,19 +1,82 @@
-.pagination{
-  display:flex; gap:.5rem; justify-content:center; align-items:center;
-  margin-top:1.25rem;
+.pagination {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1.25rem;
 }
 
-.page-btn{
-  appearance:none; border:1px solid rgba(0,0,0,.08);
-  background:#fff; color:#333; padding:.5rem .85rem; min-width:2.6rem;
-  border-radius:999px; cursor:pointer; font-weight:700;
+.page-btn {
+  appearance: none;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+  color: #333;
+  padding: 0.5rem 0.85rem;
+  min-width: 2.6rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
   box-shadow: var(--shadow-sm);
-  transition: transform .06s ease, box-shadow .15s ease, background .2s ease;
+  transition:
+    transform 0.06s ease,
+    box-shadow 0.15s ease,
+    background 0.2s ease;
 }
-.page-btn:hover{ transform: translateY(-1px); }
-.page-btn[disabled]{ opacity:.55; cursor:not-allowed; }
-.page-status{ margin:0 .35rem; color: var(--muted); font-weight:600; }
+.page-btn:hover {
+  transform: translateY(-1px);
+}
+.page-btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.page-status {
+  margin: 0 0.35rem;
+  color: var(--muted);
+  font-weight: 600;
+}
 
-@media (prefers-color-scheme: dark){
-  .page-btn{ background:#10131a; color:#e8ecf2; border-color:#232833; }
+@media (prefers-color-scheme: dark) {
+  .page-btn {
+    background: #10131a;
+    color: #e8ecf2;
+    border-color: #232833;
+  }
+}
+
+/* Skjul tekst på små skjermer */
+@media (max-width: 600px) {
+  .page-btn.first,
+  .page-btn.prev,
+  .page-btn.next,
+  .page-btn.last {
+    font-size: 0.9rem;
+    padding: 0.3rem;
+    position: relative;
+    color: transparent; /* skjul tekst */
+  }
+
+  /* Fjern teksten og vis bare symbolene */
+  .page-btn.first::before {
+    content: "«";
+  }
+  .page-btn.prev::before {
+    content: "←";
+  }
+  .page-btn.next::after {
+    content: "→";
+  }
+  .page-btn.last::after {
+    content: "»";
+  }
+
+  .page-btn.first::before,
+  .page-btn.prev::before,
+  .page-btn.next::after,
+  .page-btn.last::after {
+    color: #e8ecf2;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
 }

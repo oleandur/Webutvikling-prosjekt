@@ -1,5 +1,5 @@
-import { isRouteErrorResponse, useRouteError, Link } from "react-router-dom";
-import Footer from "../components/Footer";
+/* import { isRouteErrorResponse, useRouteError, Link } from "react-router-dom";
+import Footer from "../components/common/Footer";
 
 type Props = { statusCode?: number };
 
@@ -19,25 +19,50 @@ export default function ErrorPage({ statusCode }: Props) {
   }
 
   return (
-    <><main id="main" className="container" role="main" aria-labelledby="feil-tittel">
-      <header>
-        <h1 id="feil-tittel">{title}</h1>
-        <p><strong>Kode:</strong> {code}</p>
-      </header>
+    <>
+      <main
+        id="main"
+        className="container"
+        role="main"
+        aria-labelledby="feil-tittel"
+      >
+        <header>
+          <h1 id="feil-tittel">{title}</h1>
+          <p>
+            <strong>Kode:</strong> {code}
+          </p>
+        </header>
 
-      <section aria-labelledby="detaljer">
-        <h2 id="detaljer">Detaljer</h2>
-        <pre aria-live="polite" style={{ whiteSpace: "pre-wrap" }}>
-          {String(message)}
-        </pre>
-      </section>
+        <section aria-labelledby="detaljer">
+          <h2 id="detaljer">Detaljer</h2>
+          <pre aria-live="polite" style={{ whiteSpace: "pre-wrap" }}>
+            {String(message)}
+          </pre>
+        </section>
 
-      <nav aria-label="Feilnavigasjon">
-        <ul className="knapperad">
-          <li><button className="knapp" onClick={() => location.reload()}>Last på nytt</button></li>
-          <li><Link className="knapp sekundar" to="/">Gå til forsiden</Link></li>
-        </ul>
-      </nav>
-    </main><Footer /></>
+        <nav aria-label="Feilnavigasjon">
+          <ul className="knapperad">
+            <li>
+              <button className="knapp" onClick={() => location.reload()}>
+                Last på nytt
+              </button>
+            </li>
+            <li>
+              <Link className="knapp sekundar" to="/">
+                Gå til forsiden
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      </main>
+      <Footer />
+    </>
   );
+}
+ */
+
+import LostDog404 from "../components/common/Game";
+
+export default function ErrorPage() {
+  return <LostDog404 />;
 }

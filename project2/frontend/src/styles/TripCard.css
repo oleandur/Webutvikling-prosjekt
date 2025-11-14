@@ -1,13 +1,24 @@
 :root {
-  --bg: #f3f4f6; 
+  --bg: #f3f4f6;
   --card-bg: #fff;
   --text-900: #0f172a;
   --text-700: #374151;
   --text-500: #6b7280;
-  --brand: #9a4221;/* #c65a2e */; /*#16a34a;*/
-  --ring: #2563eb; 
+  --brand: #9a4221; /* #c65a2e */ /*#16a34a;*/
+  --ring: #2563eb;
   --radius: 16px;
   --shadow: 0 6px 20px rgba(2, 6, 23, 0.08);
+}
+
+.card-list .card-list_item {
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.card-list .card-list_item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 
 .turkort {
@@ -17,8 +28,20 @@
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
-  transition: transform 0.12s ease, box-shadow 0.12s ease; 
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+  opacity: 0;
+  transform: translateY(4px);
+  animation: cardFade 0.5s ease forwards;
 }
+@keyframes cardFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .turkort:hover {
   transform: translateY(-2px);
   cursor: pointer;
@@ -88,34 +111,93 @@
   border: 1px solid #eef2f7;
 }
 
-
-
 /* Tittel med litt mer karakter */
-.turkort_tittel{
+.turkort_tittel {
+  display: -webkit-box;
+  display: box;
+  -webkit-box-orient: vertical;
+  box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
   font-size: 1.28rem;
-  letter-spacing:.1px;
+  letter-spacing: 0.1px;
 }
 
 /* “Favoritt”-pille med aktiv-state */
-.fav{
-  appearance:none; cursor:pointer;
-  display:inline-flex; align-items:center; gap:.4rem;
-  padding:.45rem .75rem; border-radius:999px;
-  border:1px solid rgba(0,0,0,.08);
-  background:#fff; color: var(--brand); font-weight:700;
-  box-shadow: 0 6px 16px rgba(0,0,0,.06);
-  transition: transform .06s ease, box-shadow .15s ease, background .15s ease;
+.fav {
+  appearance: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+  color: var(--brand);
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  span {
+    color: #9a4221;
+  }
+  transition:
+    transform 0.06s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
 }
-.fav:hover{ transform: translateY(-1px); }
-.fav[data-active="true"]{
-  background: gold; color:#fff; border-color: transparent;
+.fav:hover {
+  transform: translateY(-1px);
+}
+.fav[data-active="true"] {
+  background: gold;
+  color: #fff;
+  border-color: transparent;
   color: black;
-  box-shadow: 0 10px 22px gold;
-  animation: fav-pop .16s ease-out;
+  box-shadow: 0 10px 20px gold;
+  animation: fav-pop 0.16s ease-out;
 }
-@keyframes fav-pop{ 50%{ transform: scale(1.08); } }
+@keyframes fav-pop {
+  50% {
+    transform: scale(1.08);
+  }
+}
 
 /* Litt mer “lift” på kortet */
-.turkort{ border:1px solid #eef2f7; border-radius: 20px; box-shadow: var(--shadow); }
-.turkort:hover{ box-shadow: 0 16px 36px rgba(2,6,23,.12); }
-.turkort_bilde{ filter: saturate(1.03); }
+.turkort {
+  border: 1px solid #eef2f7;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.turkort:hover {
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.12);
+}
+.turkort_bilde {
+  filter: saturate(1.03);
+}
+
+body.dark-mode article.turkort,
+body.dark-mode .fakta-panel {
+  background: #3a3a3a;
+}
+
+.fakta-panel {
+  margin-top: 1rem;
+}
+
+body.dark-mode textarea {
+  background: lightgray;
+}
+
+body.dark-mode .fav[data-active="true"] {
+  box-shadow: 0 0px 10px gold;
+  span {
+    color: #9a4221;
+  }
+}
+
+body.dark-mode .fav {
+  span {
+    color: #9a4221;
+  }
+}

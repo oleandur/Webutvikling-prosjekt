@@ -1,84 +1,29 @@
-import { useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import "../styles/global.css";
 import "../styles/TripPage.css";
 
-import type { Trip } from "../components/TripCard";
-import NavBar from "../components/NavBar";
-import { useQuery } from "@apollo/client";
-import { GET_TUR } from "../graphql/queries";
-import { ME } from "../graphql/auth";
-import ReviewsSection from "../components/ReviewsSection";
-import { mapVanske } from "../utils/turUtils";
-import Footer from "../components/Footer";
-
-function cap(s: string): string {
-  return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
-}
-function activityLabel(t: string): string {
-  switch (t) {
-    case "fot": return "Fottur";
-    case "ski": return "Skitur";
-    case "sykkel": return "Sykkeltur";
-    default: return cap(t);
-  }
-}
-function activityIcon(t: string): string {
-  switch (t) {
-    case "fot": return "🥾";
-    case "ski": return "🎿";
-    case "sykkel": return "🚴";
-    default: return "🧭";
-  }
-}
-
-// function mapVanske(v?: string): "lett" | "middels" | "vanskelig" {
-//   switch (v) {
-//     case "LETT": return "lett";
-//     case "MODERAT": return "middels";
-//     case "VANSKELIG": return "vanskelig";
-//     default: return "middels";
-//   }
-// }
+import NavBar from "../components/common/NavBar";
+import Footer from "../components/common/Footer";
+import { useTur } from "../hooks/useTur";
+import { activityIcon, activityLabel, capitalize } from "../utils/turUtils";
+import ReviewsSection from "../components/reviews/ReviewsSection";
+import ErrorBoundary from "../components/ui/ErrorBoundary";
+import Map from "../components/trips/Map";
+import Facts from "../components/trips/Facts";
 
 export default function TripPage() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const { data: meData } = useQuery(ME);
-
-  const turId = id ? Number(id) : undefined;
-  const { data, loading, error } = useQuery(GET_TUR, {
-    variables: { id },
-    skip: !id,
-    fetchPolicy: "cache-and-network",
-  });
-
-
-  const trip: Trip | undefined = useMemo(() => {
-    const t = data?.tur;
-    if (!t) return undefined;
-    return {
-      id: Number(t.id),
-      navn: t.navn,
-      lokasjon: t.lokasjon ?? "",
-      turtype: (t.turtype ?? "ANNET").toString().toLowerCase(), 
-      info: {
-        lengde: t.lengdeKm != null ? `${t.lengdeKm} km` : "–",
-        tid: t.tid ?? "–",
-        høydemeter: t.hoydemeter != null ? `${t.hoydemeter} hm` : "–",
-      },
-      vanskelighetsgrad: mapVanske(t.vanskelighetsgrad),
-      bilder: {
-        galleri: t.bilderGalleri ?? "",
-        sti: t.bilderSti ?? "",
-      },
-    };
-  }, [data]);
+  const { trip, loading, error } = useTur(id);
+  const [showModel, setShowModel] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = trip ? `${trip.navn} – Turfinder` : "Tur ikke funnet – Turfinder";
+    document.title = trip
+      ? `${trip.navn} – Turfinder`
+      : "Tur ikke funnet – Turfinder";
   }, [trip]);
 
   if (loading) {
@@ -91,20 +36,24 @@ export default function TripPage() {
       </>
     );
   }
-
   if (error) {
     return (
       <>
         <NavBar />
-        <main id="main" className="container">
-          <h1>Kunne ikke laste turen</h1>
-          <p>{String(error.message)}</p>
-          <p><button className="knapp" onClick={() => navigate(-1)}>← Tilbake</button></p>
-        </main>
+        <ErrorBoundary>
+          <main id="main" className="container">
+            <h1>Kunne ikke laste turen</h1>
+            <p>{String(error.message)}</p>
+            <p>
+              <button className="knapp" onClick={() => navigate(-1)}>
+                ← Tilbake
+              </button>
+            </p>
+          </main>
+        </ErrorBoundary>
       </>
     );
   }
-
   if (!trip) {
     return (
       <>
@@ -112,13 +61,21 @@ export default function TripPage() {
         <main id="main" className="container">
           <nav aria-label="Brødsmuler" className="breadcrumbs">
             <ol>
-              <li><Link to="/">Forside</Link></li>
+              <li>
+                <Link to="/">Forside</Link>
+              </li>
               <li aria-current="page">Ukjent tur</li>
             </ol>
           </nav>
           <h1>Fant ikke turen</h1>
-          <p>Beklager, turen med id <code>{id}</code> finnes ikke.</p>
-          <p><Link className="link" to="/">Tilbake til forsiden</Link></p>
+          <p>
+            Beklager, turen med id <code>{id}</code> finnes ikke.
+          </p>
+          <p>
+            <Link className="link" to="/">
+              Tilbake til forsiden
+            </Link>
+          </p>
         </main>
       </>
     );
@@ -131,20 +88,20 @@ export default function TripPage() {
     info: { lengde, tid, høydemeter } = {},
     vanskelighetsgrad,
     bilder: { galleri, sti } = {},
+    lat,
+    lon,
   } = trip;
 
-  const vanskelighetEtikett = cap(vanskelighetsgrad);
+  const vanskelighetEtikett = capitalize(vanskelighetsgrad);
 
   return (
     <>
       <NavBar />
-
       <main id="main" className="container">
         <section className="turnavn">
           <h1>{navn}</h1>
         </section>
 
-        {/* Bilde */}
         <section className="hero" aria-label="Hovedbilde">
           <figure className="hero_media">
             <img
@@ -157,13 +114,13 @@ export default function TripPage() {
           </figure>
         </section>
 
-        {/* Innholdsgrid */}
         <article className="innholdsgrid" aria-labelledby="seksjon-om-turen">
           <section className="hovedinnhold" aria-labelledby="seksjon-om-turen">
             <h2 id="seksjon-om-turen">Om turen</h2>
             <p>
-              Dette er en {activityLabel(turtype).toLowerCase()} i {cap(lokasjon ?? "")}.
-              Vurder vær og føre før avgang, og ta med nødvendig utstyr for sikker ferdsel.
+              Dette er en {activityLabel(turtype).toLowerCase()} i{" "}
+              {capitalize(lokasjon ?? "")}. Vurder vær og føre før avgang, og ta
+              med nødvendig utstyr for sikker ferdsel.
             </p>
 
             <nav aria-label="Sekundær navigasjon" className="bunnnav">
@@ -173,50 +130,65 @@ export default function TripPage() {
                     type="button"
                     className="knapp"
                     onClick={() => navigate(-1)}
-                    aria-label="Gå tilbake til forrige side"
+                    aria-label="Gå tilbake"
                   >
                     ← Tilbake
                   </button>
                 </li>
                 <li>
-                  <Link to="/liste" className="knapp sekundar">Flere turer</Link>
+                  <Link to="/liste?resetFilters=1" className="knapp sekundar">
+                    Flere turer
+                  </Link>
                 </li>
               </ul>
             </nav>
+            <ReviewsSection turId={trip.id} />
+
+            {navn === "Galdhøpiggen" && (
+              <>
+                <button
+                  type="button"
+                  className="knapp"
+                  onClick={() => setShowModel(!showModel)}
+                  aria-label="Vis 3D-modell"
+                >
+                  {showModel
+                    ? "Skjul 3D-modell"
+                    : "Vis 3D-modell (Svekker bærekraften til siden)"}
+                </button>
+
+                {showModel && (
+                  <iframe
+                    title="Galdhøpiggen 3D terrain"
+                    width="100%"
+                    height="480"
+                    src="https://sketchfab.com/models/1806902a9d9240e19eab9641c8e37d01/embed?autospin=0.3&autostart=1"
+                  ></iframe>
+                )}
+              </>
+            )}
           </section>
 
-          {/* Sticky fakta-panel */}
-          <aside className="fakta-panel" aria-labelledby="fakta-tittel">
-            <h2 id="fakta-tittel">Fakta</h2>
-            <dl className="fakta-liste">
-              <dt>Type</dt>
-              <dd>{activityIcon(turtype)} {activityLabel(turtype)}</dd>
+          {/* HØYRE KOLONNE (sticky): Facts + Kart */}
+          <aside className="hoyre-kolonne" aria-label="Sidepanel">
+            <Facts
+              typeLabel={activityLabel(turtype)}
+              typeIcon={activityIcon(turtype)}
+              vanskelighet={vanskelighetEtikett}
+              lengde={lengde}
+              tid={tid}
+              hoydemeter={høydemeter}
+              lokasjon={capitalize(lokasjon ?? "")}
+            />
 
-              <dt>Vanskelighet</dt>
-              <dd>{vanskelighetEtikett}</dd>
-
-              <dt>Lengde</dt>
-              <dd>{lengde}</dd>
-
-              <dt>Tid</dt>
-              <dd><time aria-label={`Varighet ${tid}`}>{tid}</time></dd>
-
-              {høydemeter && (
-                <>
-                  <dt>Høydemeter</dt>
-                  <dd>{høydemeter}</dd>
-                </>
-              )}
-
-              <dt>Område</dt>
-              <dd>{cap(lokasjon ?? "")}</dd>
-            </dl>
+            <aside className="fakta-panel" aria-labelledby="kart-tittel">
+              <h2 id="kart-tittel">Kart</h2>
+              <Map lat={lat} lon={lon} areaPadding={0.2} height={280} />
+            </aside>
           </aside>
-          <ReviewsSection turId={trip.id} />
         </article>
       </main>
-
-      <Footer/>
+      <Footer />
     </>
   );
 }
