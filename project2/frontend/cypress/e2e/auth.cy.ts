@@ -32,7 +32,7 @@ describe("Registrering – validering", () => {
     const uniqueName = `E2E+${random} Bruker`
 
     cy.get("#email").type(uniqueEmail);
-    cy.get("#displayName").type(uniqueEmail);
+    cy.get("#displayName").type(uniqueName);
     cy.get("#password").type("dittPassord123");
     cy.get("#confirm").type("dittPassord123");
 

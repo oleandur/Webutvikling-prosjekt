@@ -1,22 +1,22 @@
 import { useEffect } from "react";
+import { TurSort, TurType, Vanskelighet } from "./useTurer";
+import type React from "react";
 
-type Filters = {
-  q?: string;
-  activeQ?: string;
-  type?: string;
-  vanskelighet?: string;
-  sort?: string;
-  setQ?: (v: string) => void;
-  activateQOnly: () => void;
-  activateFiltersOnly: () => void;
-  clearFilters: () => any;
-};
+import type { useFilterState } from "./useFilterState";
+type FiltersApi = ReturnType<typeof useFilterState>;
+
+type Applied = {
+  q: string;
+  type: TurType | undefined;
+  vanskelighet: Vanskelighet | undefined;
+  sort: TurSort;
+}
 
 export function useAppliedFilters(
-  filters: Filters,
-  deps: any[],
-  setPage: (n: number) => void,
-  setApplied: (a: any) => void
+  filters: FiltersApi,
+  deps: ReadonlyArray<unknown>,
+  setPage:  (n: number | ((p: number) => number)) => void,
+  setApplied: (a: Applied) => void
 ) {
   const { q, type, vanskelighet, sort, activateFiltersOnly } = filters;
 

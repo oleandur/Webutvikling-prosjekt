@@ -32,7 +32,7 @@ export default function ListPage() {
     setApplied,
   } = useTurer(filters.getActiveCombo(), { PAGE_SIZE: pageSize });
 
-  const { q, type, vanskelighet, sort, clearFilters } = filters;
+  const { q, type, vanskelighet, sort, clearFilters, setQ } = filters;
 
   const { submitFilters } = useAppliedFilters(
     filters,
@@ -64,22 +64,20 @@ export default function ListPage() {
   }, [loading, error, trips.length]);
 
   // Reager på ?q= i URL og synk både visning og "applied" søk
+  
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const qFromUrl = (params.get("q") ?? "").trim();
 
     // 1) Oppdater input/filters (visning)
-    filters.setQ(qFromUrl);
-
+    setQ(qFromUrl);
     // 2) Apply søket
     setPage(1);
     setApplied({
       q: qFromUrl,
-      type: filters.type,
-      vanskelighet: filters.vanskelighet,
-      sort: filters.sort,
+      type, vanskelighet, sort, 
     });
-  }, [location.search]);
+  }, [location.search, setQ, type, vanskelighet, sort, setPage, setApplied]);
 
   useEffect(() => {
     const reset = searchParams.get("resetFilters");

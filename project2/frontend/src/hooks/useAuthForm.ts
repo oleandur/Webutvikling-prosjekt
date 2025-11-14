@@ -50,8 +50,14 @@ export function useAuthForm(initialMode: Mode = "login") {
       }
       await refetchMe();
       navigate("/", { replace: true });
-    } catch (err: any) {
-      setFormError(err?.message ?? "Noe gikk galt. Prøv igjen.");
+    } catch (err: unknown) {
+      const msg =
+    typeof err === "string"
+      ? err
+      : err && typeof err === "object" && "message" in err
+      ? String((err as { message?: unknown }).message)
+      : "Ukjent feil";
+    setFormError(msg);
     }
   }
 
