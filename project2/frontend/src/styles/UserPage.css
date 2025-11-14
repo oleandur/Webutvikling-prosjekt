@@ -98,7 +98,7 @@
   gap: 0.5rem;
 }
 .review_stars {
-  color: #f2b01e;
+  color: gold;
   letter-spacing: 0.04em;
 }
 .review_date {
@@ -138,5 +138,5 @@ body.dark-mode .review_card{
 }
 
 body.dark-mode .review_stars{
-  color: #f2b01e;
+  color: gold;
 }

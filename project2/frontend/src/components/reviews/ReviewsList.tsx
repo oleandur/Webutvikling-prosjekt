@@ -1,4 +1,3 @@
-// components/reviews/ReviewsList.tsx
 type ReviewUser = {
   id: string | number;
   email: string;

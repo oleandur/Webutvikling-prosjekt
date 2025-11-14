@@ -73,7 +73,7 @@ export function LoadingState({
   children,
 }: { label?: string; children?: React.ReactNode }) {
   return (
-    <div
+    <span
       role="status"
       aria-live="polite"
       style={{ display: "grid", placeItems: "center", minHeight: "6rem", gap: ".5rem" }}
@@ -81,6 +81,6 @@ export function LoadingState({
       <Spinner size={24} />
       <span style={{ color: "var(--muted, #555)" }}>{label}</span>
       {children}
-    </div>
+    </span>
   );
 }
