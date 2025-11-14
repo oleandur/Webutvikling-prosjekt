@@ -41,8 +41,6 @@ export default function TripCard({ trip }: TripCardProps) {
     info,
     vanskelighetsgrad = "middels",
     bilder,
-    lat,
-    lon,
   } = trip;
 
   const lengde = info?.lengde ?? "–";
@@ -53,7 +51,6 @@ export default function TripCard({ trip }: TripCardProps) {
   const regionLabel = capitalize(lokasjon);
   const actIcon = activityIcon(turtype);
   const difficultyIcon = activityIcon(vanskelighetsgrad);
-
   return (
     <li className="cards-list_item">
       <Link
@@ -134,29 +131,3 @@ export default function TripCard({ trip }: TripCardProps) {
   );
 }
 
-// Hjelpefunksjoner
-/* function labelForActivity(t: string) {
-  switch (t) {
-    case "fot":
-      return "Fottur";
-    case "ski":
-      return "Skitur";
-    case "sykkel":
-      return "Sykkeltur";
-    default:
-      return capitalize(t);
-  }
-} */
-/* function getActivityIcon(t: string) {
-  switch (t) {
-    case "fot":
-      return "🥾";
-    case "ski":
-      return "🎿";
-    case "sykkel":
-      return "🚴";
-    default:
-      return "🧭";
-  }
-}
- */

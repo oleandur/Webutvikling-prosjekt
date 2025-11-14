@@ -10,7 +10,6 @@ type MapProps = {
 export default function Map({
   areaPadding = 0.2, // øk for mer zoom ut, reduser for tettere
   height = 300,
-  title = "Galdhøpiggen – kart",
   lat = "-",
   lon = "-",
 }: MapProps) {

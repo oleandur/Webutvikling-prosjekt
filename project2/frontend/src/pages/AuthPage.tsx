@@ -2,7 +2,7 @@ import { useSearchParams } from "react-router-dom";
 import NavBar from "../components/common/NavBar";
 import Footer from "../components/common/Footer";
 import AuthForm from "../components/auth/AuthForm";
-import { useAuthForm, Mode } from "../hooks/useAuthForm";
+import { useAuthForm, type Mode } from "../hooks/useAuthForm";
 import "../styles/AuthPage.css";
 
 export default function AuthPage() {

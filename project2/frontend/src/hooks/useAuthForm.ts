@@ -1,4 +1,3 @@
-// hooks/useAuthForm.ts
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery } from "@apollo/client";
 import { useNavigate } from "react-router-dom";

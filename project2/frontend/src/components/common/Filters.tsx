@@ -1,7 +1,7 @@
 import "../../styles/global.css";
 import "../../styles/HomePage.css";
-import { FormEvent } from "react";
-import { TurType, Vanskelighet, TurSort } from "../../hooks/useTurer";
+import { type FormEvent } from "react";
+import { type TurType, type Vanskelighet, type TurSort } from "../../hooks/useTurer";
 import { useFilterState } from "../../hooks/useFilterState";
 import SearchBar from "./SearchBar";
 import SelectFilter from "../filter/SelectFilter";

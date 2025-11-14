@@ -1,5 +1,5 @@
 import '../../styles/AuthPage.css'
-import { Mode } from "../../hooks/useAuthForm";
+import { type Mode } from "../../hooks/useAuthForm";
 
 type Props = {
   mode: Mode;

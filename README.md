@@ -12,6 +12,7 @@ PS. Easter egg dersom man prøver å åpne sider som ikke eksisterer (f.eks: [pr
 - [Backend](#backend)
 - [oppsett av database](#oppsett-av-database)
 - [Arbeidsflyt](#arbeidsflyt)
+- [Tester](#tester)
 - [Bruk av KI](#bruk-av-ki) 
 
 
@@ -21,7 +22,7 @@ Hvis du ønsker å kjøre applikasjonen lokalt og ikke i VM kan du følge disse 
 
 1. clone repoet lokalt
 
-2. I forntend hvis det ikke er en allerede må du lage en .env fil innholdet skal være dette (frontend/.env):
+2. I frontend hvis det ikke er en allerede må du lage en .env fil innholdet skal være dette (frontend/.env):
 ```env
 VITE_GRAPHQL_URL=http://localhost:3001/graphql
 ```
@@ -29,7 +30,7 @@ VITE_GRAPHQL_URL=http://localhost:3001/graphql
 ```env
 PORT=3001
 DATABASE_URL=postgresql://appuser:passord@it2810-27.idi.ntnu.no:5432/turdb
-CORS-ORIGIN=http://localhost:5173
+CORS-ORIGIN=http://localhost:5173 //5173 er den vanlige porten vi får, hvis du får noe annet skriv heller den porten.
 NODE_ENV=development
 ```
 4. videre følger du disse stegene i en terminal
@@ -178,8 +179,10 @@ I databasen har vi disse tabeller
 
 ## Arbeidsflyt:
 
-Vi har brukt issues, branching og pull requests for å organisere utviklingen. For standard på commit-meldinger, se [commitStyle.md](./commitStyle.md).
+Vi har brukt issues, branching og pull requests for å organisere utviklingen. For standard på commit-meldinger, se [commitStyle.md](./docs/commitStyle.md).
 
+### Tester
+For å lese om testene vi har gjort i dette prosjektet se [test.md](./docs/test.md).
 
 ## Bruk av KI
 
