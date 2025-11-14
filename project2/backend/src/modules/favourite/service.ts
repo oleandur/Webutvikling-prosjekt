@@ -1,4 +1,3 @@
-// modules/favourite/service.ts
 import type { Pool } from "pg";
 import { requireAuth } from "../../common/auth.js";
 import { pgToIso } from "../../common/util/dates.js";
@@ -33,7 +32,6 @@ export async function myFavouriteTrips(
 ) {
   const userId = requireAuth(ctx.userId);
   const rows = await repo.listFavouriteTrips(ctx.pool, userId, first, offset);
-  // I denne lista vet vi at alle er favoritter
   return rows.map((r) => ({ ...mapRow(r), isFavourite: true }));
 }
 

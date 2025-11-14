@@ -1,9 +1,7 @@
-// modules/tur/resolvers.ts
 import * as service from "./service.js";
 
 export const resolvers = {
   Tur: {
-    // Bruk prejoinet verdi hvis den finnes, ellers DataLoader
     isFavourite: (parent: any, _: any, ctx: any) => {
       if (typeof parent.isFavourite === "boolean") return parent.isFavourite;
       if (!ctx.userId) return false;

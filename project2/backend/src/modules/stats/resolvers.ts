@@ -1,4 +1,3 @@
-// modules/stats/resolvers.ts
 import * as service from "./service.js";
 
 export const resolvers = {

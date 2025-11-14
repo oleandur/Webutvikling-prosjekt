@@ -1,14 +1,13 @@
-// modules/tur/repo.ts
 import type { Pool } from "pg";
 
 export type ListFilters = {
   sok?: string | undefined;
-  type?: string | undefined;            // DB-verdi ("fot", "ski", ...)
-  vanskelighet?: string | undefined;    // DB-verdi ("lett", "moderat", "vanskelig")
+  type?: string | undefined;
+  vanskelighet?: string | undefined;
   lokasjon?: string | undefined;
   first?: number | undefined;
   offset?: number | undefined;
-  orderBy?: string | undefined;         // ferdig SQL "ORDER BY"-uttrykk uten "ORDER BY"
+  orderBy?: string | undefined;
 };
 
 export async function getById(
@@ -68,11 +67,11 @@ export async function list(
     where.push(`(t.navn ILIKE ${p} OR t.lokasjon ILIKE ${p})`);
   }
   if (type) {
-    params.push(type); // allerede DB-verdi
+    params.push(type);
     where.push(`t.turtype = $${params.length}`);
   }
   if (vanskelighet) {
-    params.push(vanskelighet); // allerede DB-verdi
+    params.push(vanskelighet); 
     where.push(`t.vanskelighetsgrad = $${params.length}`);
   }
   if (lokasjon && lokasjon.trim() !== "") {
@@ -147,11 +146,11 @@ export type UpsertArgsDb = {
   id: number;
   navn: string;
   lokasjon?: string | null;
-  turtypeDb: string;             // "fot" | ...
+  turtypeDb: string;
   lengdeKm?: number | null;
   hoydemeter?: number | null;
   tid?: string | null;
-  vanskeDb: string;              // "lett" | ...
+  vanskeDb: string;
   bilderSti?: string | null;
   bilderGalleri?: string | null;
   lat?: string | null;

@@ -1,4 +1,3 @@
-// modules/review/repo.ts
 import type { Pool } from "pg";
 
 export type ReviewRow = {

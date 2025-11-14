@@ -1,4 +1,3 @@
-// modules/stats/service.ts
 import type { Pool } from "pg";
 import * as repo from "./repo.js";
 

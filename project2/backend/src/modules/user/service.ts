@@ -1,4 +1,3 @@
-// modules/user/service.ts
 import type { Pool } from "pg";
 import { signJwt, hashPassword, verifyPassword } from "../../common/auth.js";
 import { pgToIso } from "../../common/util/dates.js";
@@ -48,7 +47,6 @@ export async function register(
       passwordHash: pwdHash,
     });
   } catch (err: any) {
-    // Postgres unique violation
     const msg = String(err?.message || "");
     if (msg.toLowerCase().includes("unique") || msg.includes("duplicate key")) {
       throw new Error("E-post er allerede i bruk");
@@ -76,7 +74,6 @@ export async function login(
   const jwt = signJwt(row.id);
   ctx.setAuthCookie(jwt);
 
-  // Fjern hash før mapping
   const { password_hash, ...safe } = row as any;
   return { user: mapUser(safe) };
 }

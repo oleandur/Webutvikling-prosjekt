@@ -1,6 +1,5 @@
 import type { Pool } from "pg";
 
-/** Legg til favoritt for bruker/tur (idempotent). */
 export async function addFavourite(pool: Pool, userId: string, turId: number): Promise<void> {
   await pool.query(
     `INSERT INTO public.favourites (user_id, tur_id)
@@ -10,7 +9,6 @@ export async function addFavourite(pool: Pool, userId: string, turId: number): P
   );
 }
 
-/** Fjern favoritt for bruker/tur (idempotent). */
 export async function removeFavourite(pool: Pool, userId: string, turId: number): Promise<void> {
   await pool.query(
     `DELETE FROM public.favourites WHERE user_id=$1 AND tur_id=$2`,
@@ -18,10 +16,6 @@ export async function removeFavourite(pool: Pool, userId: string, turId: number)
   );
 }
 
-/**
- * Toggle favoritt. Returnerer true hvis turen er favoritt etter operasjonen,
- * false hvis den ikke er favoritt etter operasjonen.
- */
 export async function toggleFavourite(pool: Pool, userId: string, turId: number): Promise<boolean> {
   const del = await pool.query(
     `DELETE FROM public.favourites WHERE user_id=$1 AND tur_id=$2`,
@@ -37,7 +31,6 @@ export async function toggleFavourite(pool: Pool, userId: string, turId: number)
   return true;
 }
 
-/** Liste over favoritt-turer (returnerer rader fra public.tur) sortert etter når de ble lagt til. */
 export async function listFavouriteTrips(
   pool: Pool,
   userId: string,
@@ -58,7 +51,6 @@ export async function listFavouriteTrips(
   return rows;
 }
 
-/** “Rå” favoritter: kun tur_id og added_at. */
 export async function listFavouritesRaw(
   pool: Pool,
   userId: string,

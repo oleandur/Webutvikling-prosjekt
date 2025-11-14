@@ -1,4 +1,3 @@
-// modules/review/service.ts
 import type { Pool } from "pg";
 import { requireAuth } from "../../common/auth.js";
 import { pgToIso } from "../../common/util/dates.js";
@@ -13,7 +12,7 @@ function mapReviewRow(r: repo.ReviewRow) {
   return {
     id: r.id,
     turId: r.tur_id,
-    userId: r.user_id, // brukes av field-resolver for Review.user
+    userId: r.user_id,
     melding: r.melding,
     rating: r.rating,
     createdAt: pgToIso(r.created_at)!,

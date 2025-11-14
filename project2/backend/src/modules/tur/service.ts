@@ -1,4 +1,3 @@
-// modules/tur/services.ts
 import type { Pool } from "pg";
 import * as repo from "./repo.js";
 import { mapRow, sortToSql, toDbTurtype, toDbVanske } from "./mappers.js";
@@ -19,12 +18,12 @@ export async function listTurer(
   ctx: Ctx,
   args: {
     sok?: string;
-    type?: string;             // GraphQL enum ("FOT", ...)
-    vanskelighet?: string;     // GraphQL enum ("LETT", ...)
+    type?: string;
+    vanskelighet?: string;
     lokasjon?: string;
     first?: number;
     offset?: number;
-    sort?: string;             // GraphQL sort enum
+    sort?: string;
   }
 ) {
   const orderBy = sortToSql(args.sort);
@@ -67,11 +66,11 @@ export async function upsertTur(
     id: number;
     navn: string;
     lokasjon?: string;
-    turtype: string;            // GraphQL enum
+    turtype: string; 
     lengdeKm?: number;
     hoydemeter?: number;
     tid?: string;
-    vanskelighetsgrad: string;  // GraphQL enum
+    vanskelighetsgrad: string;
     bilderSti?: string;
     bilderGalleri?: string;
     lat?: string;

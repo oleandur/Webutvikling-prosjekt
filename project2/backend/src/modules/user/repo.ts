@@ -1,4 +1,3 @@
-// modules/user/repo.ts
 import type { Pool } from "pg";
 
 export type UserRow = {
@@ -6,7 +5,7 @@ export type UserRow = {
   email: string;
   display_name: string | null;
   created_at: Date;
-  password_hash?: string; // kun når vi spør etter det eksplisitt
+  password_hash?: string;
 };
 
 export async function getById(pool: Pool, id: string): Promise<UserRow | null> {

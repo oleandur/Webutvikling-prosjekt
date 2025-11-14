@@ -1,9 +1,7 @@
-// modules/review/resolvers.ts
 import * as service from "./service.js";
 
 export const resolvers = {
   Review: {
-    // Henter bruker via DataLoader for å unngå N+1
     user: (parent: any, _: any, ctx: any) => ctx.loaders.userById.load(parent.userId),
   },
 
