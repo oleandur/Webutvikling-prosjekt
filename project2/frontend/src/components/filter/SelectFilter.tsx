@@ -1,5 +1,3 @@
-import React from "react";
-
 type SelectProps = {
   className?: string;
   ariaLabel: string;

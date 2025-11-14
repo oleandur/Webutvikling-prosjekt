@@ -1,4 +1,3 @@
-// pages/HomePage.tsx  (oppdatert til å bruke SearchBar + hook)
 import "../styles/global.css";
 import "../styles/HomePage.css";
 import "../styles/ActivitiesSection.css";
@@ -9,7 +8,6 @@ import Footer from "../components/common/Footer";
 import SearchBar from "../components/common/SearchBar";
 import { createSearchParams, useNavigate } from "react-router-dom";
 import { useSiteStats } from "../hooks/useSiteStats";
-import { useState, useEffect } from "react";
 
 const FALLBACK_HERO =
   "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Coastline_of_Raftsundet_at_Digermulen_in_V%C3%A5gan%2C_Nordland%2C_Norway%2C_2022_June.jpg/1280px-Coastline_of_Raftsundet_at_Digermulen_in_V%C3%A5gan%2C_Nordland%2C_Norway%2C_2022_June.webp";
@@ -17,21 +15,14 @@ const FALLBACK_HERO =
 export default function HomePage() {
   const navigate = useNavigate();
   const { stats } = useSiteStats();
-  const [heroLoaded, setHeroLoaded] = useState(false);
-
-  useEffect(() => {
-    const img = new Image();
-    img.onload = () => setHeroLoaded(true);
-    img.src = FALLBACK_HERO;
-  }, []);
 
   return (
     <>
       <NavBar />
       <main>
         <section className="hero">
-          <section className="hero-wrap hero-bleed" aria-labelledby="hero-title" style={{ backgroundImage: `url(${heroLoaded ? FALLBACK_HERO : 'none'})` }}>
-            <div className="hero-overlay" />
+          <section className="hero-wrap hero-bleed" aria-labelledby="hero-title" style={{ backgroundImage: `url(${FALLBACK_HERO})` }}>
+            <span className="hero-overlay" />
             <div className="hero-inner">
               <h1 id="hero-title">Finn din tur</h1>
               <p className="tagline">Finn turer i hele Norge</p>
