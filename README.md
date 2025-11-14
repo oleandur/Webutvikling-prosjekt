@@ -12,6 +12,7 @@ PS. Easter egg dersom man prøver å åpne sider som ikke eksisterer (f.eks: [pr
 - [Backend](#backend)
 - [oppsett av database](#oppsett-av-database)
 - [Arbeidsflyt](#arbeidsflyt)
+- [Tester](#tester)
 - [Bruk av KI](#bruk-av-ki) 
 
 
@@ -180,6 +181,8 @@ I databasen har vi disse tabeller
 
 Vi har brukt issues, branching og pull requests for å organisere utviklingen. For standard på commit-meldinger, se [commitStyle.md](./commitStyle.md).
 
+### Tester
+For å lese om testene vi har gjort i dette prosjektet se [test.md](./test.md).
 
 ## Bruk av KI
 
