@@ -216,7 +216,7 @@ menu.knapperad {
 
 /* Stars (display) */
 .ratingStars {
-  color: #f2b01e;
+  color: gold;
   letter-spacing: 0.04em;
   font-size: 1.05rem;
 }
@@ -342,7 +342,28 @@ body.dark-mode label, body.dark-mode p.review_text, body.dark-mode p.reviews_sum
 }
 
 body.dark-mode span.ratingStars{
-  color: #f2b01e;
+  color: gold;
 }
 
+.reviews_starButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.8rem;
+  line-height: 1;
+  padding: 0 .2rem;
+}
 
+.reviews_starButton[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.reviews_star {
+  color: gold;
+  font-size: 2rem;
+}
+
+body.dark-mode .reviews_star {
+  color: gold;
+}

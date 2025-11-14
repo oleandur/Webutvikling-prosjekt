@@ -22,4 +22,32 @@ export const server = setupServer(
   graphql.mutation('Logout', () =>
     HttpResponse.json({ data: { logout: true } })
   ),
+
+  // Default trips listing for hooks/components relying on GetTurer / GetTurerCount
+  graphql.query('GetTurer', () =>
+    HttpResponse.json({
+      data: {
+        turer: [
+          {
+            id: 1,
+            navn: 'Rundtur A',
+            lokasjon: 'Oslo',
+            turtype: 'FOT',
+            lengdeKm: 5.2,
+            hoydemeter: 200,
+            tid: '1t 30m',
+            vanskelighetsgrad: 'LETT',
+            bilderGalleri: 'a.jpg,b.jpg',
+            bilderSti: '/img/a',
+            isFavourite: true,
+            lat: 0,
+            lon: 0,
+          },
+        ],
+      },
+    })
+  ),
+  graphql.query('GetTurerCount', () =>
+    HttpResponse.json({ data: { turerCount: 42 } })
+  ),
 );

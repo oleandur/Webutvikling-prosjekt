@@ -1,4 +1,4 @@
-import type { Trip } from "../components/TripCard";
+import type { Trip } from "../components/trips/TripCard";
 
 /**
  * Local favourites (british spelling).

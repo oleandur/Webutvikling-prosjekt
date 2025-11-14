@@ -3,7 +3,7 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { useLazyQuery } from "@apollo/client";
 import { GET_TURER, GET_TURER_COUNT } from "../graphql/queries";
 import { mapVanske } from "../utils/turUtils";
-import { type Trip } from "../components/TripCard";
+import { type Trip } from "../components/trips/TripCard";
 
 export type TurType = "FOT" | "SKI" | "SYKKEL" | "BREVANDRING";
 export type Vanskelighet = "LETT" | "MODERAT" | "VANSKELIG";

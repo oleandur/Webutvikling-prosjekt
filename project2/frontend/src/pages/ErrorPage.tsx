@@ -1,5 +1,5 @@
-import { isRouteErrorResponse, useRouteError, Link } from "react-router-dom";
-import Footer from "../components/Footer";
+/* import { isRouteErrorResponse, useRouteError, Link } from "react-router-dom";
+import Footer from "../components/common/Footer";
 
 type Props = { statusCode?: number };
 
@@ -59,3 +59,10 @@ export default function ErrorPage({ statusCode }: Props) {
     </>
   );
 }
+ */
+
+import LostDog404 from "../components/common/Game";
+
+export default function ErrorPage() {
+return <LostDog404 />;
+} 

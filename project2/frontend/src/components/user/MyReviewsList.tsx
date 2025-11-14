@@ -1,0 +1,39 @@
+import "../../styles/UserPage.css";
+import { NavLink } from "react-router-dom";
+
+type Review = { id: string | number; rating: number; createdAt: string; melding?: string; turId: string | number; };
+type Props = {
+  loading: boolean;
+  error?: Error | null;
+  reviews: Review[];
+};
+export function MyReviewsList({ loading, error, reviews }: Props) {
+  return (
+    <section className="user_reviews" aria-labelledby="user-reviews-title">
+      <h2 id="user-reviews-title">Mine omtaler</h2>
+      {loading && <p>Laster omtaler…</p>}
+      {error && <p>Kunne ikke hente omtaler: {String(error.message)}</p>}
+      {!loading && !error && reviews.length === 0 && <p>Du har ikke skrevet noen omtaler ennå.</p>}
+      <ul className="reviews_grid" aria-label="Liste over dine omtaler">
+        {reviews.map((r) => (
+          <li key={r.id} className="review_card">
+            <header className="review_cardHeader">
+              <span className="review_stars" aria-label={`Rating ${r.rating} av 5`}>
+                {"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}
+              </span>
+              <small className="review_date">
+                <time dateTime={r.createdAt}>
+                  {new Date(r.createdAt).toLocaleString("nb-NO", { dateStyle: "medium", timeStyle: "short" })}
+                </time>
+              </small>
+            </header>
+            {r.melding && <p className="review_text">{r.melding}</p>}
+            <footer className="review_footer">
+              <NavLink className="knapp sekundar" to={`/tur/${r.turId}`}>Åpne tur</NavLink>
+            </footer>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

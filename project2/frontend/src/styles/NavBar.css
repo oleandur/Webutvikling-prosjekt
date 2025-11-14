@@ -34,7 +34,7 @@
   background: var(--nb-bg);
   border-bottom: none;
   box-shadow: none;
-  padding-block: 10px;
+  padding-block: 10px; 
 }
 
 /* Selve "pill"-containeren */
@@ -43,7 +43,7 @@
   align-items: center;
   justify-content: space-between;
 
-  height: auto;                  
+  height: auto;
   max-width: calc(100vw - 32px); /* Prevent overflow */
   margin-inline: 16px; /* Add side padding */
 
@@ -54,6 +54,8 @@
   gap: 16px;
 
   box-shadow: var(--nb-pill-shadow);
+  backdrop-filter: blur(10px);
+  
 }
 
 /* Brand/venstre side */
@@ -193,35 +195,7 @@
   outline-offset: 3px;
 }
 
-/* Små skjermer – kompakt pill */
-@media (max-width: 720px) {
-  :root {
-    --nb-gap: 16px;
-    --nb-fontsize: 1rem;
-  }
-  .navbar_container {
-    padding: 10px 12px;
-  }
-  .navbar_nav a.active::after {
-    bottom: -8px;
-  }
-}
-
-/* Ekstra små skjermer. la meny wrappe pent */
-@media (max-width: 520px) {
-  .navbar_container { 
-    flex-wrap: wrap; 
-    row-gap: 8px;
-    padding: 10px 12px;
-    margin-inline: 12px; 
- }
-  .navbar_brand { order: 1; }
-  .navbar_nav   { order: 3; width: 100%; }
-  .navbar_actions { order: 2; margin-left: auto; }
-}
-
-
-.navbar_brand a{
+.navbar_brand a {
   background: linear-gradient(90deg, var(--brand), #ff9b70);
   -webkit-background-clip: text;
   background-clip: text;
@@ -238,6 +212,67 @@
   background: linear-gradient(90deg, var(--brand), #ff9b70);
 }
 
-body.dark-mode section.navbar_container{
+body.dark-mode section.navbar_container {
   background: lightgrey;
+}
+
+.navbar_toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.navbar_toggle span {
+  width: 25px;
+  height: 3px;
+  background: var(--nb-fg);
+  transition: all 0.3s ease;
+}
+
+.navbar_toggle.open span:nth-child(1) {
+  transform: rotate(45deg) translateY(6px);
+}
+
+.navbar_toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar_toggle.open span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-6px);
+}
+
+@media (max-width: 768px) {
+  .navbar_container {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .navbar_toggle {
+    display: flex;
+  }
+
+  .navbar_nav {
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      max-height 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  .navbar_nav.open {
+    max-height: 400px;
+    opacity: 1;
+    padding-top: 0.5rem;
+  }
+
+  .navbar_nav ul {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
 }
