@@ -1,35 +1,59 @@
-import { describe, it, expect, vi, afterEach } from 'vitest'
+import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import { renderHook } from '@testing-library/react'
 import { useResponsivePageSize } from '../../src/hooks/useResponsivePageSize'
 
+// Hoisted flags for breakpoint simulation used by matchMedia
 const flags = { desktop: true, tablet: false }
-vi.mock('../../hooks/useMediaQuery', () => ({
-  useMediaQuery: (q: string) => {
-    if (q.includes('1200')) return flags.desktop
-    if (q.includes('768')) return flags.tablet
-    return false
-  },
-}))
 
 describe('useResponsivePageSize', () => {
-  afterEach(() => {
-    vi.resetModules()
+  let originalMatchMedia: typeof window.matchMedia | undefined
+
+  beforeAll(() => {
+    originalMatchMedia = window.matchMedia
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: (query: string) => ({
+        // Knytter matches til flags og query-innhold for dynamikk ved rerender
+        matches: query.includes('1200') ? flags.desktop : query.includes('768') ? flags.tablet : false,
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      }),
+    })
   })
 
-  it('returns 20 when desktop, 15 when tablet, else 10', async () => {
-    const { result, rerender } = renderHook(() => useResponsivePageSize())
-    expect(result.current).toBe(20)
+  afterAll(() => {
+    if (originalMatchMedia) {
+      Object.defineProperty(window, 'matchMedia', {
+        writable: true,
+        value: originalMatchMedia,
+      })
+    }
+  })
 
-    // Switch mock to tablet
+  // No vi.mock needed; we drive behavior via window.matchMedia above
+
+  it('returns 20 on desktop, 15 on tablet, 10 on mobile', async () => {
+    const first = renderHook(() => useResponsivePageSize())
+    expect(first.result.current).toBe(20)
+    first.unmount()
+
+    // Switch mock to tablet (>=768px and <1200px)
     flags.desktop = false
     flags.tablet = true
-    rerender()
-    expect(result.current).toBe(15)
+    const second = renderHook(() => useResponsivePageSize())
+    expect(second.result.current).toBe(15)
+    second.unmount()
 
-    // Switch mock to mobile
+    // Switch mock to mobile (<768px)
     flags.desktop = false
     flags.tablet = false
-    rerender()
-    expect(result.current).toBe(10)
+    const third = renderHook(() => useResponsivePageSize())
+    expect(third.result.current).toBe(10)
+    third.unmount()
   })
 })
