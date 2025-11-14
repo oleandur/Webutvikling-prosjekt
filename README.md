@@ -21,7 +21,7 @@ Hvis du ønsker å kjøre applikasjonen lokalt og ikke i VM kan du følge disse 
 
 1. clone repoet lokalt
 
-2. I forntend hvis det ikke er en allerede må du lage en .env fil innholdet skal være dette (frontend/.env):
+2. I frontend hvis det ikke er en allerede må du lage en .env fil innholdet skal være dette (frontend/.env):
 ```env
 VITE_GRAPHQL_URL=http://localhost:3001/graphql
 ```

@@ -42,7 +42,7 @@ async function start() {
     })
   );
 
-  const PORT = Number(process.env.PORT || 4000);
+  const PORT = Number(process.env.PORT || 3001);
   httpServer.listen(PORT, () => {
     console.log(`🚀 GraphQL ready at http://localhost:${PORT}/graphql`);
     console.log(`CORS origin: ${ORIGIN}`);

@@ -208,11 +208,9 @@ function findBestTeleportNearDog(walls: boolean[][], player: Pos, dog: Pos): Pos
 type TerminalLine = { type: "out" | "in"; text: string };
 
 function TerminalPanel({
-  onCommand,            // (cmd) => void (parent can react, e.g. open help)
   onFocusChange,        // (focused: boolean) => void (parent disables movement)
   navigateTo,           // (path: string) => void
 }: {
-  onCommand: (cmd: string) => void;
   onFocusChange: (focused: boolean) => void;
   navigateTo: (path: string) => void;
 }) {
@@ -265,9 +263,9 @@ function TerminalPanel({
         "  commands:",
         "    help()        – show this help",
         "    home()        – go to /",
-        "    about()       – go to /about",
-        "    projects()    – go to /projects",
-        "    contact()     – go to /contact",
+        "    om()          – go to /om",
+        "    liste()       – go to /liste",
+        "    login()       – go to /liste",
         "    version()     – print version",
         "    clear()       – clear console",
         "",
@@ -276,7 +274,6 @@ function TerminalPanel({
         "    — Konami code: ↑↑↓↓←→←→BA (teleports next to 🐕)",
         "    — Esc to unfocus the terminal",
       ]);
-      onCommand?.(c);
       return;
     }
     if (c === "version()") {
@@ -287,13 +284,12 @@ function TerminalPanel({
       clearOut();
       return;
     }
-    if (c === "home()")      { navigateTo("/");        printOut("> navigating: /"); return; }
-    if (c === "about()")     { navigateTo("/about");   printOut("> navigating: /about"); return; }
-    if (c === "projects()")  { navigateTo("/projects");printOut("> navigating: /projects"); return; }
-    if (c === "contact()")   { navigateTo("/contact"); printOut("> navigating: /contact"); return; }
+    if (c === "home()")      { navigateTo("/"); printOut("> navigating: /"); return; }
+    if (c === "om()")     { navigateTo("/om");   printOut("> navigating: /om"); return; }
+    if (c === "liste()")  { navigateTo("/liste");printOut("> navigating: /liste"); return; }
+    if (c === "login()")   { navigateTo("/login"); printOut("> navigating: /login"); return; }
 
     printOut(`> ${cmd}: command not found`);
-    onCommand?.(c);
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -588,29 +584,6 @@ useEffect(() => {
   ctx.closePath();
 }
 
-  /** Handle terminal commands */
-  const execCommand = (cmd: string) => {
-    // normalize: collapse spaces
-    const c = cmd.replace(/\s+/g, "");
-    if (c === "help()") {
-      setShowHelp(true);
-      return;
-    }
-    if (c === "clear()") {
-      // handled inside terminal; we don't need to do anything here
-      // (if you want, we can lift state to clear from parent)
-      alert("> clearing screen (tip: you can also refresh)");
-      return;
-    }
-    if (c === "home()") { nav("/"); return; }
-    if (c === "om()") { nav("/om"); return; }
-    if (c === "liste()") { nav("/liste"); return; }
-    if (c === "login()") { nav("/auth"); return; }
-    if (c === "version()") { alert("> LostDog404 v1.2.0"); return; }
-
-    // default: unknown
-    alert(`> ${cmd}: command not found`);
-  };
 
   return (
     <div style={{
@@ -637,7 +610,6 @@ useEffect(() => {
       {/* Left: interactive terminal */}
       {isWide && (
   <TerminalPanel
-    onCommand={(cmd) => { if (cmd === "help()") setShowHelp(true); }}
     onFocusChange={(f) => setTerminalActive(f)}
     navigateTo={(path) => nav(path)}
   />
@@ -659,8 +631,8 @@ useEffect(() => {
   }}>
         <div>&gt; <a href="/" style={{ color: COL_TERM, textDecoration: "none" }}>home()</a></div>
         <div>&gt; <a href="/om" style={{ color: COL_TERM, textDecoration: "none" }}>om()</a></div>
-        <div>&gt; <a href="/project2/liste" style={{ color: COL_TERM, textDecoration: "none" }}>liste()</a></div>
-        <div>&gt; <a href="/project2/auth" style={{ color: COL_TERM, textDecoration: "none" }}>login()</a></div>
+        <div>&gt; <a href="/liste" style={{ color: COL_TERM, textDecoration: "none" }}>liste()</a></div>
+        <div>&gt; <a href="/auth" style={{ color: COL_TERM, textDecoration: "none" }}>login()</a></div>
         <div style={{ marginTop: 16, opacity: 0.85 }}>
           &gt; secret: <a href="#lostdog-log" onClick={(e) => { e.preventDefault(); alert("> you found the true path. woof."); }} style={{ color: "#FFD166", textDecoration: "none" }}>lostdog.log</a>
         </div>
