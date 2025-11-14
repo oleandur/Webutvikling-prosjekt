@@ -8,6 +8,31 @@ import type { Trip } from "../components/trips/TripCard";
 const KEY = "turfinder:favourites:v1";
 type FavMap = Record<number, Trip>;
 
+/* ---------- Type guards & safe access ---------- */
+
+function isRecord(x: unknown): x is Record<string, unknown> {
+  return typeof x === "object" && x !== null;
+}
+
+function getStr(obj: unknown, key: string, fallback = ""): string {
+  if (!isRecord(obj)) return fallback;
+  const v = obj[key];
+  return typeof v === "string" ? v : fallback;
+}
+
+function getNum(obj: unknown, key: string): number | null {
+  if (!isRecord(obj)) return null;
+  const v = obj[key];
+  const n = typeof v === "number" ? v : Number(v as unknown);
+  return Number.isFinite(n) ? n : null;
+}
+
+function getNestedRecord(obj: unknown, key: string): Record<string, unknown> | null {
+  if (!isRecord(obj)) return null;
+  const v = obj[key];
+  return isRecord(v) ? v : null;
+}
+
 /* ---------- Utils ---------- */
 
 function safeParse(json: string | null): unknown {
@@ -24,34 +49,60 @@ function coerceId(v: unknown): number | null {
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
-function normaliseTrip(t: any): Trip | null {
-  if (!t || typeof t !== "object") return null;
-  const id = coerceId((t as any).id);
+function normaliseTrip(t: unknown): Trip | null {
+  if (!isRecord(t)) return null;
+
+  // id
+  const id = coerceId(t.id);
   if (!id) return null;
 
   // Bevar så lite som mulig, men nok til TripCard
-  const navn = String((t as any).navn ?? "");
-  const lokasjon = (t as any).lokasjon ?? "";
-  const turtype = String((t as any).turtype ?? "fot");
+  const navn = getStr(t, "navn", "");
+  const lokasjonRaw = t["lokasjon"];
+  const lokasjon = typeof lokasjonRaw === "string" ? lokasjonRaw : "";
 
-  const lengdeKm = (t as any).lengdeKm;
-  const tid = (t as any).tid ?? null;
-  const hoydemeter = (t as any).hoydemeter;
+  const turtype = getStr(t, "turtype", "fot");
+
+  const lengdeKm = getNum(t, "lengdeKm");
+  const tidRaw = t["tid"];
+  const tid = typeof tidRaw === "string" ? tidRaw : null;
+  const hoydemeter = getNum(t, "hoydemeter");
 
   // Støtter begge stavingene i data som kommer inn, men normaliserer til TripCard-formatet deres
   const vanskelighetsgrad = ((): Trip["vanskelighetsgrad"] => {
-    const v = (t as any).vanskelighetsgrad ?? (t as any).vanske;
-    if (typeof v !== "string") return "middels";
-    const s = v.toLowerCase();
+    const vg = getStr(t, "vanskelighetsgrad", "") || getStr(t, "vanske", "");
+    if (!vg) return "middels";
+    const s = vg.toLowerCase();
     if (s.startsWith("lett")) return "lett";
     if (s.startsWith("middel") || s.startsWith("moderat")) return "middels";
     if (s.startsWith("vans")) return "vanskelig";
     return "middels";
   })();
 
-  const bilderGalleri =
-    (t as any).bilderGalleri ?? (t as any).bilder?.galleri ?? "";
-  const bilderSti = (t as any).bilderSti ?? (t as any).bilder?.sti ?? "";
+  // bilder.* kan komme både flatt og nestet
+  const bilderGalleriFlat = getStr(t, "bilderGalleri", "");
+  const bilderStiFlat = getStr(t, "bilderSti", "");
+  const bilderNested = getNestedRecord(t, "bilder");
+  const bilderGalleriNested = getStr(bilderNested, "galleri", "");
+  const bilderStiNested = getStr(bilderNested, "sti", "");
+
+  // info.* kan eksistere inne i t.info
+  const infoNested = getNestedRecord(t, "info");
+  const infoLengde =
+    typeof lengdeKm === "number"
+      ? `${lengdeKm} km`
+      : getStr(infoNested, "lengde", "–");
+
+  const infoTid = tid ?? getStr(infoNested, "tid", "–");
+
+  const infoHoydemeter =
+    typeof hoydemeter === "number"
+      ? `${hoydemeter} hm`
+      : getStr(infoNested, "høydemeter", "–");
+
+  const isFavouriteRaw = t["isFavourite"];
+  const isFavourite =
+    typeof isFavouriteRaw === "boolean" ? isFavouriteRaw : undefined;
 
   const trip: Trip = {
     id,
@@ -59,27 +110,17 @@ function normaliseTrip(t: any): Trip | null {
     lokasjon: lokasjon || "",
     turtype: turtype.toLowerCase(),
     info: {
-      lengde:
-        typeof lengdeKm === "number"
-          ? `${lengdeKm} km`
-          : (t.info?.lengde ?? "–"),
-      tid: tid ?? t.info?.tid ?? "–",
-      høydemeter:
-        typeof hoydemeter === "number"
-          ? `${hoydemeter} hm`
-          : (t.info?.høydemeter ?? "–"),
+      lengde: infoLengde,
+      tid: infoTid,
+      høydemeter: infoHoydemeter,
     },
     vanskelighetsgrad,
     bilder: {
-      galleri: String(bilderGalleri || ""),
-      sti: String(bilderSti || ""),
+      galleri: String(bilderGalleriFlat || bilderGalleriNested || ""),
+      sti: String(bilderStiFlat || bilderStiNested || ""),
     },
-    // Hvis noen har lagret isFavorite/i sFavourite i objektet tidligere, behold det – men det brukes ikke som
-    // kilde til sannhet lokalt uansett.
-    isFavourite:
-      typeof (t as any).isFavourite === "boolean"
-        ? (t as any).isFavourite
-        : undefined,
+    // behold, men ikke kilde til sannhet
+    isFavourite,
   };
 
   return trip;
@@ -95,8 +136,8 @@ function migrate(value: unknown): FavMap {
     }
     return out;
   }
-  if (value && typeof value === "object") {
-    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+  if (isRecord(value)) {
+    for (const [k, v] of Object.entries(value)) {
       const id = coerceId(k);
       const t = normaliseTrip(v);
       if (id && t) out[id] = t;
@@ -116,6 +157,7 @@ function readAll(): FavMap {
 function writeAll(map: FavMap) {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(KEY, JSON.stringify(map));
+  // CustomEvent is generic in lib.d.ts, but we don't pass a payload
   window.dispatchEvent(new CustomEvent("favourites:changed"));
 }
 

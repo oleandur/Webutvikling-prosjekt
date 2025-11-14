@@ -5,7 +5,7 @@ import { usePersistedFilters } from "./usePersistedFilters";
 
 export type FilterValues = {
   q: string;
-  type: TurType | undefined;
+  type?: TurType;
   vanskelighet: Vanskelighet | undefined;
   sort: TurSort;
 };

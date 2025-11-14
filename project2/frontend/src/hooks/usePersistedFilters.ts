@@ -6,6 +6,8 @@ export function usePersistedFilters<T>(storageKey: string, value: T) {
 
     try {
       sessionStorage.setItem(storageKey, JSON.stringify(value));
-    } catch {}
+    } catch {
+      // Intentionally ignored
+    }
   }, [storageKey, value]);
 }

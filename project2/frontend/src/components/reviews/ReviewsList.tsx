@@ -1,4 +1,4 @@
-type ReviewUser = {
+export type ReviewUser = {
   id: string | number;
   email: string;
   displayName?: string | null | undefined;

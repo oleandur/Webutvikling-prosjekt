@@ -24,11 +24,50 @@ export type FiltersState = {
   sort: TurSort;
 };
 
-// const PAGE_SIZE = 20;
+type TurGql = {
+  id: string | number;
+  navn: string;
+  turtype?: string | null;
+
+  // "flat" felter som mange av dine tidligere mapper brukte
+  lengdeKm?: number | null;
+  tid?: string | null;
+  hoydemeter?: number | null;
+  bilderGalleri?: string | null;
+  bilderSti?: string | null;
+
+  // om API-et senere blir nested:
+  info?: { lengde?: number | null; tid?: string | null; høydemeter?: number | null } | null;
+  bilder?: { galleri?: string | null; sti?: string | null } | null;
+
+  vanskelighetsgrad?: string | null;
+  isFavourite?: boolean | null;
+  lat?: string | null;
+  lon?: string | null;
+};
+
+type GetTurerData = { turer: TurGql[] | null };
+type GetTurerVars = {
+  sok?: string;
+  type?: TurType;
+  vanskelighet?: Vanskelighet;
+  first: number;
+  offset: number;
+  sort: TurSort;
+};
+
+type GetTurerCountData = { turerCount: number };
+type GetTurerCountVars = {
+  sok?: string;
+  type?: TurType;
+  vanskelighet?: Vanskelighet;
+};
+
+type UseTurerOptions = { PAGE_SIZE: number };
 
 export function useTurer(
   initialFilters: FiltersState,
-  options?: { PAGE_SIZE?: number }
+  options?: UseTurerOptions
 ) {
   const [page, setPage] = useState(1);
   const [applied, setApplied] = useState<FiltersState>(initialFilters);
@@ -36,10 +75,10 @@ export function useTurer(
 
   const [totalCount, setTotalCount] = useState<number | null>(null);
 
-  const [loadTurer, { data, loading, error }] = useLazyQuery(GET_TURER, {
+  const [loadTurer, { data, loading, error }] = useLazyQuery<GetTurerData, GetTurerVars>(GET_TURER, {
     fetchPolicy: "cache-and-network",
   });
-  const [loadCount, { data: countData, loading: loadingCount }] = useLazyQuery(
+  const [loadCount, { data: countData, loading: loadingCount }] = useLazyQuery<GetTurerCountData, GetTurerCountVars>(
     GET_TURER_COUNT,
     { fetchPolicy: "cache-first" }
   );
@@ -69,7 +108,6 @@ export function useTurer(
         vanskelighet: applied.vanskelighet,
       },
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, applied, PAGE_SIZE, loadTurer, loadCount]);
 
   useEffect(() => {
@@ -107,28 +145,43 @@ export function useTurer(
   }, [countData]);
 
   // shape turer -> TripCard props
-  const trips: Trip[] = useMemo(
-    () =>
-      (data?.turer ?? []).map((t: any) => ({
-        id: Number(t.id),
-        navn: t.navn,
-        turtype: (t.turtype ?? "ANNET").toString().toLowerCase(),
-        info: {
-          lengde: t.lengdeKm != null ? `${t.lengdeKm} km` : "–",
-          tid: t.tid != null ? t.tid : "–",
-          høydemeter: t.hoydemeter != null ? `${t.hoydemeter} hm` : "–",
-        },
-        vanskelighetsgrad: mapVanske(t.vanskelighetsgrad),
-        bilder: {
-          galleri: t.bilderGalleri ?? "",
-          sti: t.bilderSti ?? "",
-        },
-        isFavourite: Boolean(t.isFavourite),
-        lat: t.lat ?? "",
-        lon: t.lon ?? "",
-      })),
-    [data]
-  );
+  const trips: Trip[] = useMemo(() => {
+  const list = data?.turer ?? [];
+  return list.map((t): Trip => {
+    // bilder (flat eller nested)
+    const galleri = t.bilderGalleri ?? t.bilder?.galleri ?? "";
+    const sti = t.bilderSti ?? t.bilder?.sti ?? "";
+
+    // info (flat lengdeKm/hoydemeter eller nested info.*)
+    const lengde =
+      t.lengdeKm != null
+        ? `${t.lengdeKm} km`
+        : t.info?.lengde != null
+        ? `${t.info.lengde} km`
+        : "–";
+
+    const tid = t.tid ?? t.info?.tid ?? "–";
+
+    const hoyde =
+      t.hoydemeter != null
+        ? `${t.hoydemeter} hm`
+        : t.info?.høydemeter != null
+        ? `${t.info.høydemeter} hm`
+        : "–";
+
+    return {
+      id: Number(t.id),
+      navn: t.navn,
+      turtype: (t.turtype ?? "ANNET").toString().toLowerCase(),
+      info: { lengde, tid, høydemeter: hoyde },
+      vanskelighetsgrad: mapVanske(t.vanskelighetsgrad ??undefined),
+      bilder: { galleri, sti },
+      isFavourite: Boolean(t.isFavourite),
+      lat: t.lat ?? "",
+      lon: t.lon ?? "",
+    };
+  });
+}, [data]);
 
   // utregn totalPages
   const totalPages =

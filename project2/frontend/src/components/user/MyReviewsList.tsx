@@ -1,7 +1,7 @@
 import "../../styles/UserPage.css";
 import { NavLink } from "react-router-dom";
 
-type Review = {
+export type Review = {
   id: string | number;
   rating: number;
   createdAt: string;

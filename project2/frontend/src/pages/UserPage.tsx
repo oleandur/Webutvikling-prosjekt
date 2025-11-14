@@ -1,5 +1,5 @@
 // pages/UserPage.tsx  (container)
-import { useLazyQuery } from "@apollo/client";
+import { ApolloError, useLazyQuery } from "@apollo/client";
 import { Link, useNavigate } from "react-router-dom";
 import NavBar from "../components/common/NavBar";
 import Footer from "../components/common/Footer";
@@ -7,7 +7,11 @@ import { useMe } from "../hooks/useMe";
 import { useLogout } from "../hooks/useLogout";
 import { MY_REVIEWS } from "../graphql/user";
 import { UserProfileCard } from "../components/user/UserProfileCard";
-import { MyReviewsList } from "../components/user/MyReviewsList";
+import { MyReviewsList, type Review } from "../components/user/MyReviewsList";
+
+
+type MyReviewsData = { myReviews: Review[] };
+type MyReviewsVars = { first: number; offset: number };
 
 export default function UserPage() {
   const navigate = useNavigate();
@@ -17,10 +21,11 @@ export default function UserPage() {
   const [
     loadReviews,
     { data: revData, loading: loadingReviews, called, error: reviewsError },
-  ] = useLazyQuery(MY_REVIEWS, {
+  ] = useLazyQuery<MyReviewsData, MyReviewsVars>(MY_REVIEWS, {
     variables: { first: 20, offset: 0 },
     fetchPolicy: "cache-and-network",
   });
+
 
   if (loading) {
     return (
@@ -72,8 +77,8 @@ export default function UserPage() {
             {called && (
               <MyReviewsList
                 loading={loadingReviews}
-                error={reviewsError as any}
-                reviews={(revData?.myReviews ?? []) as any}
+                error={reviewsError as ApolloError | undefined}
+                reviews={(revData?.myReviews ?? [])}
               />
             )}
           </>
