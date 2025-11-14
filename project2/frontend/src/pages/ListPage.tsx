@@ -2,7 +2,7 @@ import "../styles/global.css";
 import "../styles/HomePage.css";
 
 import { useEffect, useMemo } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import NavBar from "../components/common/NavBar";
 import TripCard from "../components/trips/TripCard";
 import Pagination from "../components/common/Pagination";
@@ -18,6 +18,7 @@ import SkeletonCard from "../components/ui/SkeletonCard";
 
 export default function ListPage() {
   const filters = useFilterState("turfinder:filters");
+  const [searchParams, setSearchParams] = useSearchParams();
   const pageSize = useResponsivePageSize();
 
   const {
@@ -79,6 +80,18 @@ export default function ListPage() {
       sort: filters.sort,
     });
   }, [location.search]);
+
+  useEffect(() => {
+    const reset = searchParams.get("resetFilters");
+    if (reset === "1") {
+      // 1) nullstill filter-state
+      filters.clearFilters();
+
+      // 2) fjern resetFlags fra URL (så vi ikke resetter hver render)
+      searchParams.delete("resetFilters");
+      setSearchParams(searchParams, { replace: true });
+    }
+  }, [searchParams, setSearchParams, filters]);
 
   return (
     <>

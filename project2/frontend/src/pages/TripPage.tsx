@@ -93,7 +93,7 @@ export default function TripPage() {
             <nav aria-label="Sekundær navigasjon" className="bunnnav">
               <ul className="knapperad">
                 <li><button type="button" className="knapp" onClick={() => navigate(-1)} aria-label="Gå tilbake">← Tilbake</button></li>
-                <li><Link to="/liste" className="knapp sekundar">Flere turer</Link></li>
+                <li><Link to="/liste?resetFilters=1" className="knapp sekundar">Flere turer</Link></li>
               </ul>
             </nav>
             <ReviewsSection turId={trip.id} />
