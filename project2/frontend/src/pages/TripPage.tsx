@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import "../styles/global.css";
 import "../styles/TripPage.css";
@@ -17,6 +17,7 @@ export default function TripPage() {
   const navigate = useNavigate();
 
   const { trip, loading, error } = useTur(id);
+  const [showModel, setShowModel] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -93,36 +94,56 @@ export default function TripPage() {
             <nav aria-label="Sekundær navigasjon" className="bunnnav">
               <ul className="knapperad">
                 <li><button type="button" className="knapp" onClick={() => navigate(-1)} aria-label="Gå tilbake">← Tilbake</button></li>
-                <li><Link to="/liste" className="knapp sekundar">Flere turer</Link></li>
+                <li><Link to="/liste?resetFilters=1" className="knapp sekundar">Flere turer</Link></li>
               </ul>
             </nav>
             <ReviewsSection turId={trip.id} />
+
+            {navn === "Galdhøpiggen" && (
+              <>
+                <button 
+                  type="button" 
+                  className="knapp" 
+                  onClick={() => setShowModel(!showModel)} 
+                  aria-label="Vis 3D-modell"
+                >
+                  {showModel ? "Skjul 3D-modell" : "Vis 3D-modell (Svekker bærekraften til siden)"}
+                </button>
+
+                {showModel && (
+                  <iframe
+                    title="Galdhøpiggen 3D terrain"
+                    width="100%"
+                    height="480"
+                    src="https://sketchfab.com/models/1806902a9d9240e19eab9641c8e37d01/embed?autospin=0.3&autostart=1"
+                  ></iframe>
+                )}
+              </>
+            )}
           </section>
-        
 
-  {/* HØYRE KOLONNE (sticky): Facts + Kart */}
-  <aside className="hoyre-kolonne" aria-label="Sidepanel">
-    <Facts
-      typeLabel={activityLabel(turtype)}
-      typeIcon={activityIcon(turtype)}
-      vanskelighet={vanskelighetEtikett}
-      lengde={lengde}
-      tid={tid}
-      hoydemeter={høydemeter}
-      lokasjon={capitalize(lokasjon ?? "")}
-    />
+          {/* HØYRE KOLONNE (sticky): Facts + Kart */}
+          <aside className="hoyre-kolonne" aria-label="Sidepanel">
+            <Facts
+              typeLabel={activityLabel(turtype)}
+              typeIcon={activityIcon(turtype)}
+              vanskelighet={vanskelighetEtikett}
+              lengde={lengde}
+              tid={tid}
+              hoydemeter={høydemeter}
+              lokasjon={capitalize(lokasjon ?? "")}
+            />
 
-    <aside className="fakta-panel" aria-labelledby="kart-tittel">
-      <h2 id="kart-tittel">Kart</h2>
-      <Map
-      lat={lat}
-      lon={lon} 
-      areaPadding={0.2} height={280} 
-      />
-    </aside>
-  </aside>
-  
-</article>
+            <aside className="fakta-panel" aria-labelledby="kart-tittel">
+              <h2 id="kart-tittel">Kart</h2>
+              <Map
+                lat={lat}
+                lon={lon} 
+                areaPadding={0.2} height={280} 
+              />
+            </aside>
+          </aside>
+        </article>
 
       </main>
       <Footer />

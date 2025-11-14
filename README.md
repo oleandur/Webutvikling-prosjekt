@@ -1,6 +1,8 @@
 # Ut på tur! - Prosjekt 2, gruppe 27
 
-Ut på tur! er en applikasjon som skal hjelpe deg med å finne interessante turer. Ved bruk av denne applikasjonen skal du ha mulighet til å se turforslag, filtrere på ulike kriterier, søke på turer, klikke deg inn og se mer detaljer om turene og kunne lagre en liste med turer man ønsker å gå. 
+Ut på tur! er en applikasjon som skal hjelpe deg med å finne interessante turer. Ved bruk av denne applikasjonen skal du ha mulighet til å se turforslag, filtrere på ulike kriterier, søke på turer, klikke deg inn og se mer detaljer om turene og kunne lagre en liste med turer som favoritter. 
+
+PS. Easter egg dersom man prøver å åpne sider som ikke eksisterer (f.eks: [project2/finnesikke](http://it2810-27.idi.ntnu.no/project2/finnesikke))
 
 ## Innhold:
 - [Kjøring av applikasjonen](#kjøring-av-applikasjonen)
@@ -17,31 +19,36 @@ Ut på tur! er en applikasjon som skal hjelpe deg med å finne interessante ture
 
 Hvis du ønsker å kjøre applikasjonen lokalt og ikke i VM kan du følge disse stegene. 
 
-clone repoet lokalt
+1. clone repoet lokalt
 
-I forntend hvis det ikke er en allerede må du lage en .env fil innholdet skal være dette (frontend/.env):
+2. I forntend hvis det ikke er en allerede må du lage en .env fil innholdet skal være dette (frontend/.env):
 ```env
 VITE_GRAPHQL_URL=http://localhost:3001/graphql
 ```
-Lag en .env direkte i backend som har dette innholdet (backend/.env):
+3. Lag en .env direkte i backend som har dette innholdet (backend/.env):
 ```env
 PORT=3001
 DATABASE_URL=postgresql://appuser:passord@it2810-27.idi.ntnu.no:5432/turdb
 CORS-ORIGIN=http://localhost:5173
-NODE_ENV=development`
+NODE_ENV=development
 ```
-videre følger du disse stegene i en terminal
+4. videre følger du disse stegene i en terminal
 
+```env
     cd project2
     cd frontend
     npm install
     npm run dev
+```
 
-i en ny terminal kjører du disse stegene
+5. i en ny terminal kjører du disse stegene
 
+```env
+    cd project2
     cd backend
     npm install
     npm run dev
+```
 
 Merk: Backend må ha tilgang til databasen på VM, og derfor må du være koblet til NTNUs nettverk eller bruke VPN.
 
@@ -50,80 +57,92 @@ Merk: Backend må ha tilgang til databasen på VM, og derfor må du være koblet
 >lenke til VM: http://it2810-27.idi.ntnu.no/project2/
 
 ## Utvikling
-I denne innleveringen har vi laget en ny forside, og satt den gamle forsiden opp som en egen tur-side. Vi har implementert brukere og innlogging, som gjør at innloggede brukere kan favorisere turer og skrive anmeldelser. I tillegg har vi modulalisert deler av koden for å forbedre gjenbrukbarhet og vedlikeholdbarhet.
+I arbeidet mot denne innleveringen har vi hatt mye fokus på modualisering av hele koden. Dette har vi gjort for å forbedre gjenbrukbarhet og vedlikeholdbarhet. Vi har også jobbet mye med diverse tester. Både på backend og frontend. 
 
-Videre har gruppen laget en footer som brukeren kan navigere gjennom nettsiden med. Vi har også implementert paginering slik at brukeren kan se alle tilgjengelige turer, og ikke bare de 20 første. Vi har laget en "Om"-side, samt en favorittside for innloggede brukere, hvor de kan se sine favoritter. Om-siden viser viktig informasjon om prosjektet.
+Videre har gruppen implementert darkmode og satt dette til default for nye brukere. Dette for å forbedre bærekraft aspektet. Vi har også implementert paginering slik at brukeren kan se alle tilgjengelige turer, og ikke bare de 20 første. Nettsiden er også vesentlig mer responsiv enn tidligere. Nå blir header og footer om til menyer dersom skjermen blir liten nok. 
 
-Av mindre endringer har vi gjort justeringer på filtrering og søk ved å fjerne noen filtreringsmuligheter. Vi har også forbedret CSS-designet for å gi siden et enda bedre visuelt uttrykk.
+Av mindre endringer har vi gjort justeringer på filtrering og søk ved å fjerne noen filtreringsmuligheter. Vi har også forbedret CSS-designet for å gi siden et enda bedre visuelt uttrykk. Vi har også fikset opp i diverse "bugs". Alt fra at noen tur-elementer var større enn andre, til at lenkene i footeren sendte deg til feil side. 
 
 ## Fremtidig utvikling
 
-Til neste innlevering ønsker gruppen å jobbe videre med dynamisk filtrering, som kan redusere sjansen for “døde søk”.
-Jobbe videre med tilgjengelighet og bærekraftighet på nettsiden.
-Tester kommer til å bli implementert slik at vi vet at både komponenter og applikasjonen i sin heltet virker som den skal.
+Tester kommer til å jobbes videre med for å få enda bedre testdekningsgrad.
+
+CSS filene kommer til å bli ryddet opp i.
 
 ## Prosjektstruktur:
 
 Vi benyttet en struktur som gir oversikt og gjør navigasjon i prosjektet enkelt. Ved hjelp av mapper og undermapper er det enkelt å forstå hvor de ulike filene er plassert.
 
-```
-backend/
-    src/
-        db.ts
-        index.ts
-        resolvers.ts
-        schema.ts
-frontend/
-    src/
-        components/
-            ActivitiesSection.tsx
-            FavouriteButton.tsx
-            Filters.tsx
-            Footer.tsx
-            NavBar.tsx
-            Pagination.tsx
-            ReviewsSection.tsx
-            TripCard.tsx
-        data/
-            datamock.json  -> Kun for å illustrere
-            mock.tsx       -> Kun for å illustrere
-        graphql/
-            auth.ts
-            favourite.ts
-            queries.ts
-            reviews.ts
-            user.ts
-        hooks/
-            useFilterState.ts
-            useTurer.ts
-        lib/
-            apolloClients.ts
-            favourites.ts
-        pages/
-            AboutPage.tsx
-            AuthPage.tsx
-            ErrorPage.tsx
-            FavouritePage.tsx
-            HomePage.tsx
-            ListPage.tsx
-            TripPage.tsx
-            UserPage.tsx
-        styles/
-            AboutPage.css
-            ActivitiesSection.css
-            AuthPage.css
-            Footer.css
-            global.css
-            HomePage.css
-            Navbar.css
-            Pagination.css
-            TripCard.css
-            TripPage.css
-            UserPage.css
-        utils/
-            turUtils.ts
-```
+- Klikk på "Detaljer" for å se mappestrukturen.
 
+<details>
+
+    ├── backend
+    │   ├── src
+    │   │   ├── __tests__
+    │   │   ├── api
+    │   │   ├── common
+    │   │   └── modules
+    ├── frontend
+    │   ├── README.md
+    │   ├── index.html
+    │   ├── public
+    │   │   ├── UtPaTu.svg
+    │   ├── src
+    │   │   ├── App.css
+    │   │   ├── App.tsx
+    │   │   ├── __tests__
+    │   │   │   ├── components
+    │   │   │   ├── hooks
+    │   │   ├── assets
+    │   │   │   └── react.svg
+    │   │   ├── components
+    │   │   │   ├── ... (component folders)
+    │   │   ├── data
+    │   │   │   ├── datamock.json   -> KUN for å illustrere
+    │   │   │   └── mock.tsx        -> KUN for å illustrere
+    │   │   ├── graphql
+    │   │   │   ├── auth.ts
+    │   │   │   ├── favourite.ts
+    │   │   │   ├── queries.ts
+    │   │   │   ├── reviews.ts
+    │   │   │   └── user.ts
+    │   │   ├── hooks
+    │   │   ├── index.css
+    │   │   ├── lib
+    │   │   │   ├── apolloClient.ts
+    │   │   │   ├── favourites.ts
+    │   │   │   └── scrollToTop.ts
+    │   │   ├── main.tsx
+    │   │   ├── pages
+    │   │   │   ├── AboutPage.tsx
+    │   │   │   ├── AuthPage.tsx
+    │   │   │   ├── ErrorPage.tsx
+    │   │   │   ├── FavouritePage.tsx
+    │   │   │   ├── HomePage.tsx
+    │   │   │   ├── ListPage.tsx
+    │   │   │   ├── TripPage.tsx
+    │   │   │   └── UserPage.tsx
+    │   │   ├── setupTests.ts
+    │   │   ├── styles
+    │   │   │   ├── AboutPage.css
+    │   │   │   ├── ActivitiesSection.css
+    │   │   │   ├── AuthPage.css
+    │   │   │   ├── Footer.css
+    │   │   │   ├── HomePage.css
+    │   │   │   ├── NavBar.css
+    │   │   │   ├── Pagination.css
+    │   │   │   ├── TripCard.css
+    │   │   │   ├── TripPage.css
+    │   │   │   ├── UserPage.css
+    │   │   │   └── global.css
+    │   │   ├── testServer.ts
+    │   │   └── utils
+    │   │       └── turUtils.ts
+    │   └── vite.config.ts
+    ├── package-lock.json
+    └── package.json
+</details>
 
 ## Backend
 
@@ -144,16 +163,18 @@ Her er hvilke data som blir lagt inn pr. element enn så lenge
       "sti": "#Hvor bildet er lagret",
       "galleri": "#URL lenke"
     }
+    "lat": "#Latitude",
+    "lon": "#Longitude"
   }
 ```
 
-## oppsett av database
+## Oppsett av database
 
 I databasen har vi disse tabeller
-- Favoritter
-- Tur
-- TurReview
-- bruker
+- favourites
+- tur
+- tur_review
+- users
 
 ## Arbeidsflyt:
 
@@ -169,7 +190,8 @@ I dette prosjektet har vi brukt generativ KI, i form av CHATGPT, som et støttev
 - **Oppsett og installasjon**: Veiledning i oppstart og få hjelp til prosjektstruktur (Vite, React, TypeScript).  
 - **Kodeforslag:** Foreslag til boilerplate og eksempelkomponenter, som vi tilpasset og videreutviklet selv (komponenter).  
 - **Feilsøking:** Forklaringer på feilmeldinger og tips til hvordan vi kunne løse dem.
-- **modularisering:** Forklaringer og støtte for hvordan best modularisere store filer til mindre mer håndterbare filer.  
+- **Modularisering:** Forklaringer og støtte for hvordan best modularisere store filer til mindre mer håndterbare filer.  
+- **Sparringspartner:** Ved større problemer og implementering av funksjonaliteter vi ikke har vært borte i før. Bla. Easter egg på 404 siden.
 
 All bruk av KI er manuelt gjennomgått, tilpasset og kvalitetssikret av oss før det ble tatt inn i prosjektet. Dette sikret at vi forstod hva som ble gjort, og at løsningen var korrekt, tilgjengelig og i tråd med kravene til prosjektet. 
 
