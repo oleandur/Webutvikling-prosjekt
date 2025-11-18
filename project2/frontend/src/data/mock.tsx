@@ -2214,7 +2214,7 @@ export default [
       høydemeter: "800 Høydemeter",
       tid: "5 timer",
     },
-    vanskelighetsgrad: "vanskelig",
+    vanskelighetsgrad: "middels",
     bilder: {
       sti: "/bilder/sett116/smatindan.png",
       galleri:
