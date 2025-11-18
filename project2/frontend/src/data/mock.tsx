@@ -2128,4 +2128,251 @@ export default [
     lat: "61.441822",
     lon: "7.802316",
   },
+  {
+    id: 113,
+    navn: "Nøkksætra",
+    lokasjon: "Lofoten",
+    turtype: "ski",
+    info: {
+      lengde: "4 km",
+      høydemeter: "300 Høydemeter",
+      tid: "2 timer",
+    },
+    vanskelighetsgrad: "lett",
+    bilder: {
+      sti: "/bilder/sett115/nokksatra.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Panorama_of_Svolv%C3%A6r_-_2013.08_-_panoramio.jpg/960px-Panorama_of_Svolv%C3%A6r_-_2013.08_-_panoramio.webp",
+    },
+    lat: "68.1547",
+    lon: "14.3013",
+  },
+  {
+    id: 114,
+    navn: "Store Kvittind",
+    lokasjon: "Lofoten",
+    turtype: "ski",
+    info: {
+      lengde: "3 km",
+      høydemeter: "700 Høydemeter",
+      tid: "3 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett115/store_kvittind.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Reine%2C_Lofoten%2C_Norway.jpg/960px-Reine%2C_Lofoten%2C_Norway.webp",
+    },
+    lat: "68.3012",
+    lon: "14.6371",
+  },
+  {
+    id: 115,
+    navn: "Pilan",
+    lokasjon: "Lofoten",
+    turtype: "ski",
+    info: {
+      lengde: "4 km",
+      høydemeter: "700 Høydemeter",
+      tid: "3 timer",
+    },
+    vanskelighetsgrad: "lett",
+    bilder: {
+      sti: "/bilder/sett115/pilan.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Mountains_to_the_south_from_Grunnf%C3%B8rfjorden%2C_Austv%C3%A5g%C3%B8ya%2C_Lofoten%2C_Norway%2C_2015_April.jpg/960px-Mountains_to_the_south_from_Grunnf%C3%B8rfjorden%2C_Austv%C3%A5g%C3%B8ya%2C_Lofoten%2C_Norway%2C_2015_April.webp",
+    },
+    lat: "68.3687",
+    lon: "14.6652",
+  },
+  {
+    id: 116,
+    navn: "Gjerdtindan",
+    lokasjon: "Lofoten",
+    turtype: "ski",
+    info: {
+      lengde: "6 km",
+      høydemeter: "800 Høydemeter",
+      tid: "4 timer",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett116/gjerdtindan.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Tind_and_%C3%85_i_Lofoten_villages_and_Mannen_and_Gjerdtindan_mountains%2C_Moskenes%2C_Nordland%2C_Norway%2C_2017_April.jpg/960px-Tind_and_%C3%85_i_Lofoten_villages_and_Mannen_and_Gjerdtindan_mountains%2C_Moskenes%2C_Nordland%2C_Norway%2C_2017_April.webp",
+    },
+    lat: "67.8826",
+    lon: "12.8766",
+  },
+  {
+    id: 117,
+    navn: "Småtindan",
+    lokasjon: "Lofoten",
+    turtype: "fot",
+    info: {
+      lengde: "12 km",
+      høydemeter: "800 Høydemeter",
+      tid: "5 timer",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett116/smatindan.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/View_from_Sokumfjellet_towards_Sm%C3%A5tindan_and_Memaurtinden.jpg/960px-View_from_Sokumfjellet_towards_Sm%C3%A5tindan_and_Memaurtinden.webp",
+    },
+    lat: "68.2235",
+    lon: "14.3005",
+  },
+  {
+    id: 118,
+    navn: "Småtindan",
+    lokasjon: "Lofoten",
+    turtype: "ski",
+    info: {
+      lengde: "7,2 km",
+      høydemeter: "500 Høydemeter",
+      tid: "4 timer",
+    },
+    vanskelighetsgrad: "lett",
+    bilder: {
+      sti: "/bilder/sett116/ryten.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Hiking_Trail_to_Ryten%2C_Lofoten%2C_Norway.jpg/960px-Hiking_Trail_to_Ryten%2C_Lofoten%2C_Norway.webp",
+    },
+    lat: "68.0875",
+    lon: "13.0928",
+  },
+  {
+    id: 119,
+    navn: "Kleppstadheia",
+    lokasjon: "Lofoten",
+    turtype: "fot",
+    info: {
+      lengde: "5,0 km",
+      høydemeter: "500 Høydemeter",
+      tid: "3 timer",
+    },
+    vanskelighetsgrad: "lett",
+    bilder: {
+      sti: "/bilder/sett116/kleppstadheia.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Gims%C3%B8ystraumen.jpg/960px-Gims%C3%B8ystraumen.webp",
+    },
+    lat: "68.2683",
+    lon: "14.3119",
+  },
+  {
+    id: 120,
+    navn: "Dagstur over Småtindan",
+    lokasjon: "Lofoten",
+    turtype: "fot",
+    info: {
+      lengde: "9,3 km",
+      høydemeter: "700 Høydemeter",
+      tid: "5 timer",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett116/dagstur_over_smatindan.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Gims%C3%B8ystraumen.jpg/960px-Gims%C3%B8ystraumen.webp",
+    },
+    lat: "68.2234",
+    lon: "14.3002",
+  },
+  {
+    id: 121,
+    navn: "Topptur Rensfjellet fra Brøttem",
+    lokasjon: "Trondheim",
+    turtype: "ski",
+    info: {
+      lengde: "20,0 km",
+      høydemeter: "900 Høydemeter",
+      tid: "4 timer",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett116/topptur_rensfjellet_fra_brottem.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Storheia_in_Bymarka_in_Trondheim_Norway_with_skiers_on_the_top.jpg/960px-Storheia_in_Bymarka_in_Trondheim_Norway_with_skiers_on_the_top.webp",
+    },
+    lat: "63.1421",
+    lon: "10.7221",
+  },
+  {
+    id: 122,
+    navn: "Dagstur fra Snarbyeidet til Tromsdalen",
+    lokasjon: "Tromsø",
+    turtype: "ski",
+    info: {
+      lengde: "30,0 km",
+      høydemeter: "700 Høydemeter",
+      tid: "8 timer",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett116/dagstur_fra_snarbyeidet_til_tromsdalen.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Tromsdalen_afternoon_sun.jpg/960px-Tromsdalen_afternoon_sun.webp",
+    },
+    lat: "69.6413",
+    lon: "19.0118",
+  },
+  {
+    id: 123,
+    navn: "Rundtur på toppen av Tromsøya",
+    lokasjon: "Tromsø",
+    turtype: "fot",
+    info: {
+      lengde: "6,0 km",
+      høydemeter: "100 Høydemeter",
+      tid: "2 timer",
+    },
+    vanskelighetsgrad: "lett",
+    bilder: {
+      sti: "/bilder/sett116/rundtur_pa_toppen_av_tromsoya.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Troms%C3%B8ya_-_Romssasuolu_Shore_-_Troms%C3%B8%2C_Norway_2023-07-07_%2801%29.jpg/960px-Troms%C3%B8ya_-_Romssasuolu_Shore_-_Troms%C3%B8%2C_Norway_2023-07-07_%2801%29.webp",
+    },
+    lat: "69.6481",
+    lon: "18.9247",
+  },
+  {
+    id: 124,
+    navn: "Bodøsjøen og Bodøelv",
+    lokasjon: "Bodø",
+    turtype: "fot",
+    info: {
+      lengde: "12,0 km",
+      høydemeter: "100 Høydemeter",
+      tid: "4 timer",
+    },
+    vanskelighetsgrad: "middels",
+    bilder: {
+      sti: "/bilder/sett116/bodosjoen_og_bodoelv.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Saltfjorden_seen_from_Bod%C3%B8sj%C3%B8en.jpg/960px-Saltfjorden_seen_from_Bod%C3%B8sj%C3%B8en.webp",
+    },
+    lat: "67.2881",
+    lon: "14.4558",
+  },
+  {
+    id: 125,
+    navn: "Skitur over Beiarfjellet",
+    lokasjon: "Bodø",
+    turtype: "ski",
+    info: {
+      lengde: "28,0 km",
+      høydemeter: "600 Høydemeter",
+      tid: "8 timer",
+    },
+    vanskelighetsgrad: "vanskelig",
+    bilder: {
+      sti: "/bilder/sett116/ski_tur_over_beiarfjellet.png",
+      galleri:
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Saltfjellet_og_L%C3%B8nsdalen.jpg/960px-Saltfjellet_og_L%C3%B8nsdalen.webp",
+    },
+    lat: "66.7977",
+    lon: "15.2372",
+  },
 ];
