@@ -1,4 +1,4 @@
-// pages/UserPage.tsx  (container)
+import { useState } from "react";
 import { ApolloError, useLazyQuery } from "@apollo/client";
 import { Link, useNavigate } from "react-router-dom";
 import NavBar from "../components/common/NavBar";
@@ -17,15 +17,24 @@ export default function UserPage() {
   const navigate = useNavigate();
   const { me, loading, error } = useMe();
   const { logout, loading: loggingOut } = useLogout();
+  const [showingReviews, setShowingReviews] = useState(false)
 
   const [
     loadReviews,
-    { data: revData, loading: loadingReviews, called, error: reviewsError },
+    { data: revData, loading: loadingReviews, error: reviewsError },
   ] = useLazyQuery<MyReviewsData, MyReviewsVars>(MY_REVIEWS, {
     variables: { first: 20, offset: 0 },
     fetchPolicy: "cache-and-network",
   });
 
+  const handleToggleReviews = () => {
+    // Når vi skal VISE omtaler, trigger vi spørringen
+    if (!showingReviews) {
+      loadReviews();
+    }
+    // Toggle vis/skjul
+    setShowingReviews((prev) => !prev);
+  };
 
   if (loading) {
     return (
@@ -68,13 +77,13 @@ export default function UserPage() {
             <UserProfileCard
               name={me.displayName ?? me.email}
               email={me.email}
-              onShowReviews={() => loadReviews()}
-              showingReviews={called}
+              onShowReviews={handleToggleReviews}
+              showingReviews={showingReviews}
               onBack={() => navigate(-1)}
               onLogout={() => logout()}
               loggingOut={loggingOut}
             />
-            {called && (
+            {showingReviews && (
               <MyReviewsList
                 loading={loadingReviews}
                 error={reviewsError as ApolloError | undefined}

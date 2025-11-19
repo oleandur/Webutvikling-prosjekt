@@ -4,6 +4,7 @@ import { buildLoaders } from "../../common/dataloaders.js";
 
 type ReviewParent = {
   userId: string;
+  turId: number;
 };
 
 type GraphQLContext = {
@@ -16,6 +17,9 @@ export const resolvers = {
   Review: {
     user: (parent: ReviewParent, _: unknown, ctx: GraphQLContext) =>
       ctx.loaders.userById.load(parent.userId),
+
+    tur: (parent: ReviewParent, _: unknown, ctx: GraphQLContext) =>
+      ctx.loaders.turById.load(parent.turId),
   },
 
   Query: {

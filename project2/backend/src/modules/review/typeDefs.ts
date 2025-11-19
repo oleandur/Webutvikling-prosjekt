@@ -4,6 +4,7 @@ export const typeDefs = gql`
   type Review {
     id: ID!
     turId: Int!
+    tur: Tur!
     user: User!
     melding: String
     rating: Int!

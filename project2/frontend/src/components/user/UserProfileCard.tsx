@@ -41,7 +41,7 @@ export function UserProfileCard({
             onClick={onShowReviews}
             aria-pressed={showingReviews}
           >
-            Vis mine omtaler
+            {showingReviews ? "Skjul mine omtaler" : "Vis mine omtaler" }
           </button>
         </li>
         <li>

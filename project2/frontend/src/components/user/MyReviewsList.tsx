@@ -7,6 +7,7 @@ export type Review = {
   createdAt: string;
   melding?: string;
   turId: string | number;
+  tur: {id: string | number, navn: string};
 };
 type Props = {
   loading: boolean;
@@ -26,6 +27,8 @@ export function MyReviewsList({ loading, error, reviews }: Props) {
         {reviews.map((r) => (
           <li key={r.id} className="review_card">
             <header className="review_cardHeader">
+              <span className="review_tur_navn">{r.tur.navn}</span>
+            </header>
               <span
                 className="review_stars"
                 aria-label={`Rating ${r.rating} av 5`}
@@ -33,7 +36,13 @@ export function MyReviewsList({ loading, error, reviews }: Props) {
                 {"★".repeat(r.rating)}
                 {"☆".repeat(5 - r.rating)}
               </span>
-              <small className="review_date">
+              {r.melding && <p className="review_text">{r.melding}</p>}
+            <footer className="review_footer">
+              <NavLink className="knapp sekundar" to={`/tur/${r.turId}`}>
+                Åpne tur
+              </NavLink>
+            </footer>
+            <small className="review_date">
                 <time dateTime={r.createdAt}>
                   {new Date(r.createdAt).toLocaleString("nb-NO", {
                     dateStyle: "medium",
@@ -41,13 +50,6 @@ export function MyReviewsList({ loading, error, reviews }: Props) {
                   })}
                 </time>
               </small>
-            </header>
-            {r.melding && <p className="review_text">{r.melding}</p>}
-            <footer className="review_footer">
-              <NavLink className="knapp sekundar" to={`/tur/${r.turId}`}>
-                Åpne tur
-              </NavLink>
-            </footer>
           </li>
         ))}
       </ul>
