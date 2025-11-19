@@ -8,6 +8,11 @@ export type UserRow = {
   createdAt: string;
 };
 
+export type TurRow = {
+  id: number;
+  navn: string;
+};
+
 type DbUserRow = {
   id: string;
   email: string;
@@ -62,6 +67,16 @@ export function buildLoaders(pool: Pool, userId?: string) {
     );
   });
 
+  const turById = new DataLoader<number, TurRow | null>(async (turIds) => {
+    const { rows } = await pool.query(
+      `SELECT id, navn
+       FROM public.tur         -- <== bytt til riktig tabellnavn om nødvendig
+       WHERE id = ANY($1::int[])`,
+      [turIds]
+    );
+    return orderResults(turIds, rows, (r) => r.id);
+  });
+
   // Svar: true/false for om hver turId er favoritt for gjeldende bruker
   const favouriteByTurId = new DataLoader<number, boolean>(async (turIds) => {
     if (!userId) return turIds.map(() => false);
@@ -96,6 +111,7 @@ export function buildLoaders(pool: Pool, userId?: string) {
 
   return {
     userById,
+    turById,
     favouriteByTurId,
     ratingSummaryByTurId,
   };
