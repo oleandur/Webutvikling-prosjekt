@@ -1,11 +1,13 @@
 import "../styles/global.css";
 import "../styles/HomePage.css";
 import "../styles/ActivitiesSection.css";
+import "../styles/MountainRules.css";
 
 import NavBar from "../components/common/NavBar";
 import ActivitiesSection from "../components/common/ActivitiesSection";
 import Footer from "../components/common/Footer";
 import SearchBar from "../components/common/SearchBar";
+import MountainRules from "../components/common/MountainRules";
 import { createSearchParams, useNavigate } from "react-router-dom";
 import { useSiteStats } from "../hooks/useSiteStats";
 
@@ -51,6 +53,9 @@ export default function HomePage() {
               });
             }}
           />
+        </section>
+        <section className="mountain-rules section">
+          <MountainRules/>
         </section>
 
         <section

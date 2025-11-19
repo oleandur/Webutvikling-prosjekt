@@ -7,6 +7,11 @@ export const MY_REVIEWS = gql`
       rating
       melding
       createdAt
+      tur {
+        id
+        navn
+      }
     }
+    myReviewsTotal
   }
 `;

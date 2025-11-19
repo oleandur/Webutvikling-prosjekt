@@ -72,3 +72,8 @@ export async function turRating(ctx: Ctx, turId: number) {
   const { count, average } = await repo.ratingSummary(ctx.pool, turId);
   return { turId, count, average };
 }
+
+export async function myReviewsTotal(ctx: Ctx) {
+  const userId = requireAuth(ctx.userId);
+  return repo.countByUser(ctx.pool, userId);
+}

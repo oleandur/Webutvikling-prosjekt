@@ -211,7 +211,7 @@ export default function Filters({
               </li>
               <li>
                 <SelectFilter
-                  className="chip"
+                  className="chip chip--sort"
                   ariaLabel={
                     canSort
                       ? "Sorter resultatene"

@@ -45,12 +45,10 @@ export default function ListPage() {
   const navigate = useNavigate();
 
   function handleClear() {
-    // 1) Fjern q fra URL (slik at samme søkeord kan trigges igjen)
     navigate({ pathname: location.pathname, search: "" }, { replace: true });
 
-    // 2) Reset state
-    const reset = clearFilters(); // nuller type/vanskelighet/sort og q i din hook
-    filters.setQ(""); // sørg for at input er tom med en gang
+    const reset = clearFilters(); 
+    filters.setQ(""); 
     setPage(1);
     setApplied(reset);
   }
@@ -62,16 +60,12 @@ export default function ListPage() {
     if (error) return "Kunne ikke laste turer.";
     return `Viser ${trips.length} turer`;
   }, [loading, error, trips.length]);
-
-  // Reager på ?q= i URL og synk både visning og "applied" søk
   
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const qFromUrl = (params.get("q") ?? "").trim();
 
-    // 1) Oppdater input/filters (visning)
     setQ(qFromUrl);
-    // 2) Apply søket
     setPage(1);
     setApplied({
       q: qFromUrl,
@@ -82,10 +76,8 @@ export default function ListPage() {
   useEffect(() => {
     const reset = searchParams.get("resetFilters");
     if (reset === "1") {
-      // 1) nullstill filter-state
       filters.clearFilters();
 
-      // 2) fjern resetFlags fra URL (så vi ikke resetter hver render)
       searchParams.delete("resetFilters");
       setSearchParams(searchParams, { replace: true });
     }
@@ -95,13 +87,6 @@ export default function ListPage() {
   return (
     <>
       <NavBar />
-
-      <header className="container">
-       {/*  <h1 className="section__title" style={{ marginTop: "1rem" }}>
-          Turer
-        </h1>
-        <p className="subtitle">Søk og filtrer blant alle våre turer!</p> */}
-      </header>
 
       <main id="main" className="container">
         <Filters
@@ -144,7 +129,6 @@ export default function ListPage() {
                   hasActiveFilters={hasActiveFilters}
                   onClearAll={handleClear}
                   onClearSearch={() => {
-                    // Fjern kun søket (ikke andre filtre)
                     navigate(
                       { pathname: location.pathname, search: "" },
                       { replace: true }

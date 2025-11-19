@@ -14,7 +14,6 @@ export default function AboutPage() {
           className="about-article container"
         >
           <header>
-            <h1 id="about-heading">Om nettsiden</h1>
             <p className="subtitle">
               En fullstack-applikasjon for å utforske turer i Norge.
             </p>

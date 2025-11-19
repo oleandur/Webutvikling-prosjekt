@@ -25,6 +25,14 @@ export function activityIcon(t: string): string {
       return "🎿";
     case "sykkel":
       return "🚴";
+    case "brevandring":
+      return "🧊";
+    case "lett":
+      return "🟢";
+    case "middels":
+      return "🟡";
+    case "vanskelig":
+      return "🔴";
     default:
       return "🧭";
   }
