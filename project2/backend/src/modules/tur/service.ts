@@ -87,7 +87,7 @@ export async function upsertTur(
     lengdeKm: args.lengdeKm ?? null,
     hoydemeter: args.hoydemeter ?? null,
     tid: args.tid ?? null,
-    vanskeDb: toDbVanske[args.vanskelighetsgrad] ?? "moderat",
+    vanskeDb: toDbVanske[args.vanskelighetsgrad] ?? "middels",
     bilderSti: args.bilderSti ?? null,
     bilderGalleri: args.bilderGalleri ?? null,
     lat: args.lat ?? null,

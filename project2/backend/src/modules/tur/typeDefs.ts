@@ -11,7 +11,7 @@ export const typeDefs = gql`
   }
   enum Vanskelighet {
     LETT
-    MODERAT
+    MIDDELS
     VANSKELIG
   }
   enum TurSort {
