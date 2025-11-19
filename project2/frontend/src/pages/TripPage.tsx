@@ -11,6 +11,7 @@ import ReviewsSection from "../components/reviews/ReviewsSection";
 import ErrorBoundary from "../components/ui/ErrorBoundary";
 import Map from "../components/trips/Map";
 import Facts from "../components/trips/Facts";
+import FavouriteButton from "../components/trips/FavouriteButton";
 
 export default function TripPage() {
   const { id } = useParams();
@@ -140,8 +141,31 @@ export default function TripPage() {
                     Flere turer
                   </Link>
                 </li>
+                <li>
+                  <FavouriteButton trip={trip} />
+                </li>
               </ul>
             </nav>
+          </section>
+
+          {/* HØYRE KOLONNE (sticky): Facts + Kart */}
+          <aside className="hoyre-kolonne" aria-label="Sidepanel">
+            <Facts
+              typeLabel={activityLabel(turtype)}
+              typeIcon={activityIcon(turtype)}
+              vanskelighet={vanskelighetEtikett}
+              lengde={lengde}
+              tid={tid}
+              hoydemeter={høydemeter}
+              lokasjon={capitalize(lokasjon ?? "")}
+            />
+
+            <aside className="fakta-panel" aria-labelledby="kart-tittel">
+              <h2 id="kart-tittel">Kart</h2>
+              <Map lat={lat} lon={lon} areaPadding={0.2} height={280} />
+            </aside>
+          </aside>
+          <section className="omtaler-seksjon" aria-label="Omtaler">
             <ReviewsSection turId={trip.id} />
 
             {navn === "Galdhøpiggen" && (
@@ -168,24 +192,6 @@ export default function TripPage() {
               </>
             )}
           </section>
-
-          {/* HØYRE KOLONNE (sticky): Facts + Kart */}
-          <aside className="hoyre-kolonne" aria-label="Sidepanel">
-            <Facts
-              typeLabel={activityLabel(turtype)}
-              typeIcon={activityIcon(turtype)}
-              vanskelighet={vanskelighetEtikett}
-              lengde={lengde}
-              tid={tid}
-              hoydemeter={høydemeter}
-              lokasjon={capitalize(lokasjon ?? "")}
-            />
-
-            <aside className="fakta-panel" aria-labelledby="kart-tittel">
-              <h2 id="kart-tittel">Kart</h2>
-              <Map lat={lat} lon={lon} areaPadding={0.2} height={280} />
-            </aside>
-          </aside>
         </article>
       </main>
       <Footer />

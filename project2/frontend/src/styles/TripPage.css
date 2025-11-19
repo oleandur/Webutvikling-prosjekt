@@ -28,10 +28,41 @@
   grid-template-columns: 1fr;
   align-items: start;
   margin-block: 1rem 2rem;
+
+  /* grid-template-columns: 1fr; */
+  grid-template-areas:
+    "main"
+    "side"
+    "reviews";
 }
 
-.hovedinnhold > h2 {
-  margin-block: 0 0.5rem;
+.hovedinnhold {
+  grid-area: main;
+}
+
+.hoyre-kolonne {
+  grid-area: side;
+}
+
+.omtaler-seksjon {
+  grid-area: reviews;
+}
+
+@media (min-width: 960px) {
+  .innholdsgrid {
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    grid-template-areas: 
+      "main side"
+      "reviews side";
+  }
+
+  .fakta-panel {
+    position: sticky;
+  }
+}
+
+.bunnnav .knapperad > li:last-child {
+  margin-left: auto;
 }
 
 /* Fakta-panel (sticky på desktop) */
@@ -42,16 +73,6 @@
   padding: 1.25rem 1.25rem 1rem;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
   position: relative;
-}
-@media (min-width: 960px) {
-  .innholdsgrid {
-    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
-  }
-  .fakta-panel {
-    position: sticky;
-    top: 1.25rem; /* under header */
-    top: calc(var(--nb-height, 64px) + 12px) /* under navbar + litt luft */;
-  }
 }
 
 /* Fakta-liste (dt/dd par i to kolonner) */
