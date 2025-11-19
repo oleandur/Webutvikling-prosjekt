@@ -12,5 +12,6 @@ export const MY_REVIEWS = gql`
         navn
       }
     }
+    myReviewsTotal
   }
 `;

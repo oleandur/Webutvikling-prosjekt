@@ -22,6 +22,7 @@ export const typeDefs = gql`
     reviewsByTur(turId: Int!, first: Int = 20, offset: Int = 0): [Review!]!
     turRating(turId: Int!): TurRatingSummary!
     myReviews(first: Int = 20, offset: Int = 0): [Review!]!
+    myReviewsTotal: Int!
   }
 
   extend type Mutation {

@@ -6,26 +6,41 @@ import Footer from "../components/common/Footer";
 import { useMe } from "../hooks/useMe";
 import { useLogout } from "../hooks/useLogout";
 import { MY_REVIEWS } from "../graphql/user";
+import Pagination from "../components/common/Pagination";
 import { UserProfileCard } from "../components/user/UserProfileCard";
 import { MyReviewsList, type Review } from "../components/user/MyReviewsList";
 
+const PAGE_SIZE = 20;
 
-type MyReviewsData = { myReviews: Review[] };
+type MyReviewsData = {
+  myReviews: Review[];
+  myReviewsTotal: number;
+};
 type MyReviewsVars = { first: number; offset: number };
 
 export default function UserPage() {
   const navigate = useNavigate();
   const { me, loading, error } = useMe();
   const { logout, loading: loggingOut } = useLogout();
-  const [showingReviews, setShowingReviews] = useState(false)
+  const [showingReviews, setShowingReviews] = useState(false);
+  const [page, setPage] = useState(1);
 
   const [
     loadReviews,
     { data: revData, loading: loadingReviews, error: reviewsError },
   ] = useLazyQuery<MyReviewsData, MyReviewsVars>(MY_REVIEWS, {
-    variables: { first: 20, offset: 0 },
+    variables: { first: PAGE_SIZE, offset: 0 },
     fetchPolicy: "cache-and-network",
   });
+
+  const fetchPage = (pageNumber: number) => {
+    const offset = (pageNumber - 1) * PAGE_SIZE;
+    loadReviews({ variables: { first: PAGE_SIZE, offset } });
+  };
+
+  const totalPages = revData
+    ? Math.ceil(revData.myReviewsTotal / PAGE_SIZE)
+    : null;
 
   const handleToggleReviews = () => {
     // Når vi skal VISE omtaler, trigger vi spørringen
@@ -33,7 +48,9 @@ export default function UserPage() {
       loadReviews();
     }
     // Toggle vis/skjul
+    setPage(1);
     setShowingReviews((prev) => !prev);
+    fetchPage(1);
   };
 
   if (loading) {
@@ -84,11 +101,45 @@ export default function UserPage() {
               loggingOut={loggingOut}
             />
             {showingReviews && (
-              <MyReviewsList
-                loading={loadingReviews}
-                error={reviewsError as ApolloError | undefined}
-                reviews={(revData?.myReviews ?? [])}
-              />
+              <>
+                <MyReviewsList
+                  loading={loadingReviews}
+                  error={reviewsError as ApolloError | undefined}
+                  reviews={revData?.myReviews ?? []}
+                />
+                {totalPages !== null && totalPages > 1 && (
+                  <Pagination
+                    currentPage={page}
+                    totalPages={totalPages} // vi kjenner ikke totalen ennå
+                    isLoading={loadingReviews}
+                    onFirst={() => {
+                      if (page === 1) return;
+                      setPage(1);
+                      fetchPage(1);
+                    }}
+                    onPrev={() => {
+                      if (page <= 1) return;
+                      const prev = page - 1;
+                      setPage(prev);
+                      fetchPage(prev);
+                    }}
+                    onNext={() => {
+                      // Gå videre så lenge vi faktisk fikk noe data
+                      const currentLength = revData?.myReviews?.length ?? 0;
+                      if (currentLength < PAGE_SIZE) return;
+                      const next = page + 1;
+                      setPage(next);
+                      fetchPage(next);
+                    }}
+                    onLast={() => {
+                      // Uten totalPages lar vi "Siste" oppføre seg som "Neste"
+                      if (!totalPages || page === totalPages) return; // ingenting å gjøre
+                      setPage(totalPages);
+                      fetchPage(totalPages);
+                    }}
+                  />
+                )}
+              </>
             )}
           </>
         )}
