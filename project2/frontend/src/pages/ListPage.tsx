@@ -126,7 +126,6 @@ export default function ListPage() {
                   hasActiveFilters={hasActiveFilters}
                   onClearAll={handleClear}
                   onClearSearch={() => {
-                    // Fjern kun søket (ikke andre filtre)
                     navigate(
                       { pathname: location.pathname, search: "" },
                       { replace: true }

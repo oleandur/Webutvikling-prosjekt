@@ -2101,4 +2101,19 @@ export default [
     lat: "60.79158",
     lon: "11.07626",
 },
+{
+    id: 141,
+    navn: "Oslo – Smiugardsbygde",
+    lokasjon: "Valdres",
+    turtype: "sykkel",
+    info: {
+      lengde: "203,5 km",
+      høydemeter: "2400 høydemeter",
+      tid: "1 dag",
+    },
+    vanskelighetsgrad: "vanskelig",
+    galleri: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/FV204_Nord-Etnedal_kirke_II.jpg/960px-FV204_Nord-Etnedal_kirke_II.webp",
+    lat: "61.0623",
+    lon: "9.9481",
+},
 ];

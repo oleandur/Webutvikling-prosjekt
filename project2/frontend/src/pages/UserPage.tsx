@@ -1,4 +1,3 @@
-// pages/UserPage.tsx  (container)
 import { ApolloError, useLazyQuery } from "@apollo/client";
 import { Link, useNavigate } from "react-router-dom";
 import NavBar from "../components/common/NavBar";

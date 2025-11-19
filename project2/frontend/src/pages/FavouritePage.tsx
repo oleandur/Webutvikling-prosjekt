@@ -1,4 +1,3 @@
-// pages/FavouritePage.tsx  (oppdatert til hook + presentere)
 import { useMemo } from "react";
 import "../styles/global.css";
 import NavBar from "../components/common/NavBar";
