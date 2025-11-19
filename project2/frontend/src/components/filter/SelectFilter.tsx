@@ -34,7 +34,7 @@ export default function SelectFilter({
         label: `${base.charAt(0)}${base.slice(1).toLowerCase()} ↓`,
       },
     ]) ?? [];
-
+  
   return (
     <select
       className={className}
@@ -42,33 +42,33 @@ export default function SelectFilter({
       value={value ?? ""}
       onChange={(e) => onChange(e.target.value || undefined)}
     >
+      
+       {!sortBase ? (
+    <>
       {/* Tomt valg */}
       <option value="">
-        {sortBase
-          ? "Sorter etter:"
-          : options.length > 3
-            ? "Turtype"
-            : "Vanskelighetsgrad"}
+        {options.length > 3 ? "Turtype" : "Vanskelighetsgrad"}
       </option>
 
       {/* Vanlige alternativer */}
-      {options &&
-        options.map((opt, i) => (
-          <option
-            key={opt}
-            value={opt}
-            aria-label={optionAriaLabels?.[i] ?? opt}
-          >
-            {optionAriaLabels?.[i] ?? opt}
-          </option>
-        ))}
-
-      {/* Sorteringsalternativer */}
-      {sortOptions.map((sortOpt) => (
-        <option key={sortOpt.value} value={sortOpt.value}>
-          {sortOpt.label}
+      {options.map((opt, i) => (
+        <option
+          key={opt}
+          value={opt}
+          aria-label={optionAriaLabels?.[i] ?? opt}
+        >
+          {optionAriaLabels?.[i] ?? opt}
         </option>
       ))}
-    </select>
-  );
+    </>
+  ) : (
+    // Sorteringsalternativer
+    sortOptions.map((sortOpt) => (
+      <option key={sortOpt.value} value={sortOpt.value}>
+        {sortOpt.label}
+      </option>
+    ))
+  )}
+</select>
+);
 }
