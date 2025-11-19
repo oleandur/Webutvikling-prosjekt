@@ -145,7 +145,3 @@ body.dark-mode .review_card {
 body.dark-mode .review_stars {
   color: gold;
 }
-
-body.dark-mode .review_tur_navn {
-  color: #ffd7c2; /* velg den fargen du vil ha i dark mode */
-}
