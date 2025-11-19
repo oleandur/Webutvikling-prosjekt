@@ -256,6 +256,19 @@ select.chip:focus-visible {
   outline-offset: 2px;
 }
 
+.chip--sort option {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Liberation Mono",
+    "Courier New",
+    monospace;
+  white-space:pre;
+}
+
 .clear {
   margin: 0.75rem 0;
   text-align: center;
