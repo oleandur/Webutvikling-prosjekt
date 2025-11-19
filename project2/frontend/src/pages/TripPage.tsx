@@ -11,6 +11,7 @@ import ReviewsSection from "../components/reviews/ReviewsSection";
 import ErrorBoundary from "../components/ui/ErrorBoundary";
 import Map from "../components/trips/Map";
 import Facts from "../components/trips/Facts";
+import FavouriteButton from "../components/trips/FavouriteButton";
 
 export default function TripPage() {
   const { id } = useParams();
@@ -140,9 +141,14 @@ export default function TripPage() {
                     Flere turer
                   </Link>
                 </li>
+                <li>
+                  <FavouriteButton trip={trip} />
+                </li>
               </ul>
             </nav>
+            <section className="end">
             <ReviewsSection turId={trip.id} />
+            </section>
 
             {navn === "Galdhøpiggen" && (
               <>

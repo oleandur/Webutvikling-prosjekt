@@ -30,6 +30,10 @@
   margin-block: 1rem 2rem;
 }
 
+.bunnnav .knapperad > li:last-child {
+  margin-left: auto;
+}
+
 .hovedinnhold > h2 {
   margin-block: 0 0.5rem;
 }
