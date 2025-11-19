@@ -100,6 +100,7 @@
 .review_stars {
   color: gold;
   letter-spacing: 0.04em;
+  margin: 0;
 }
 .review_date {
   color: #777;
@@ -116,6 +117,10 @@
 .review_footer {
   display: flex;
   justify-content: flex-end;
+}
+
+.review_tur_navn{
+  color: #9a4221;
 }
 
 .user_actionsRight {
