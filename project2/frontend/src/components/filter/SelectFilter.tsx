@@ -22,18 +22,41 @@ export default function SelectFilter({
   optionAriaLabels,
   sortBase,
 }: SelectProps) {
-  // Hvis sortering, generer ASC/DESC
-  const sortOptions =
-    sortBase?.flatMap((base) => [
-      {
-        value: `${base}_ASC`,
-        label: `${base.charAt(0)}${base.slice(1).toLowerCase()} ↑`,
-      },
-      {
-        value: `${base}_DESC`,
-        label: `${base.charAt(0)}${base.slice(1).toLowerCase()} ↓`,
-      },
-    ]) ?? [];
+  // Hvis sortering, generer ASC/DESC med padding
+  const sortOptions: { value: string; label: string }[] =
+    sortBase && sortBase.length > 0
+      ? (() => {
+          // Pene labels: NAVN -> Navn, LENGDE -> Lengde osv.
+          const niceLabels = sortBase.map((base) => {
+            const nice = base.charAt(0) + base.slice(1).toLowerCase();
+            return nice;
+          });
+
+          // Lengste tekstlengde
+          const maxLen = Math.max(...niceLabels.map((s) => s.length));
+
+          // NBSP = non-breaking space → blir ikke "kollapset" til én space
+          const nbsp = "\u00A0";
+          const pad = (s: string) => s.padEnd(maxLen + 1, nbsp);
+
+          return sortBase.flatMap((base, i) => {
+            const padded = pad(niceLabels[i]);
+
+            return [
+              {
+                value: `${base}_ASC`,
+                label: `${padded}↑`,
+              },
+              {
+                value: `${base}_DESC`,
+                label: `${padded}↓`,
+              },
+            ];
+          });
+        })()
+      : [];
+
+  const isSortSelect = sortOptions.length > 0;
 
   return (
     <select
@@ -44,15 +67,15 @@ export default function SelectFilter({
     >
       {/* Tomt valg */}
       <option value="">
-        {sortBase
+        {isSortSelect
           ? "Sorter etter:"
           : options.length > 3
             ? "Turtype"
             : "Vanskelighetsgrad"}
       </option>
 
-      {/* Vanlige alternativer */}
-      {options &&
+      {/* Vanlige alternativer – brukes bare når dette IKKE er sorterings-select */}
+      {!isSortSelect &&
         options.map((opt, i) => (
           <option
             key={opt}

@@ -73,7 +73,7 @@ export default function Filters({
             </li>
             <li>
               <SelectFilter
-                className="chip"
+                className="chip chip--sort"
                 ariaLabel="Sorter etter"
                 value={sort}
                 onChange={(val) => setSort(val as TurSort)}
