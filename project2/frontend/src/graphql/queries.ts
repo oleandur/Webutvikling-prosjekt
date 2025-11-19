@@ -81,3 +81,12 @@ export const GET_SITE_STATS = gql`
     }
   }
 `;
+
+
+export const GET_ALL_LOCATIONS = gql`
+  query GetAllLocations {
+    turer {        # ev. trips / allTrips / etc.
+      lokasjon     # tilpass feltnavn
+    }
+  }
+`;

@@ -96,10 +96,10 @@ export default function ListPage() {
       <NavBar />
 
       <header className="container">
-        <h1 className="section__title" style={{ marginTop: "1rem" }}>
+       {/*  <h1 className="section__title" style={{ marginTop: "1rem" }}>
           Turer
         </h1>
-        <p className="subtitle">Søk og filtrer blant alle våre turer!</p>
+        <p className="subtitle">Søk og filtrer blant alle våre turer!</p> */}
       </header>
 
       <main id="main" className="container">
@@ -108,6 +108,7 @@ export default function ListPage() {
           resultsText={resultsText}
           onFilterSubmit={submitFilters}
           onClear={handleClear}
+          suggestionBaseTrips={trips}
         />
 
         {error ? (
