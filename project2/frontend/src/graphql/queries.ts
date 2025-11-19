@@ -1,7 +1,10 @@
 import { gql } from "@apollo/client";
 
-export const GET_TURER = gql`
-  query GetTurer(
+// ... behold eksisterende GET_TURER, GET_TUR, GET_TURER_COUNT, GET_SITE_STATS, GET_ALL_LOCATIONS
+
+// 1) Kombinert liste + count for useTurer
+export const GET_TURER_WITH_COUNT = gql`
+  query GetTurerWithCount(
     $sok: String
     $type: TurType
     $vanskelighet: Vanskelighet
@@ -33,8 +36,51 @@ export const GET_TURER = gql`
       lat
       lon
     }
+
+    turerCount(
+      sok: $sok
+      type: $type
+      vanskelighet: $vanskelighet
+      lokasjon: $lokasjon
+    )
   }
 `;
+
+// 2) Kombinert facet-query for Filters (type + vanskelighet)
+export const GET_TURER_FACETS = gql`
+  query GetTurerFacets(
+    $sok: String
+    $type: TurType
+    $vanskelighet: Vanskelighet
+  ) {
+    typeFacet: turer(
+      sok: $sok
+      vanskelighet: $vanskelighet
+      first: 500
+      offset: 0
+      sort: NAVN_ASC
+    ) {
+      id
+      turtype
+      vanskelighetsgrad
+      lokasjon
+    }
+
+    vanskeFacet: turer(
+      sok: $sok
+      type: $type
+      first: 500
+      offset: 0
+      sort: NAVN_ASC
+    ) {
+      id
+      turtype
+      vanskelighetsgrad
+      lokasjon
+    }
+  }
+`;
+
 
 export const GET_TUR = gql`
   query GetTur($id: ID!) {
@@ -56,21 +102,6 @@ export const GET_TUR = gql`
   }
 `;
 
-export const GET_TURER_COUNT = gql`
-  query GetTurerCount(
-    $sok: String
-    $type: TurType
-    $vanskelighet: Vanskelighet
-    $lokasjon: String
-  ) {
-    turerCount(
-      sok: $sok
-      type: $type
-      vanskelighet: $vanskelighet
-      lokasjon: $lokasjon
-    )
-  }
-`;
 
 export const GET_SITE_STATS = gql`
   query SiteStats {
@@ -78,15 +109,6 @@ export const GET_SITE_STATS = gql`
       turer
       brukere
       kilometer
-    }
-  }
-`;
-
-
-export const GET_ALL_LOCATIONS = gql`
-  query GetAllLocations {
-    turer {        # ev. trips / allTrips / etc.
-      lokasjon     # tilpass feltnavn
     }
   }
 `;

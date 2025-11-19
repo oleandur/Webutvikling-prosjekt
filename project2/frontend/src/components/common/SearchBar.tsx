@@ -1,3 +1,4 @@
+// components/common/SearchBar.tsx
 import "../../styles/global.css";
 import "../../styles/HomePage.css";
 import { createSearchParams, useNavigate } from "react-router-dom";
@@ -5,13 +6,12 @@ import {
   useEffect,
   useRef,
   useState,
+  useMemo,
   type FormEvent,
   type ChangeEvent,
   type FocusEvent,
 } from "react";
-import { useLazyQuery } from "@apollo/client";
-import { GET_TURER } from "../../graphql/queries";
-import type { TurType, Vanskelighet } from "../../hooks/useTurer";
+import { type TurType, type Vanskelighet } from "../../hooks/useTurer";
 
 type Props = {
   id?: string;
@@ -22,21 +22,16 @@ type Props = {
   className?: string;
   value?: string;
 
-  // Slås på når minst ett filter (turtype/vanskelighetsgrad) er satt
+  // brukes fortsatt til å bygge URL, men ikke til kall
   filterType?: TurType;
   filterVanskelighet?: Vanskelighet;
-};
 
-type TurWithLocation = {
-  lokasjon?: string | null;
-};
-
-type GetTurerData = {
-  turer: TurWithLocation[];
+  // ferdigberegnede forslag (fra Filters / ListPage)
+  suggestions?: string[];
+  loadingSuggestions?: boolean;
 };
 
 const MIN_CHARS_FOR_SUGGESTIONS = 2;
-const DEBOUNCE_MS = 300;
 
 export default function SearchBar({
   id = "q",
@@ -48,130 +43,73 @@ export default function SearchBar({
   value,
   filterType,
   filterVanskelighet,
+  suggestions = [],
+  loadingSuggestions = false,
 }: Props) {
   const navigate = useNavigate();
 
   const [inputValue, setInputValue] = useState(value ?? "");
   const [showDropdown, setShowDropdown] = useState(false);
-  const [suggestions, setSuggestions] = useState<string[]>([]);
-  const [hasRequestedSuggestions, setHasRequestedSuggestions] = useState(false);
+  const [hasRequestedSuggestions, setHasRequestedSuggestions] =
+    useState(false);
 
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const suppressNextSuggestionsRef = useRef(false);
-  const [fetchTurer, { data, loading }] = useLazyQuery<GetTurerData>(
-    GET_TURER,
-    {
-      fetchPolicy: "cache-first",
-    }
-  );
 
-  // Hold input i sync med prop (f.eks. q fra URL)
+  // Hold input i sync med prop `value` (fra filter-state)
   useEffect(() => {
     setInputValue(value ?? "");
   }, [value]);
 
-  // Når vi får turer tilbake → unike lokasjoner
-  useEffect(() => {
-    if (!data || !data.turer) {
-      setSuggestions([]);
-      return;
-    }
+  const trimmed = inputValue.trim();
+  const query = trimmed.toLowerCase();
 
-    const uniqueLocations = Array.from(
-      new Set(
-        data.turer
-          .map((t) => t.lokasjon)
-          .filter(
-            (loc): loc is string =>
-              typeof loc === "string" && loc.trim().length > 0
-          )
-      )
+  // 🔍 Filtrer forslag lokalt – ingen setState her → ingen render-løkke
+  const filteredSuggestions = useMemo(() => {
+    if (query.length < MIN_CHARS_FOR_SUGGESTIONS) return [];
+    return suggestions.filter((loc) =>
+      loc.toLowerCase().includes(query)
     );
-
-    setSuggestions(uniqueLocations);
-  }, [data]);
-
-  // Debounce for å hente forslag basert på input + filtre
-  useEffect(() => {
-    
-
-    const query = inputValue.trim();
-    if (query.length < MIN_CHARS_FOR_SUGGESTIONS) {
-      setShowDropdown(false);
-      setHasRequestedSuggestions(false);
-      setSuggestions([]);
-      return;
-    }
-
-    const handle = setTimeout(() => {
-    if (suppressNextSuggestionsRef.current) {
-      suppressNextSuggestionsRef.current = false;
-    return;
-    }
-    if (!inputRef.current || document.activeElement !== inputRef.current) {
-     return;
-    }
-
-      fetchTurer({
-        variables: {
-          sok: query,
-          type: filterType ?? null,
-          vanskelighet: filterVanskelighet ?? null,
-          lokasjon: null,
-          first: 50,
-          offset: 0,
-          sort: null,
-        },
-      });
-
-      setShowDropdown(true);
-      setHasRequestedSuggestions(true);
-    }, DEBOUNCE_MS);
-
-    return () => clearTimeout(handle);
-  }, [
-    inputValue,
-    filterType,
-    filterVanskelighet,
-    fetchTurer,
-  ]);
+  }, [query, suggestions]);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const q = inputValue.trim();
+    const q = trimmed;
+
     setShowDropdown(false);
+
+    if (inputRef.current) {
+      inputRef.current.blur();
+    }
+
     navigate({
       pathname: to,
       search: q ? `?${createSearchParams({ [param]: q })}` : "",
     });
-
-    setShowDropdown(false);
   }
 
   function handleChange(e: ChangeEvent<HTMLInputElement>) {
     setInputValue(e.target.value);
+
+    const next = e.target.value.trim();
+    if (next.length >= MIN_CHARS_FOR_SUGGESTIONS && !hasRequestedSuggestions) {
+      setHasRequestedSuggestions(true);
+    }
   }
 
   function handleFocus(_e: FocusEvent<HTMLInputElement>) {
-    if (!filterType && !filterVanskelighet) return;
-
-    const query = inputValue.trim();
-    if (query.length < MIN_CHARS_FOR_SUGGESTIONS) return;
-
-    // Vi har allerede hentet tidligere → bare åpne igjen
-    if (hasRequestedSuggestions) {
+    if (trimmed.length >= MIN_CHARS_FOR_SUGGESTIONS) {
       setShowDropdown(true);
+      if (!hasRequestedSuggestions) {
+        setHasRequestedSuggestions(true);
+      }
     }
   }
 
   function handleSuggestionClick(location: string) {
-
-    suppressNextSuggestionsRef.current = true;
     setInputValue(location);
     setShowDropdown(false);
 
-    // Ta vekk fokus, så onFocus ikke trigges midt i navigasjonen
     if (inputRef.current) {
       inputRef.current.blur();
     }
@@ -181,6 +119,7 @@ export default function SearchBar({
       search: `?${createSearchParams({ [param]: location })}`,
     });
   }
+
   function handleClickOutside(event: MouseEvent) {
     if (
       wrapperRef.current &&
@@ -193,12 +132,18 @@ export default function SearchBar({
     }
   }
 
+  // Kun for å lukke dropdown når man klikker utenfor – trygt, ingen loop
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);
-  return () => {
-    document.removeEventListener("mousedown", handleClickOutside);
-  };
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
+
+  const shouldShowDropdown =
+    showDropdown &&
+    trimmed.length >= MIN_CHARS_FOR_SUGGESTIONS &&
+    (loadingSuggestions || filteredSuggestions.length > 0 || hasRequestedSuggestions);
 
   return (
     <div className="searchbar-wrapper" ref={wrapperRef}>
@@ -251,33 +196,31 @@ export default function SearchBar({
         </button>
       </form>
 
-      
-        {showDropdown &&
-        inputValue.trim().length >= MIN_CHARS_FOR_SUGGESTIONS && (
-          <div className="search-suggestions">
-            {loading ? (
-              <div className="search-suggestions-empty">Laster forslag…</div>
-            ) : (showDropdown && suggestions.length > 0 )? (
-              <ul role="listbox">
-                {suggestions.map((loc) => (
-                  <li key={loc}>
-                    <button
-                      type="button"
-                      className="search-suggestion-item"
-                      onClick={() => handleSuggestionClick(loc)}
-                    >
-                      {loc}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : (showDropdown && hasRequestedSuggestions) ? (
-              <div className="search-suggestions-empty">
-                Ingen forslag tilgjengelig
-              </div>
-            ) : null}
-          </div>
-        )}
+      {shouldShowDropdown && (
+        <div className="search-suggestions">
+          {loadingSuggestions ? (
+            <div className="search-suggestions-empty">Laster forslag…</div>
+          ) : filteredSuggestions.length > 0 ? (
+            <ul role="listbox">
+              {filteredSuggestions.map((loc) => (
+                <li key={loc}>
+                  <button
+                    type="button"
+                    className="search-suggestion-item"
+                    onClick={() => handleSuggestionClick(loc)}
+                  >
+                    {loc}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : hasRequestedSuggestions ? (
+            <div className="search-suggestions-empty">
+              Ingen forslag tilgjengelig
+            </div>
+          ) : null}
+        </div>
+      )}
     </div>
   );
 }

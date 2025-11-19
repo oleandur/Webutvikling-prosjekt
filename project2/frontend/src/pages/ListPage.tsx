@@ -91,6 +91,7 @@ export default function ListPage() {
     }
   }, [searchParams, setSearchParams, filters]);
 
+  const canSort = trips.length > 1;
   return (
     <>
       <NavBar />
@@ -109,6 +110,7 @@ export default function ListPage() {
           onFilterSubmit={submitFilters}
           onClear={handleClear}
           suggestionBaseTrips={trips}
+          canSort={canSort} 
         />
 
         {error ? (

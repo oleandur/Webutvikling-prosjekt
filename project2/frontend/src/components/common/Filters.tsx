@@ -1,6 +1,7 @@
+// components/common/Filters.tsx
 import "../../styles/global.css";
 import "../../styles/HomePage.css";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useMemo, useState } from "react";
 import {
   type TurType,
   type Vanskelighet,
@@ -9,13 +10,34 @@ import {
 import { useFilterState } from "../../hooks/useFilterState";
 import SearchBar from "./SearchBar";
 import SelectFilter from "../filter/SelectFilter";
+import {
+  ALL_TYPES,
+  ALL_VANSKE,
+  getTripType,
+  getTripVanske,
+} from "../../utils/turUtils";
+import { GET_TURER_FACETS } from "../../graphql/queries";
+import { useQuery } from "@apollo/client";
+
+type FacetTrip = {
+  id: string | number;
+  turtype?: string | null;
+  vanskelighetsgrad?: string | null;
+  lokasjon?: string | null;
+};
+
+type FacetData = {
+  typeFacet: FacetTrip[] | null;
+  vanskeFacet: FacetTrip[] | null;
+};
 
 type FiltersProps = {
   filters: ReturnType<typeof useFilterState>;
   resultsText: string;
   onFilterSubmit: (e: FormEvent) => void;
   onClear: () => void;
-  suggestionBaseTrips: Array<{lokasjon?: string | null}>;
+  suggestionBaseTrips: Array<{ lokasjon?: string | null }>;
+  canSort: boolean;
 };
 
 export default function Filters({
@@ -24,21 +46,94 @@ export default function Filters({
   resultsText,
   onFilterSubmit,
   onClear,
+  canSort,
 }: FiltersProps) {
   const { q, type, setType, vanskelighet, setVanskelighet, sort, setSort } =
-  filters;
-
-  /* const hasSuggestionFilters = (type && type !== "Turtype") || (vanskelighet && vanskelighet !== "Vanskelighetsgrad"); */
+    filters;
 
   const [showFilters, setShowFilters] = useState(false);
 
   const hasActiveFilters =
     type !== undefined || vanskelighet !== undefined || sort !== undefined;
+  const searchTerm = q ?? "";
+  const hasSearchQuery = searchTerm.trim().length > 0;
+
+  // ÉN facet-query med aliaser
+  const { data: facetData, loading: loadingFacets } = useQuery<FacetData>(
+    GET_TURER_FACETS,
+    {
+      variables: {
+        sok: searchTerm || undefined,
+        type,
+        vanskelighet,
+      },
+      fetchPolicy: "cache-and-network",
+    }
+  );
+
+  const typeFacetTrips = facetData?.typeFacet ?? null;
+  const vanskeFacetTrips = facetData?.vanskeFacet ?? null;
+
+  // Lokasjonsforslag basert på suggestionBaseTrips (fra ListPage)
+  const locationSuggestions = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const t of suggestionBaseTrips) {
+      if (!t.lokasjon || typeof t.lokasjon !== "string") continue;
+      const raw = t.lokasjon.trim();
+      if (!raw) continue;
+      const key = raw.toLowerCase();
+      if (!map.has(key)) {
+        const pretty = raw.charAt(0).toUpperCase() + raw.slice(1);
+        map.set(key, pretty);
+      }
+    }
+    return Array.from(map.values());
+  }, [suggestionBaseTrips]);
+
+  const { disabledTypes, disabledVanske } = useMemo(() => {
+    if (loadingFacets) {
+      return {
+        disabledTypes: [] as TurType[],
+        disabledVanske: [] as Vanskelighet[],
+      };
+    }
+
+    const noTypeTrips = !typeFacetTrips || typeFacetTrips.length === 0;
+    const noVanskeTrips = !vanskeFacetTrips || vanskeFacetTrips.length === 0;
+
+    if (hasSearchQuery && noTypeTrips && noVanskeTrips) {
+      return {
+        disabledTypes: [...ALL_TYPES],
+        disabledVanske: [...ALL_VANSKE],
+      };
+    }
+
+    const availableTypes = new Set<TurType>();
+    const availableVanske = new Set<Vanskelighet>();
+
+    if (typeFacetTrips) {
+      for (const trip of typeFacetTrips) {
+        const t = getTripType(trip);
+        if (t) availableTypes.add(t);
+      }
+    }
+
+    if (vanskeFacetTrips) {
+      for (const trip of vanskeFacetTrips) {
+        const v = getTripVanske(trip);
+        if (v) availableVanske.add(v);
+      }
+    }
+
+    return {
+      disabledTypes: ALL_TYPES.filter((t) => !availableTypes.has(t)),
+      disabledVanske: ALL_VANSKE.filter((v) => !availableVanske.has(v)),
+    };
+  }, [typeFacetTrips, vanskeFacetTrips, loadingFacets, hasSearchQuery]);
 
   return (
     <>
       <nav aria-label="Primær">
-        {/* Søket står øverst – standard flyt er "søk først" */}
         <SearchBar
           id="q"
           ariaLabel="Søk etter tur"
@@ -46,14 +141,15 @@ export default function Filters({
           to="/liste"
           param="q"
           value={q ?? ""}
-
           filterType={type}
           filterVanskelighet={vanskelighet}
+          suggestions={locationSuggestions}
+          loadingSuggestions={loadingFacets}
         />
       </nav>
 
       <section aria-labelledby="filters-title">
-        <div
+        <header
           style={{
             display: "flex",
             alignItems: "center",
@@ -72,18 +168,17 @@ export default function Filters({
 
           {hasActiveFilters && (
             <span className="filters-active-indicator">
-              Filtre aktiv:{" "}
-              {[type, vanskelighet, sort].filter(Boolean).length}
+              Filtre aktiv: {[type, vanskelighet, sort].filter(Boolean).length}
             </span>
           )}
-        </div>
+        </header>
 
         <h2 id="filters-title" className="sr-only">
           Tilpass søket for turforslag
         </h2>
 
         {showFilters && (
-          <form onSubmit={onFilterSubmit}>
+          <form onSubmit={onFilterSubmit} aria-label="Filter for turer">
             <menu className="filters" aria-label="Filtre">
               <li>
                 <SelectFilter
@@ -98,6 +193,7 @@ export default function Filters({
                     "Sykkeltur",
                     "Brevandring",
                   ]}
+                  disabledOptions={disabledTypes}
                 />
               </li>
               <li>
@@ -108,30 +204,38 @@ export default function Filters({
                   onChange={(val) =>
                     setVanskelighet(val as Vanskelighet | undefined)
                   }
-                  options={["LETT", "MODERAT", "VANSKELIG"]}
-                  optionAriaLabels={["Lett", "Moderat", "Vanskelig"]}
+                  options={["LETT", "MIDDELS", "VANSKELIG"]}
+                  optionAriaLabels={["Lett", "Middels", "Vanskelig"]}
+                  disabledOptions={disabledVanske}
                 />
               </li>
               <li>
                 <SelectFilter
                   className="chip"
-                  ariaLabel="Sorter etter"
+                  ariaLabel={
+                    canSort
+                      ? "Sorter resultatene"
+                      : "Sortering er deaktivert når det er færre enn to turer"
+                  }
                   value={sort}
                   onChange={(val) => setSort(val as TurSort)}
                   sortBase={["NAVN", "LENGDE", "HOYDE"]}
                   options={[]}
+                  disabled={!canSort}
                 />
               </li>
               <li>
-                <button type="button" className="chip clear-btn" onClick={onClear}>
-                ↺ Tilbakestill
-              </button>
+                <button
+                  type="button"
+                  className="chip clear-btn"
+                  onClick={onClear}
+                >
+                  ↺ Tilbakestill
+                </button>
               </li>
             </menu>
           </form>
         )}
-
-        
 
         <p className="results-info" role="status" aria-live="polite">
           {resultsText}
