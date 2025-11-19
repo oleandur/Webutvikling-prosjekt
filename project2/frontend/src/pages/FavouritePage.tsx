@@ -35,8 +35,6 @@ export default function FavouritePage() {
           className="page-header"
           style={{ marginTop: "1rem", marginBottom: "1rem" }}
         >
-          <h1 className="section__title">Favoritter</h1>
-          <p className="subtitle">Se dine tur favoritter!</p>
           <p className="results-info" role="status" aria-live="polite">
             {resultsText}
           </p>
