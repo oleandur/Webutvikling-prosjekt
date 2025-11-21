@@ -26,20 +26,24 @@ export default function Pagination({
     return null;
   }
 
+  const showFirstLast = totalPages !== null && totalPages > 2;
+
   return (
     <nav
       className="pagination"
       aria-label="Side-navigasjon for søkeresultater"
       aria-busy={isLoading || undefined}
     >
-      <button
-        className="page-btn first"
-        onClick={onFirst}
-        disabled={isLoading || atFirst}
-        aria-label="Første side"
-      >
-        «
-      </button>
+      {showFirstLast && (
+        <button
+          className="page-btn first"
+          onClick={onFirst}
+          disabled={isLoading || atFirst}
+          aria-label="Første side"
+        >
+          «
+        </button>
+      )}
       <button
         className="page-btn prev"
         onClick={onPrev}
@@ -63,14 +67,16 @@ export default function Pagination({
       >
         →
       </button>
-      <button
-        className="page-btn last"
-        onClick={onLast}
-        disabled={isLoading || atLast}
-        aria-label="Siste side"
-      >
-        »
-      </button>
+      {showFirstLast && (
+        <button
+          className="page-btn last"
+          onClick={onLast}
+          disabled={isLoading || atLast}
+          aria-label="Siste side"
+        >
+          »
+        </button>
+      )}
     </nav>
   );
 }
