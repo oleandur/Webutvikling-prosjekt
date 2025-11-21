@@ -34,7 +34,7 @@ export default function Pagination({
         disabled={isLoading || atFirst}
         aria-label="Første side"
       >
-        « Første
+        «
       </button>
       <button
         className="page-btn prev"
@@ -42,7 +42,7 @@ export default function Pagination({
         disabled={isLoading || atFirst}
         aria-label="Forrige side"
       >
-        ← Forrige
+        ←
       </button>
 
       <span className="page-status" aria-live="polite">
@@ -57,7 +57,7 @@ export default function Pagination({
         disabled={isLoading || atLast}
         aria-label="Neste side"
       >
-        Neste →
+        →
       </button>
       <button
         className="page-btn last"
@@ -65,7 +65,7 @@ export default function Pagination({
         disabled={isLoading || atLast}
         aria-label="Siste side"
       >
-        Siste »
+        »
       </button>
     </nav>
   );
