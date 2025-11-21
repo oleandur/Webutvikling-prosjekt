@@ -24,7 +24,6 @@ export default function TripPage() {
   const handleShowPopup = () => setShowPopup(prev => !prev);
 
   useEffect(() => {
-    // window.scrollTo(0, 0);
     document.title = trip
       ? `${trip.navn} – Turfinder`
       : "Tur ikke funnet – Turfinder";
