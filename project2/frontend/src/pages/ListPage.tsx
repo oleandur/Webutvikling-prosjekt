@@ -48,7 +48,7 @@ export default function ListPage() {
     navigate({ pathname: location.pathname, search: "" }, { replace: true });
 
     const reset = clearFilters(); 
-    filters.setQ(""); 
+    filters.setQ("");          
     setPage(1);
     setApplied(reset);
   }
@@ -60,7 +60,7 @@ export default function ListPage() {
     if (error) return "Kunne ikke laste turer.";
     return `Viser ${trips.length} turer`;
   }, [loading, error, trips.length]);
-  
+
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const qFromUrl = (params.get("q") ?? "").trim();
@@ -69,7 +69,9 @@ export default function ListPage() {
     setPage(1);
     setApplied({
       q: qFromUrl,
-      type, vanskelighet, sort, 
+      type,
+      vanskelighet,
+      sort,
     });
   }, [location.search, setQ, type, vanskelighet, sort, setPage, setApplied]);
 
@@ -94,8 +96,7 @@ export default function ListPage() {
           resultsText={resultsText}
           onFilterSubmit={submitFilters}
           onClear={handleClear}
-          suggestionBaseTrips={trips}
-          canSort={canSort} 
+          canSort={canSort}
         />
 
         {error ? (

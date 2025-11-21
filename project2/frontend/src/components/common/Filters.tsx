@@ -1,4 +1,3 @@
-// components/common/Filters.tsx
 import "../../styles/global.css";
 import "../../styles/HomePage.css";
 import { type FormEvent, useMemo, useState } from "react";
@@ -13,123 +12,71 @@ import SelectFilter from "../filter/SelectFilter";
 import {
   ALL_TYPES,
   ALL_VANSKE,
-  getTripType,
-  getTripVanske,
 } from "../../utils/turUtils";
-import { GET_TURER_FACETS } from "../../graphql/queries";
 import { useQuery } from "@apollo/client";
-
-type FacetTrip = {
-  id: string | number;
-  turtype?: string | null;
-  vanskelighetsgrad?: string | null;
-  lokasjon?: string | null;
-};
-
-type FacetData = {
-  typeFacet: FacetTrip[] | null;
-  vanskeFacet: FacetTrip[] | null;
-};
+import { GET_TRIP_FACETS } from "../../graphql/queries";
 
 type FiltersProps = {
   filters: ReturnType<typeof useFilterState>;
   resultsText: string;
   onFilterSubmit: (e: FormEvent) => void;
   onClear: () => void;
-  suggestionBaseTrips: Array<{ lokasjon?: string | null }>;
   canSort: boolean;
 };
 
 export default function Filters({
-  suggestionBaseTrips,
   filters,
   resultsText,
   onFilterSubmit,
   onClear,
   canSort,
 }: FiltersProps) {
-  const { q, type, setType, vanskelighet, setVanskelighet, sort, setSort } =
-    filters;
-
+  const { q, type, setType, vanskelighet, setVanskelighet, sort, setSort } = filters;
+  const {
+  data: facetsData,
+  loading: facetsLoading,
+  error: facetsError,
+} = useQuery(GET_TRIP_FACETS, {
+  variables: {
+    q: q ?? null,
+    lokasjon: null,          
+    type: type ?? null,
+    vanskelighet: vanskelighet ?? null,
+  },
+  fetchPolicy: "cache-first",
+});
   const [showFilters, setShowFilters] = useState(false);
 
   const hasActiveFilters =
     type !== undefined || vanskelighet !== undefined || sort !== undefined;
   const searchTerm = q ?? "";
-  const hasSearchQuery = searchTerm.trim().length > 0;
+  type FacetCounts = Record<string, number>;
 
-  // ÉN facet-query med aliaser
-  const { data: facetData, loading: loadingFacets } = useQuery<FacetData>(
-    GET_TURER_FACETS,
-    {
-      variables: {
-        sok: searchTerm || undefined,
-        type,
-        vanskelighet,
-      },
-      fetchPolicy: "cache-and-network",
-    }
-  );
-
-  const typeFacetTrips = facetData?.typeFacet ?? null;
-  const vanskeFacetTrips = facetData?.vanskeFacet ?? null;
-
-  // Lokasjonsforslag basert på suggestionBaseTrips (fra ListPage)
-  const locationSuggestions = useMemo(() => {
-    const map = new Map<string, string>();
-    for (const t of suggestionBaseTrips) {
-      if (!t.lokasjon || typeof t.lokasjon !== "string") continue;
-      const raw = t.lokasjon.trim();
-      if (!raw) continue;
-      const key = raw.toLowerCase();
-      if (!map.has(key)) {
-        const pretty = raw.charAt(0).toUpperCase() + raw.slice(1);
-        map.set(key, pretty);
-      }
-    }
-    return Array.from(map.values());
-  }, [suggestionBaseTrips]);
-
-  const { disabledTypes, disabledVanske } = useMemo(() => {
-    if (loadingFacets) {
-      return {
-        disabledTypes: [] as TurType[],
-        disabledVanske: [] as Vanskelighet[],
-      };
-    }
-
-    const noTypeTrips = !typeFacetTrips || typeFacetTrips.length === 0;
-    const noVanskeTrips = !vanskeFacetTrips || vanskeFacetTrips.length === 0;
-
-    if (hasSearchQuery && noTypeTrips && noVanskeTrips) {
-      return {
-        disabledTypes: [...ALL_TYPES],
-        disabledVanske: [...ALL_VANSKE],
-      };
-    }
-
-    const availableTypes = new Set<TurType>();
-    const availableVanske = new Set<Vanskelighet>();
-
-    if (typeFacetTrips) {
-      for (const trip of typeFacetTrips) {
-        const t = getTripType(trip);
-        if (t) availableTypes.add(t);
-      }
-    }
-
-    if (vanskeFacetTrips) {
-      for (const trip of vanskeFacetTrips) {
-        const v = getTripVanske(trip);
-        if (v) availableVanske.add(v);
-      }
-    }
-
+const { disabledTypes, disabledVanske } = useMemo(() => {
+  if (!facetsData?.tripFacets) {
     return {
-      disabledTypes: ALL_TYPES.filter((t) => !availableTypes.has(t)),
-      disabledVanske: ALL_VANSKE.filter((v) => !availableVanske.has(v)),
+      disabledTypes: [] as TurType[],
+      disabledVanske: [] as Vanskelighet[],
     };
-  }, [typeFacetTrips, vanskeFacetTrips, loadingFacets, hasSearchQuery]);
+  }
+
+  const typeCounts: FacetCounts = {};
+  for (const f of facetsData.tripFacets.typeCounts) {
+    typeCounts[f.type] = f.count;
+  }
+
+  const vanskeCounts: FacetCounts = {};
+  for (const f of facetsData.tripFacets.vanskeCounts) {
+    vanskeCounts[f.vanskelighetsgrad] = f.count;
+  }
+
+  return {
+    disabledTypes: ALL_TYPES.filter((t) => (typeCounts[t] ?? 0) === 0),
+    disabledVanske: ALL_VANSKE.filter(
+      (v) => (vanskeCounts[v] ?? 0) === 0
+    ),
+  };
+}, [facetsData]);
 
   return (
     <>
@@ -141,10 +88,6 @@ export default function Filters({
           to="/liste"
           param="q"
           value={q ?? ""}
-          filterType={type}
-          filterVanskelighet={vanskelighet}
-          suggestions={locationSuggestions}
-          loadingSuggestions={loadingFacets}
         />
       </nav>
 
