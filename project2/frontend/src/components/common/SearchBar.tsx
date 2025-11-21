@@ -12,6 +12,8 @@ import {
 } from "react";
 import { type TurType, type Vanskelighet } from "../../hooks/useTurer";
 import { useLocations } from "../../context/LocationsContext";
+import { useDebounce } from "../../hooks/useDebounce";
+
 
 type Props = {
   id?: string;
@@ -50,7 +52,8 @@ export default function SearchBar({
   }, [value]);
 
   const trimmed = inputValue.trim();
-  const query = trimmed.toLowerCase();
+  const rawQuery = trimmed.toLowerCase();
+  const query = useDebounce(rawQuery, 200);
   
 
   const filteredSuggestions = useMemo(() => {

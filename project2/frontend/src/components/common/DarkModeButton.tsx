@@ -28,7 +28,7 @@ const DarkModeButton: React.FC = () => {
       onClick={toggleDarkMode}
       style={buttonStyle}
     >
-      {isDarkMode ? <Sun /> : <Moon />}
+      {isDarkMode ? <Sun stroke="var(--icon-color)" size={24}/> : <Moon stroke="var(--icon-color)" size={24} />}
     </button>
   );
 };
