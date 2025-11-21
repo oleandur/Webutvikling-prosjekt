@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { TurSort, TurType, Vanskelighet } from "./useTurer";
+import { TurSort, TurType, Vanskelighet } from "../trips/useTurer";
 import type React from "react";
 
 import type { useFilterState } from "./useFilterState";

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import AuthForm from "../../../src/components/auth/AuthForm";
+import AuthForm from "../../../src/components/user/AuthForm";
 
 describe("AuthForm", () => {
   it("renders fields and calls submit and switch", () => {

@@ -1,8 +1,8 @@
 // hooks/useMyReview.ts
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery } from "@apollo/client";
-import { ME } from "../graphql/auth";
-import { REVIEWS_BY_TUR, UPSERT_REVIEW } from "../graphql/reviews";
+import { ME } from "../../graphql/auth";
+import { REVIEWS_BY_TUR, UPSERT_REVIEW } from "../../graphql/reviews";
 
 type ReviewItem = {
   id: string | number;

@@ -3,19 +3,19 @@ import "../styles/HomePage.css";
 
 import { useEffect, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import NavBar from "../components/common/NavBar";
+import NavBar from "../components/links/NavBar";
 import TripCard from "../components/trips/TripCard";
 import Pagination from "../components/common/Pagination";
-import Filters from "../components/common/Filters";
-import { useFilterState } from "../hooks/useFilterState";
-import { useTurer } from "../hooks/useTurer";
-import Footer from "../components/common/Footer";
-import EmptyState from "../components/common/EmptyStateProps";
-import { useResponsivePageSize } from "../hooks/useResponsivePageSize";
-import { useAppliedFilters } from "../hooks/useAppliedFilters";
+import Filters from "../components/filter/Filters";
+import { useFilterState } from "../hooks/filter/useFilterState";
+import { useTurer } from "../hooks/trips/useTurer";
+import Footer from "../components/links/Footer";
+import EmptyState from "../components/ui/EmptyStateProps";
+import { useResponsivePageSize } from "../hooks/common/useResponsivePageSize";
+import { useAppliedFilters } from "../hooks/filter/useAppliedFilters";
 import ErrorMessage from "../components/ui/ErrorMessage";
 import SkeletonCard from "../components/ui/SkeletonCard";
-import { useResetFilters } from "../hooks/useResetFilters";
+import { useResetFilters } from "../hooks/filter/useResetFilters";
 
 export default function ListPage() {
   const filters = useFilterState("turfinder:filters");

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { screen } from '@testing-library/react';
 import { renderWithProviders } from '../../test-utils';
-import LinksToOtherPage from '../../../src/components/common/LinksToOtherPage';
+import LinksToOtherPage from '../../../src/components/links/LinksToOtherPage';
 import { server } from '../../testServer';
 import { graphql, HttpResponse } from 'msw';
 

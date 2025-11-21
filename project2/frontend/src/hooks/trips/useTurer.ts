@@ -1,9 +1,9 @@
 // hooks/useTurer.ts
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useLazyQuery } from "@apollo/client";
-import { GET_TURER_WITH_COUNT } from "../graphql/queries"; // tilpass sti
-import { mapVanske } from "../utils/turUtils";
-import { type Trip } from "../components/trips/TripCard";
+import { GET_TURER_WITH_COUNT } from "../../graphql/queries"; // tilpass sti
+import { mapVanske } from "../../utils/turUtils";
+import { type Trip } from "../../components/trips/TripCard";
 
 export type TurType = "FOT" | "SKI" | "SYKKEL" | "BREVANDRING";
 export type Vanskelighet = "LETT" | "MIDDELS" | "VANSKELIG";

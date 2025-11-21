@@ -1,4 +1,4 @@
-import type { TurType, Vanskelighet, TurSort } from "./useTurer";
+import type { TurType, Vanskelighet, TurSort } from "../trips/useTurer";
 import { useFilterLogic } from "./useFilterLogic";
 import { useFilterUrlSync } from "./useFilterUrlSync";
 import { usePersistedFilters } from "./usePersistedFilters";

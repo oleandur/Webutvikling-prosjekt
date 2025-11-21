@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { ApolloCache, useMutation } from "@apollo/client";
 
-import { TOGGLE_FAVOURITE, GET_MY_FAVOURITE_TRIPS } from "../graphql/favourite";
-import { isFavourite, addFavourite, removeFavourite } from "../lib/favourites";
-import type { Trip } from "../components/trips/TripCard";
-import { useMe } from "./useMe";
+import { TOGGLE_FAVOURITE, GET_MY_FAVOURITE_TRIPS } from "../../graphql/favourite";
+import { isFavourite, addFavourite, removeFavourite } from "../../lib/favourites";
+import type { Trip } from "../../components/trips/TripCard";
+import { useMe } from "../user/useMe";
 
 type ToggleFavouriteData = { toggleFavourite: boolean };
 type ToggleFavouriteVars = { turId: number };

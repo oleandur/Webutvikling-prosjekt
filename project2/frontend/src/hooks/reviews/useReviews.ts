@@ -1,6 +1,6 @@
 // hooks/useReviews.ts
 import { useQuery } from "@apollo/client";
-import { REVIEWS_BY_TUR } from "../graphql/reviews";
+import { REVIEWS_BY_TUR } from "../../graphql/reviews";
 
 type ReviewItem = {
   id: string | number;

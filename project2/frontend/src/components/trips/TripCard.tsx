@@ -3,7 +3,7 @@ import "../../styles/TripCard.css";
 import FavouriteButton from "./FavouriteButton";
 import { activityIcon, activityLabel, capitalize } from "../../utils/turUtils";
 import { useState } from "react";
-import { useMe } from "../../hooks/useMe";
+import { useMe } from "../../hooks/user/useMe";
 
 export type TripInfo = {
   lengde?: string;

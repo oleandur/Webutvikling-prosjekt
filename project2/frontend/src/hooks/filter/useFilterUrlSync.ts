@@ -1,7 +1,7 @@
 // hooks/useFilterUrlSync.ts
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import type { TurType } from "./useTurer";
+import type { TurType } from "../trips/useTurer";
 
 type UrlSyncArgs = {
   setQ: (q: string) => void;

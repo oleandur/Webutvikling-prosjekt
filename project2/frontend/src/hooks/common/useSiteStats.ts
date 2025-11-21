@@ -1,6 +1,6 @@
 // hooks/useSiteStats.ts
 import { useQuery } from "@apollo/client";
-import { GET_SITE_STATS } from "../graphql/queries";
+import { GET_SITE_STATS } from "../../graphql/queries";
 
 export function useSiteStats() {
   const { data, loading, error, refetch } = useQuery(GET_SITE_STATS);

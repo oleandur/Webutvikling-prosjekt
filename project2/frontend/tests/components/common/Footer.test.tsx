@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
 import { renderWithProviders } from '../../test-utils';
-import Footer from '../../../src/components/common/Footer';
+import Footer from '../../../src/components/links/Footer';
 
 describe('Footer scroll-to-top', () => {
   test('kaller window.scrollTo ved klikk', async () => {

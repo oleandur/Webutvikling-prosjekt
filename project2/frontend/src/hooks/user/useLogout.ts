@@ -1,6 +1,6 @@
 import { useApolloClient, useMutation } from "@apollo/client";
 import { useNavigate } from "react-router-dom";
-import { LOGOUT } from "../graphql/auth";
+import { LOGOUT } from "../../graphql/auth";
 
 export function useLogout() {
   const client = useApolloClient();

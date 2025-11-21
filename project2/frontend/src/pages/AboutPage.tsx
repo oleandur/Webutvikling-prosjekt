@@ -1,7 +1,7 @@
 import "../styles/AboutPage.css";
 import "../styles/global.css";
-import NavBar from "../components/common/NavBar";
-import Footer from "../components/common/Footer";
+import NavBar from "../components/links/NavBar";
+import Footer from "../components/links/Footer";
 
 export default function AboutPage() {
   return (

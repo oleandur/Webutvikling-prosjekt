@@ -1,5 +1,5 @@
 import "../../styles/AuthPage.css";
-import { type Mode } from "../../hooks/useAuthForm";
+import { type Mode } from "../../hooks/user/useAuthForm";
 import { NavLink } from "react-router-dom";
 
 type Props = {

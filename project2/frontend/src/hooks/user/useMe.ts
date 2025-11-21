@@ -1,5 +1,5 @@
 import { useQuery } from "@apollo/client";
-import { ME } from "../graphql/auth";
+import { ME } from "../../graphql/auth";
 
 export function useMe() {
   const { data, loading, error, refetch } = useQuery(ME, {

@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { useQuery } from "@apollo/client";
-import { GET_TUR } from "../graphql/queries";
-import { mapVanske } from "../utils/turUtils";
-import type { Trip } from "../components/trips/TripCard";
+import { GET_TUR } from "../../graphql/queries";
+import { mapVanske } from "../../utils/turUtils";
+import type { Trip } from "../../components/trips/TripCard";
 
 export function useTur(id?: string) {
   const { data, loading, error } = useQuery(GET_TUR, {

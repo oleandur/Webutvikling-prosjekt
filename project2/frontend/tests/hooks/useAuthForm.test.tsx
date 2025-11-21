@@ -3,7 +3,7 @@ import { renderHook, act } from '@testing-library/react'
 import React from 'react'
 import { ApolloClient, ApolloProvider, HttpLink, InMemoryCache } from '@apollo/client'
 import { MemoryRouter } from 'react-router-dom'
-import { useAuthForm } from '../../src/hooks/useAuthForm'
+import { useAuthForm } from '../../src/hooks/user/useAuthForm'
 import { server } from '../testServer'
 import { graphql, HttpResponse } from 'msw'
 
