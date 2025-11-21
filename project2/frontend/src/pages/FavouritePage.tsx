@@ -3,19 +3,17 @@ import "../styles/global.css";
 import NavBar from "../components/links/NavBar";
 import Footer from "../components/links/Footer";
 
-import { ME } from "../graphql/auth";
 import { useMyFavourites } from "../hooks/favourites/useMyFavourites";
 import FavouriteList from "../components/favourites/FavouriteList";
 import FavouritesEmptyState from "../components/favourites/FavouritesEmptyState";
 import { NavLink } from "react-router-dom";
 import Pagination from "../components/common/Pagination";
-import { useQuery } from "@apollo/client/react";
 import { useMe } from "../hooks/user/useMe";
 
 const PAGE_SIZE = 12;
 
 export default function FavouritePage() {
-  const {me, loggedIn} = useMe();
+  const {loggedIn} = useMe();
   
   const [page, setPage] = useState(1);
 
