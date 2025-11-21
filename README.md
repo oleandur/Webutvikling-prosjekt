@@ -7,7 +7,7 @@ PS. Easter egg dersom man prøver å åpne sider som ikke eksisterer (f.eks: [pr
 ## Innhold:
 - [Kjøring av applikasjonen](#kjøring-av-applikasjonen)
 - [Utvikling](#Utvikling)
-- [Fremtidig utvikling](#fremtidig-utvikling)
+- [Bærekraft](#bærekraft)
 - [Prosjektstruktur](#prosjektstruktur)
 - [Backend](#backend)
 - [oppsett av database](#oppsett-av-database)
@@ -22,11 +22,11 @@ Hvis du ønsker å kjøre applikasjonen lokalt og ikke i VM kan du følge disse 
 
 1. clone repoet lokalt
 
-2. I frontend hvis det ikke er en allerede må du lage en .env fil innholdet skal være dette (frontend/.env):
+2. I frontend må du lage en .env fil hvis det ikke er en der allerede. Innholdet skal være dette (frontend/.env):
 ```env
 VITE_GRAPHQL_URL=http://localhost:3001/graphql
 ```
-3. Lag en .env direkte i backend som har dette innholdet (backend/.env):
+3. Lag en .env fil direkte i backend som har dette innholdet (backend/.env):
 ```env
 PORT=3001
 DATABASE_URL=postgresql://appuser:passord@it2810-27.idi.ntnu.no:5432/turdb
@@ -58,17 +58,23 @@ Merk: Backend må ha tilgang til databasen på VM, og derfor må du være koblet
 >lenke til VM: http://it2810-27.idi.ntnu.no/project2/
 
 ## Utvikling
-I arbeidet mot denne innleveringen har vi hatt mye fokus på modualisering av hele koden. Dette har vi gjort for å forbedre gjenbrukbarhet og vedlikeholdbarhet. Vi har også jobbet mye med diverse tester. Både på backend og frontend. 
+I utarbeidingen av denne applikasjonen har vi hatt mye fokus på brukeropplevelsen. Vi har ønsket å lage en så intuitiv applikasjon som mulig, uten å gå med på kompromier for smarte og bærekraftige løsninger. 
 
-Videre har gruppen implementert darkmode og satt dette til default for nye brukere. Dette for å forbedre bærekraft aspektet. Vi har også implementert paginering slik at brukeren kan se alle tilgjengelige turer, og ikke bare de 20 første. Nettsiden er også vesentlig mer responsiv enn tidligere. Nå blir header og footer om til menyer dersom skjermen blir liten nok. 
+Gjennom hele perioden har vi hatt mye fokus på modualisering av koden. Dette har vi gjort for å forbedre gjenbrukbarhet og vedlikeholdbarhet. Vi har også jobbet mye med diverse tester. Både på backend og frontend. 
+
+Videre har gruppen implementert darkmode og satt dette til default for nye brukere. Dette for å forbedre bærekraftaspektet. Vi har også implementert paginering slik at brukeren kan se alle tilgjengelige turer, og ikke bare de 21 første. Nettsiden er også vesentlig mer responsiv enn tidligere. Nå blir header og footer om til menyer dersom skjermen blir liten nok. 
 
 Av mindre endringer har vi gjort justeringer på filtrering og søk ved å fjerne noen filtreringsmuligheter. Vi har også forbedret CSS-designet for å gi siden et enda bedre visuelt uttrykk. Vi har også fikset opp i diverse "bugs". Alt fra at noen tur-elementer var større enn andre, til at lenkene i footeren sendte deg til feil side. 
 
-## Fremtidig utvikling
 
-Tester kommer til å jobbes videre med for å få enda bedre testdekningsgrad.
+## Bærekraft:
 
-CSS filene kommer til å bli ryddet opp i.
+Valg knyttet til bærekraft
+Vi har hatt fokus på bærekraft gjennom utviklingen av applikasjonen, både når det kommer til bildehåndtering, databruk og designvalg. Bilder spiller en stor rolle for at applikasjonen skal være inbydende og brukbar. Derfor har vi valgt å konvertert dem fra JPG til WebP filer og skalert dem ned ved henting for å redusere filstørrelse og forbedre ytelsen.
+
+For å begrense unødvendig trafikk mot backend bruker vi debouncing i søkefunksjonen og effektiv datainnhenting for å unngå overflødige kall. Vi har også implementert caching av data for å redusere behovet for gjentatte forespørsler til serveren. Dette gjør at brukere får raskere opplevelser ved navigasjon og gjenbesøk, samtidig som det reduserer energibruken til serveren. Ved å gjenbruke tidligere hentede data i stedet for å hente alt på nytt, bidrar vi både til bedre ytelse og lavere karbonavtrykk.
+
+Vi har implementer støtte for både dark- og light mode.
 
 ## Prosjektstruktur:
 
@@ -100,7 +106,6 @@ Vi benyttet en struktur som gir oversikt og gjør navigasjon i prosjektet enkelt
     │   │   ├── components
     │   │   │   ├── ... (component folders)
     │   │   ├── data
-    │   │   │   ├── datamock.json   -> KUN for å illustrere
     │   │   │   └── mock.tsx        -> KUN for å illustrere
     │   │   ├── graphql
     │   │   │   ├── auth.ts
@@ -160,10 +165,7 @@ Her er hvilke data som blir lagt inn pr. element enn så lenge
       "tid": "#Antall timer/dager"
     },
     "vanskelighetsgrad": "#Lett, Medium, Vanskelig",
-    "bilder": {
-      "sti": "#Hvor bildet er lagret",
-      "galleri": "#URL lenke"
-    }
+    "galleri": "#URL lenke"
     "lat": "#Latitude",
     "lon": "#Longitude"
   }
@@ -181,7 +183,7 @@ I databasen har vi disse tabeller
 
 Vi har brukt issues, branching og pull requests for å organisere utviklingen. For standard på commit-meldinger, se [commitStyle.md](./docs/commitStyle.md).
 
-### Tester
+## Tester
 For å lese om testene vi har gjort i dette prosjektet se [test.md](./docs/test.md).
 
 ## Bruk av KI
