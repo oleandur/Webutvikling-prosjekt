@@ -107,38 +107,36 @@ export default function UserPage() {
                   error={reviewsError as ApolloError | undefined}
                   reviews={revData?.myReviews ?? []}
                 />
-                {totalPages !== null && totalPages > 1 && (
-                  <Pagination
-                    currentPage={page}
-                    totalPages={totalPages} // vi kjenner ikke totalen ennå
-                    isLoading={loadingReviews}
-                    onFirst={() => {
-                      if (page === 1) return;
-                      setPage(1);
-                      fetchPage(1);
-                    }}
-                    onPrev={() => {
-                      if (page <= 1) return;
-                      const prev = page - 1;
-                      setPage(prev);
-                      fetchPage(prev);
-                    }}
-                    onNext={() => {
-                      // Gå videre så lenge vi faktisk fikk noe data
-                      const currentLength = revData?.myReviews?.length ?? 0;
-                      if (currentLength < PAGE_SIZE) return;
-                      const next = page + 1;
-                      setPage(next);
-                      fetchPage(next);
-                    }}
-                    onLast={() => {
-                      // Uten totalPages lar vi "Siste" oppføre seg som "Neste"
-                      if (!totalPages || page === totalPages) return; // ingenting å gjøre
-                      setPage(totalPages);
-                      fetchPage(totalPages);
-                    }}
-                  />
-                )}
+                <Pagination
+                  currentPage={page}
+                  totalPages={totalPages} // vi kjenner ikke totalen ennå
+                  isLoading={loadingReviews}
+                  onFirst={() => {
+                    if (page === 1) return;
+                    setPage(1);
+                    fetchPage(1);
+                  }}
+                  onPrev={() => {
+                    if (page <= 1) return;
+                    const prev = page - 1;
+                    setPage(prev);
+                    fetchPage(prev);
+                  }}
+                  onNext={() => {
+                    // Gå videre så lenge vi faktisk fikk noe data
+                    const currentLength = revData?.myReviews?.length ?? 0;
+                    if (currentLength < PAGE_SIZE) return;
+                    const next = page + 1;
+                    setPage(next);
+                    fetchPage(next);
+                  }}
+                  onLast={() => {
+                    // Uten totalPages lar vi "Siste" oppføre seg som "Neste"
+                    if (!totalPages || page === totalPages) return; // ingenting å gjøre
+                    setPage(totalPages);
+                    fetchPage(totalPages);
+                  }}
+                />
               </>
             )}
           </>
