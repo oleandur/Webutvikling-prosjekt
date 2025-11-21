@@ -33,6 +33,7 @@ export function useAuthForm(initialMode: Mode = "login") {
     setFormError(null);
 
     if (!email.includes("@")) return setFormError("Ugyldig e-postadresse.");
+    if (!email.includes(".")) return setFormError("Ugyldig e-postadresse.");
     if (password.length < 8)
       return setFormError("Passord må være minst 8 tegn.");
     if (mode === "register" && password !== confirm)
@@ -51,12 +52,33 @@ export function useAuthForm(initialMode: Mode = "login") {
       await refetchMe();
       navigate("/", { replace: true });
     } catch (err: unknown) {
-      const msg =
+      let msg =
     typeof err === "string"
       ? err
       : err && typeof err === "object" && "message" in err
       ? String((err as { message?: unknown }).message)
       : "Ukjent feil";
+
+      if (
+          mode === "login" &&
+          (msg.toLowerCase().includes("invalid") ||
+            msg.toLowerCase().includes("feil") ||
+            msg.toLowerCase().includes("incorrect") ||
+            msg.toLowerCase().includes("not found"))
+        ) {
+          msg = "E-post eller passord er feil";
+      }
+
+      else if (
+          mode === "register" &&
+          (msg.toLowerCase().includes("invalid") ||
+            msg.toLowerCase().includes("feil") ||
+            msg.toLowerCase().includes("incorrect") ||
+            msg.toLowerCase().includes("not found"))
+        ) {
+          msg = "Enten er E-posten ugylde eller så finnes den allerede";
+      }
+
     setFormError(msg);
     }
   }
