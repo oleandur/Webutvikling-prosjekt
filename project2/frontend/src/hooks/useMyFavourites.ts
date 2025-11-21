@@ -20,7 +20,10 @@ type MyFavGql = {
   lon?: string | null;
 };
 
-type MyFavsData = { myFavouriteTrips: MyFavGql[] };
+type MyFavsData = {
+  myFavouriteTrips: MyFavGql[];
+  myFavouriteTripsTotal: number;
+};
 type MyFavsVars = { first: number; offset: number };
 
 export function useMyFavourites(opts = { first: 50, offset: 0 }) {
@@ -31,30 +34,35 @@ export function useMyFavourites(opts = { first: 50, offset: 0 }) {
 
   const trips: Trip[] = useMemo(() => {
     const list = data?.myFavouriteTrips ?? [];
-    return list.map((t): Trip => ({
-      id: Number(t.id),
-      navn: t.navn,
-      lokasjon: t.lokasjon ?? "",
-      turtype: (t.turtype ?? "ANNET").toString().toLowerCase(),
-      info: {
-        lengde: t.lengdeKm != null ? `${t.lengdeKm} km` : "–",
-        tid: t.tid ?? "–",
-        høydemeter: t.hoydemeter != null ? `${t.hoydemeter} hm` : "–",
-      },
-      vanskelighetsgrad:
-        t.vanskelighetsgrad === "LETT"
-          ? "lett"
-          : t.vanskelighetsgrad === "MODERAT"
-          ? "middels"
-          : t.vanskelighetsgrad === "VANSKELIG"
-          ? "vanskelig"
-          : "middels",
-      bilder: { galleri: t.bilderGalleri ?? "", sti: t.bilderSti ?? "" },
-      isFavourite: t.isFavourite ?? true, // keeps test happy & supports server flag
-      lat: t.lat ?? undefined,
-      lon: t.lon ?? undefined,
-    }));
+
+    return list.map(
+      (t): Trip => ({
+        id: Number(t.id),
+        navn: t.navn,
+        lokasjon: t.lokasjon ?? "",
+        turtype: (t.turtype ?? "ANNET").toString().toLowerCase(),
+        info: {
+          lengde: t.lengdeKm != null ? `${t.lengdeKm} km` : "–",
+          tid: t.tid ?? "–",
+          høydemeter: t.hoydemeter != null ? `${t.hoydemeter} hm` : "–",
+        },
+        vanskelighetsgrad:
+          t.vanskelighetsgrad === "LETT"
+            ? "lett"
+            : t.vanskelighetsgrad === "MODERAT"
+              ? "middels"
+              : t.vanskelighetsgrad === "VANSKELIG"
+                ? "vanskelig"
+                : "middels",
+        bilder: { galleri: t.bilderGalleri ?? "", sti: t.bilderSti ?? "" },
+        isFavourite: t.isFavourite ?? true, // keeps test happy & supports server flag
+        lat: t.lat ?? undefined,
+        lon: t.lon ?? undefined,
+      })
+    ).filter((trip) => trip.isFavourite);
   }, [data]);
 
-  return { trips, loading, error, count: trips.length };
+  const total = data?.myFavouriteTripsTotal ?? trips.length;
+
+  return { trips, loading, error, count: total };
 }

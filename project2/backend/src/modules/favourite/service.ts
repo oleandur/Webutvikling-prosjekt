@@ -2,7 +2,7 @@ import type { Pool } from "pg";
 import { requireAuth } from "../../common/auth.js";
 import { pgToIso } from "../../common/util/dates.js";
 import * as repo from "./repo.js";
-import { mapRow } from "../tur/mappers.js";
+import { mapRow, type DbTurRow } from "../tur/mappers.js";
 
 type Ctx = {
   userId?: string;
@@ -37,8 +37,18 @@ export async function myFavouriteTrips(
   { first = 50, offset = 0 }: { first?: number; offset?: number }
 ) {
   const userId = requireAuth(ctx.userId);
-  const rows = await repo.listFavouriteTrips(ctx.pool, userId, first, offset);
+  const rows = (await repo.listFavouriteTrips(
+    ctx.pool,
+    userId,
+    first,
+    offset
+  )) as DbTurRow[];
   return rows.map((r) => ({ ...mapRow(r), isFavourite: true }));
+}
+
+export async function myFavouriteTripsTotal(ctx: Ctx): Promise<number> {
+  const userId = requireAuth(ctx.userId);
+  return repo.countFavouriteTrips(ctx.pool, userId);
 }
 
 export async function myFavourites(

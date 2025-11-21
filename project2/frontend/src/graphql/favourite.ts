@@ -35,5 +35,6 @@ export const GET_MY_FAVOURITE_TRIPS = gql`
       lat
       lon
     }
+    myFavouriteTripsTotal
   }
 `;
