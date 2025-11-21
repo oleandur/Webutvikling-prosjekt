@@ -40,7 +40,7 @@ describe('Enum mappers', () => {
   describe('toDbVanske', () => {
     it('mapper GraphQL vanskelighetsgrad til database format', () => {
       expect(toDbVanske.LETT).toBe('lett');
-      expect(toDbVanske.MODERAT).toBe('middels');
+      expect(toDbVanske.MIDDELS).toBe('moderat');
       expect(toDbVanske.VANSKELIG).toBe('vanskelig');
     });
   });

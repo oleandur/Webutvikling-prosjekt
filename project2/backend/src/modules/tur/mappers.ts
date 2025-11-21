@@ -16,7 +16,6 @@ export const fromDbTurtype: Record<string, string> = {
 
 export const toDbVanske: Record<string, string> = {
   LETT: "lett",
-  MODERAT: "middels",
   MIDDELS: "moderat",
   VANSKELIG: "vanskelig",
 };
