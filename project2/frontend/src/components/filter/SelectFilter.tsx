@@ -11,16 +11,21 @@ type SelectProps = {
   // Sorteringsversjon
   // eks: ["NAVN", "LENGDE", "HOYDE"]
   sortBase?: string[];
+
+  disabled?: boolean;
+  disabledOptions?: string[];
 };
 
 export default function SelectFilter({
-  className = "",
+  className,
   ariaLabel,
   value,
   onChange,
   options,
   optionAriaLabels,
   sortBase,
+  disabled,
+  disabledOptions,
 }: SelectProps) {
   // Hvis sortering, generer ASC/DESC med padding
   const sortOptions: { value: string; label: string }[] =
@@ -64,34 +69,35 @@ export default function SelectFilter({
       aria-label={ariaLabel}
       value={value ?? ""}
       onChange={(e) => onChange(e.target.value || undefined)}
+      disabled={disabled}
     >
-      {/* Tomt valg */}
-      <option value="">
-        {isSortSelect
-          ? "Sorter etter:"
-          : options.length > 3
-            ? "Turtype"
-            : "Vanskelighetsgrad"}
-      </option>
-
-      {/* Vanlige alternativer – brukes bare når dette IKKE er sorterings-select */}
-      {!isSortSelect &&
-        options.map((opt, i) => (
-          <option
-            key={opt}
-            value={opt}
-            aria-label={optionAriaLabels?.[i] ?? opt}
-          >
-            {optionAriaLabels?.[i] ?? opt}
+      {!sortBase ? (
+        <>
+          {/* Tomt valg */}
+          <option value="">
+            {options.length > 3 ? "Turtype" : "Vanskelighetsgrad"}
           </option>
-        ))}
 
-      {/* Sorteringsalternativer */}
-      {sortOptions.map((sortOpt) => (
-        <option key={sortOpt.value} value={sortOpt.value}>
-          {sortOpt.label}
-        </option>
-      ))}
+          {/* Vanlige alternativer */}
+          {options.map((opt, i) => (
+            <option
+              key={opt}
+              value={opt}
+              aria-label={optionAriaLabels?.[i] ?? opt}
+              disabled={disabledOptions?.includes(opt)}  
+            >
+              {optionAriaLabels?.[i] ?? opt}
+            </option>
+          ))}
+        </>
+      ) : (
+        // Sorteringsalternativer
+        sortOptions.map((sortOpt) => (
+          <option key={sortOpt.value} value={sortOpt.value}>
+            {sortOpt.label}
+          </option>
+        ))
+      )}
     </select>
   );
 }
