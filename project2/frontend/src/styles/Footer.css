@@ -200,3 +200,22 @@ footer section ul {
     justify-content: start;
   }
 }
+
+
+body.dark-mode footer,
+body.dark-mode .app-footer {
+  background: #020617;
+  color: #9ca3af;
+}
+
+body.dark-mode .app-footer::before {
+  border-top-color: #1f2937;
+}
+
+body.dark-mode .footer-link {
+  color: #e5e7eb;
+}
+
+body.dark-mode .footer-link:hover {
+  color: #f97316;
+}

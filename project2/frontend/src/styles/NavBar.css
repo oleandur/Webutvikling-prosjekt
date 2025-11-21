@@ -5,10 +5,9 @@
   --nb-muted: #667085;
 
   /* Pill-container (lys blå) */
-  --nb-pill-bg: #eaf3ff;
-  --nb-pill-border: rgba(10, 60, 120, 0.12);
-  --nb-pill-shadow:
-    0 2px 6px rgba(2, 6, 23, 0.04), 0 10px 24px rgba(2, 6, 23, 0.08);
+  --nb-pill-bg: rgba(255, 255, 255, 0.55);
+--nb-pill-border: rgba(255, 255, 255, 0.35);
+--nb-pill-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 
   /* Brand/aksent og CTA */
   --nb-brand: #9a4221; /* #c65a2e */
@@ -31,30 +30,32 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: var(--nb-bg);
-  border-bottom: none;
-  box-shadow: none;
-  padding-block: 10px;
+
+  /* rektangulær bar som går kant-til-kant */
+   background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-block: 0;          /* viktig: fjerner gapet på toppen */
+  
 }
 
-/* Selve "pill"-containeren */
+/* Inner container, sentrert, men ikke pill */
 .navbar_container {
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  height: auto;
-  max-width: calc(100vw - 32px); /* Prevent overflow */
-  margin-inline: 16px; /* Add side padding */
+  height: var(--nb-height);
+  max-width: 100%;
+  margin-inline: auto;
+  padding-inline: 24px;
 
-  background: var(--nb-pill-bg);
-  border: 1px solid var(--nb-pill-border);
-  border-radius: var(--nb-radius-outer);
-  padding: 12px 18px;
-  gap: 16px;
-
-  box-shadow: var(--nb-pill-shadow);
-  backdrop-filter: blur(10px);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
 }
 
 /* Brand/venstre side */
@@ -95,9 +96,24 @@
   gap: var(--nb-gap);
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 6px 10px;               /* litt padding inni pillen */
   font-size: var(--nb-fontsize);
   font-weight: 700;
+
+  /* Pille rundt alle sidetitlene */
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  width: 42rem;
+  margin: auto;
+
 }
 
 /* Menylenker. ren tekst, subtil hover */
@@ -105,7 +121,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 8px 10px;
+  padding: 8px 12px;
   border-radius: var(--nb-radius-inner);
   color: var(--nb-fg);
   text-decoration: none;
@@ -114,22 +130,25 @@
     color 0.15s ease,
     transform 0.05s ease;
 }
+
 .navbar_nav a:hover {
   transform: translateY(-1px);
 }
 
+/* Aktiv side = underline, ikke bakgrunn */
 .navbar_nav a.active {
-  color: var(--nb-fg);
+  color: var(--brand);
 }
+
 .navbar_nav a.active::after {
   content: "";
   position: absolute;
   left: 18%;
   right: 18%;
-  bottom: -10px;
+  bottom: -8px;
   height: 3px;
   border-radius: 3px;
-  background: var(--nb-brand);
+  background: linear-gradient(90deg, var(--brand), #ff9b70);
 }
 
 .navbar_actions {
@@ -211,8 +230,47 @@
   background: linear-gradient(90deg, var(--brand), #ff9b70);
 }
 
-body.dark-mode section.navbar_container {
+/* body.dark-mode section.navbar_container {
   background: lightgrey;
+}
+ */
+body.dark-mode .navbar {
+  background: rgba(2, 6, 23, 0.55); /* semi-transparent */
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* PILL-CONTAINER GLASS LOOK */
+body.dark-mode .navbar_nav ul {
+  background: rgba(17, 25, 40, 0.45); /* deep navy smoke */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+}
+
+/* NAV LINKS */
+body.dark-mode .navbar_nav a {
+  color: #f1f5f9;
+}
+
+/* ACTIVE LINK UNDERLINE */
+body.dark-mode .navbar_nav a.active::after {
+  background: linear-gradient(90deg, #f97316, #fb923c);
+}
+body.dark-mode .navbar_iconbtn {
+  background: rgba(15, 23, 42, 0.9);
+  border-color: rgba(148, 163, 184, 0.5);
+  color: var(--nb-fg);
+}
+
+body.dark-mode .navbar_cta {
+  background: var(--nb-cta-bg);
+  color: var(--nb-cta-fg) !important;
 }
 
 .navbar_toggle {
@@ -247,6 +305,8 @@ body.dark-mode section.navbar_container {
   .navbar_container {
     flex-wrap: wrap;
     justify-content: space-between;
+    height: max-content;
+    padding: 10px;
   }
 
   .navbar_toggle {
@@ -270,8 +330,15 @@ body.dark-mode section.navbar_container {
   }
 
   .navbar_nav ul {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+
     flex-direction: column;
     gap: 0.5rem;
     align-items: flex-start;
+
+    border-radius: 18px;      /* litt mindre rund på mobil */
   }
 }

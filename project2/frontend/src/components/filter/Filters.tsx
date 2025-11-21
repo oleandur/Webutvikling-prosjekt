@@ -105,6 +105,8 @@ if (facetsData?.tripFacets) {
           to="/liste"
           param="q"
           value={q ?? ""}
+          activeType= {type?.toString()}
+          activeVanskelighet= {vanskelighet?.toString()}
         />
       </nav>
 

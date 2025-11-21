@@ -138,10 +138,19 @@
   cursor: not-allowed;
 }
 
+body.dark-mode .user_card {
+  background: #3a3a3a;
+  color: #e0e0e0;
+}
+
 body.dark-mode .review_card {
   background: #3a3a3a;
 }
 
 body.dark-mode .review_stars {
   color: gold;
+}
+
+body.dark-mode .user_email {
+   color: #e0e0e0;
 }
