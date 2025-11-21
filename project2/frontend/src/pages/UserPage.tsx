@@ -10,7 +10,7 @@ import Pagination from "../components/common/Pagination";
 import { UserProfileCard } from "../components/user/UserProfileCard";
 import { MyReviewsList, type Review } from "../components/user/MyReviewsList";
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 8;
 
 type MyReviewsData = {
   myReviews: Review[];
@@ -39,17 +39,16 @@ export default function UserPage() {
   };
 
   const totalPages = revData
-    ? Math.ceil(revData.myReviewsTotal / PAGE_SIZE)
-    : null;
+    ? Math.max(1, Math.ceil(revData.myReviewsTotal / PAGE_SIZE))
+    : 1;
 
   const handleToggleReviews = () => {
-    // Når vi skal VISE omtaler, trigger vi spørringen
-    if (!showingReviews) {
-      loadReviews();
+    if (showingReviews) {
+      setShowingReviews(false);
+      return;
     }
-    // Toggle vis/skjul
     setPage(1);
-    setShowingReviews((prev) => !prev);
+    setShowingReviews(true);
     fetchPage(1);
   };
 
@@ -107,38 +106,33 @@ export default function UserPage() {
                   error={reviewsError as ApolloError | undefined}
                   reviews={revData?.myReviews ?? []}
                 />
-                {totalPages !== null && totalPages > 1 && (
-                  <Pagination
-                    currentPage={page}
-                    totalPages={totalPages} // vi kjenner ikke totalen ennå
-                    isLoading={loadingReviews}
-                    onFirst={() => {
-                      if (page === 1) return;
-                      setPage(1);
-                      fetchPage(1);
-                    }}
-                    onPrev={() => {
-                      if (page <= 1) return;
-                      const prev = page - 1;
-                      setPage(prev);
-                      fetchPage(prev);
-                    }}
-                    onNext={() => {
-                      // Gå videre så lenge vi faktisk fikk noe data
-                      const currentLength = revData?.myReviews?.length ?? 0;
-                      if (currentLength < PAGE_SIZE) return;
-                      const next = page + 1;
-                      setPage(next);
-                      fetchPage(next);
-                    }}
-                    onLast={() => {
-                      // Uten totalPages lar vi "Siste" oppføre seg som "Neste"
-                      if (!totalPages || page === totalPages) return; // ingenting å gjøre
-                      setPage(totalPages);
-                      fetchPage(totalPages);
-                    }}
-                  />
-                )}
+                <Pagination
+                  currentPage={page}
+                  totalPages={totalPages}
+                  isLoading={loadingReviews}
+                  onFirst={() => {
+                    if (page === 1) return;
+                    setPage(1);
+                    fetchPage(1);
+                  }}
+                  onPrev={() => {
+                    if (page <= 1) return;
+                    const prev = page - 1;
+                    setPage(prev);
+                    fetchPage(prev);
+                  }}
+                  onNext={() => {
+                    if (!totalPages || page === totalPages) return;
+                    const next = page + 1;
+                    setPage(next);
+                    fetchPage(next);
+                  }}
+                  onLast={() => {
+                    if (!totalPages || page === totalPages) return;
+                    setPage(totalPages);
+                    fetchPage(totalPages);
+                  }}
+                />
               </>
             )}
           </>

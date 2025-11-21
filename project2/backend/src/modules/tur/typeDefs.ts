@@ -11,7 +11,7 @@ export const typeDefs = gql`
   }
   enum Vanskelighet {
     LETT
-    MODERAT
+    MIDDELS
     VANSKELIG
   }
   enum TurSort {
@@ -38,6 +38,20 @@ export const typeDefs = gql`
     lat: String
     lon: String
   }
+  type TripTypeFacet {
+    type: String!
+    count: Int!
+  }
+
+  type VanskeFacet {
+    vanskelighetsgrad: String!
+    count: Int!
+  }
+
+  type TripFacets {
+    typeCounts: [TripTypeFacet!]!
+    vanskeCounts: [VanskeFacet!]!
+  }
 
   extend type Query {
     tur(id: ID!): Tur
@@ -46,7 +60,7 @@ export const typeDefs = gql`
       type: TurType
       vanskelighet: Vanskelighet
       lokasjon: String
-      first: Int = 50
+      first: Int = 160
       offset: Int = 0
       sort: TurSort = NAVN_ASC
       lat: String
@@ -59,6 +73,13 @@ export const typeDefs = gql`
       vanskelighet: Vanskelighet
       lokasjon: String
     ): Int!
+
+    tripFacets(
+    q: String
+    lokasjon: String
+    type: TurType
+    vanskelighet: Vanskelighet
+    ) : TripFacets!
   }
 
   extend type Mutation {

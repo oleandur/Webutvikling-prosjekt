@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
 :root {
   --bg: #f7f3ee;
   --surface: #ffffff;
@@ -21,10 +22,7 @@
 * {
   box-sizing: border-box;
 }
-html,
-body {
-  height: 100%;
-}
+
 html,
 body {
   background-color: #f5f8f6;
@@ -32,11 +30,9 @@ body {
   background-image: none;
   background-attachment: fixed;
   background-size: cover;
+  height: 100%;
 }
 
-/* html {
-  overflow-x: hidden;
-} */
 
 header,
 main,
@@ -72,6 +68,11 @@ video,
 iframe {
   max-width: 100%;
   height: auto;
+}
+
+
+.handwritten {
+  font-family: 'Permanent Marker', cursive;
 }
 
 .sr-only {
@@ -364,25 +365,18 @@ body {
 }
 .clear-btn {
   display: block;
-  margin: 1rem auto 0; /* Sentral + litt luft over */
-  padding: 0.65rem 1.4rem;
+  margin: auto; /* Sentral + litt luft over */
 
-  background: var(--accent-soft);
+  background: linear-gradient(180deg, #fbfdff, #eaf3ff);
   color: var(--accent-700);
-  border: 1px solid var(--accent-soft-border);
-  border-radius: 999px;
 
-  font-weight: 700;
-  font-size: 0.95rem;
-  cursor: pointer;
   box-shadow:
     0 1px 1px rgba(198, 90, 46, 0.08),
     inset 0 0 0 1px rgba(255, 255, 255, 0.6);
 
-  transition:
-    transform 0.06s ease,
-    box-shadow 0.15s ease,
-    background 0.2s ease;
+
+  
+
 }
 
 .clear-btn:hover {
@@ -495,4 +489,71 @@ body.dark-mode section.empty-state {
 body.dark-mode section.empty-title {
   background: #3a3a3a;
   color: white;
+}
+
+.searchbar-wrapper {
+  position: relative;
+  width: 100%;          /* lar eksisterende layout (flex / margin: 0 auto osv.) styre bredden */
+}
+
+/* gjør forslagsboksen like bred som selve searchbaren (form-en) */
+.search-suggestions {
+  position: absolute;
+  left: 0;
+  right: 0;             /* => samme bredde som wrapper */
+  top: 100%;
+  margin: 0.25rem auto 0;
+
+  background: white;
+  border-radius: 4px;
+  max-height: 16rem;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  z-index: 20;
+  padding: 0.25rem 0;
+  max-width: 42rem;
+}
+
+.search-suggestions ul {
+  list-style: none;
+  margin:0 ;
+  padding: 0;
+}
+
+.search-suggestion-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.search-suggestion-item:hover,
+.search-suggestion-item:focus-visible {
+  background: #f3f4f6;
+}
+
+.search-suggestions-empty {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.toggle-filters-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.toggle-filters-btn:hover {
+  background: #f3f4f6;
+}
+
+.filters-active-indicator {
+  font-size: 0.8rem;
+  color: #4b5563;
 }

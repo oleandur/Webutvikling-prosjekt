@@ -240,6 +240,22 @@ body.dark-mode .popup{
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
 }
 
+.review_item--mine {
+  outline: 3px solid var(--accent, #0b74de);
+  outline-offset: 2px;
+  border-radius: 8px;
+  position: relative;
+  padding: 0.6rem;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
 .review_header {
   display: flex;
   align-items: center;

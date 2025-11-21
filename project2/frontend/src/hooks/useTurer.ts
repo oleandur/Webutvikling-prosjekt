@@ -1,12 +1,12 @@
 // hooks/useTurer.ts
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useLazyQuery } from "@apollo/client";
-import { GET_TURER, GET_TURER_COUNT } from "../graphql/queries";
+import { GET_TURER_WITH_COUNT } from "../graphql/queries"; // tilpass sti
 import { mapVanske } from "../utils/turUtils";
 import { type Trip } from "../components/trips/TripCard";
 
 export type TurType = "FOT" | "SKI" | "SYKKEL" | "BREVANDRING";
-export type Vanskelighet = "LETT" | "MODERAT" | "VANSKELIG";
+export type Vanskelighet = "LETT" | "MIDDELS" | "VANSKELIG";
 export type TurSort =
   | "LENGDE_ASC"
   | "LENGDE_DESC"
@@ -28,39 +28,33 @@ type TurGql = {
   id: string | number;
   navn: string;
   turtype?: string | null;
-
-  // "flat" felter som mange av dine tidligere mapper brukte
+  lokasjon?: string | null;
   lengdeKm?: number | null;
   tid?: string | null;
   hoydemeter?: number | null;
   bilderGalleri?: string | null;
   bilderSti?: string | null;
-
-  // om API-et senere blir nested:
   info?: { lengde?: number | null; tid?: string | null; høydemeter?: number | null } | null;
   bilder?: { galleri?: string | null; sti?: string | null } | null;
-
   vanskelighetsgrad?: string | null;
   isFavourite?: boolean | null;
   lat?: string | null;
   lon?: string | null;
 };
 
-type GetTurerData = { turer: TurGql[] | null };
-type GetTurerVars = {
+type GetTurerWithCountData = {
+  turer: TurGql[] | null;
+  turerCount: number;
+};
+
+type GetTurerWithCountVars = {
   sok?: string;
   type?: TurType;
   vanskelighet?: Vanskelighet;
+  lokasjon?: string;
   first: number;
   offset: number;
   sort: TurSort;
-};
-
-type GetTurerCountData = { turerCount: number };
-type GetTurerCountVars = {
-  sok?: string;
-  type?: TurType;
-  vanskelighet?: Vanskelighet;
 };
 
 type UseTurerOptions = { PAGE_SIZE: number };
@@ -75,17 +69,17 @@ export function useTurer(
 
   const [totalCount, setTotalCount] = useState<number | null>(null);
 
-  const [loadTurer, { data, loading, error }] = useLazyQuery<GetTurerData, GetTurerVars>(GET_TURER, {
-    fetchPolicy: "cache-and-network",
-  });
-  const [loadCount, { data: countData, loading: loadingCount }] = useLazyQuery<GetTurerCountData, GetTurerCountVars>(
-    GET_TURER_COUNT,
-    { fetchPolicy: "cache-first" }
-  );
+  const [loadTurer, { data, loading, error }] =
+    useLazyQuery<GetTurerWithCountData, GetTurerWithCountVars>(
+      GET_TURER_WITH_COUNT,
+      {
+        fetchPolicy: "cache-and-network",
+      }
+    );
 
   const prevPageSizeRef = useRef(PAGE_SIZE);
 
-  // kjør queries når page/applied endres
+  // Kjør query når page/applied endres
   useEffect(() => {
     const safePage = Math.max(1, page);
     const offset = (safePage - 1) * PAGE_SIZE;
@@ -95,37 +89,28 @@ export function useTurer(
         sok: applied.q || undefined,
         type: applied.type,
         vanskelighet: applied.vanskelighet,
+        lokasjon: undefined,
         first: PAGE_SIZE,
         offset,
         sort: applied.sort,
       },
     });
+  }, [page, applied, PAGE_SIZE, loadTurer]);
 
-    loadCount({
-      variables: {
-        sok: applied.q || undefined,
-        type: applied.type,
-        vanskelighet: applied.vanskelighet,
-      },
-    });
-  }, [page, applied, PAGE_SIZE, loadTurer, loadCount]);
-
+  // Reset side ved nye applied-filtre
   useEffect(() => {
     setPage(1);
   }, [applied]);
 
+  // Håndter endring av PAGE_SIZE (responsiv)
   useEffect(() => {
     if (prevPageSizeRef.current === PAGE_SIZE) return;
 
     setPage((p) => {
       const prevPageSize = prevPageSizeRef.current;
-      // behold “anker”-elementet: første element på gjeldende side
       const firstItemIndex = (Math.max(1, p) - 1) * prevPageSize;
-
-      // ny side gitt nytt PAGE_SIZE
       let nextPage = Math.floor(firstItemIndex / PAGE_SIZE) + 1;
 
-      // clamp til gyldig maks-side hvis vi kjenner totalCount
       if (totalCount != null) {
         const maxPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
         nextPage = Math.min(nextPage, maxPages);
@@ -137,57 +122,54 @@ export function useTurer(
     prevPageSizeRef.current = PAGE_SIZE;
   }, [PAGE_SIZE, totalCount]);
 
-  // oppdater totalCount når den kommer inn
+  // Oppdater totalCount når data kommer
   useEffect(() => {
-    if (countData?.turerCount != null) {
-      setTotalCount(countData.turerCount);
+    if (data?.turerCount != null) {
+      setTotalCount(data.turerCount);
     }
-  }, [countData]);
+  }, [data?.turerCount]);
 
-  // shape turer -> TripCard props
+  // Mappe GraphQL → Trip (brukes av TripCard)
   const trips: Trip[] = useMemo(() => {
-  const list = data?.turer ?? [];
-  return list.map((t): Trip => {
-    // bilder (flat eller nested)
-    const galleri = t.bilderGalleri ?? t.bilder?.galleri ?? "";
-    const sti = t.bilderSti ?? t.bilder?.sti ?? "";
+    const list = data?.turer ?? [];
+    return list.map((t): Trip => {
+      const galleri = t.bilderGalleri ?? t.bilder?.galleri ?? "";
+      const sti = t.bilderSti ?? t.bilder?.sti ?? "";
 
-    // info (flat lengdeKm/hoydemeter eller nested info.*)
-    const lengde =
-      t.lengdeKm != null
-        ? `${t.lengdeKm} km`
-        : t.info?.lengde != null
-        ? `${t.info.lengde} km`
-        : "–";
+      const lengde =
+        t.lengdeKm != null
+          ? `${t.lengdeKm} km`
+          : t.info?.lengde != null
+          ? `${t.info.lengde} km`
+          : "–";
 
-    const tid = t.tid ?? t.info?.tid ?? "–";
+      const tid = t.tid ?? t.info?.tid ?? "–";
 
-    const hoyde =
-      t.hoydemeter != null
-        ? `${t.hoydemeter} hm`
-        : t.info?.høydemeter != null
-        ? `${t.info.høydemeter} hm`
-        : "–";
+      const hoyde =
+        t.hoydemeter != null
+          ? `${t.hoydemeter} hm`
+          : t.info?.høydemeter != null
+          ? `${t.info.høydemeter} hm`
+          : "–";
 
-    return {
-      id: Number(t.id),
-      navn: t.navn,
-      turtype: (t.turtype ?? "ANNET").toString().toLowerCase(),
-      info: { lengde, tid, høydemeter: hoyde },
-      vanskelighetsgrad: mapVanske(t.vanskelighetsgrad ??undefined),
-      bilder: { galleri, sti },
-      isFavourite: Boolean(t.isFavourite),
-      lat: t.lat ?? "",
-      lon: t.lon ?? "",
-    };
-  });
-}, [data]);
+      return {
+        id: Number(t.id),
+        navn: t.navn,
+        lokasjon: t.lokasjon ?? undefined,
+        turtype: (t.turtype ?? "ANNET").toString().toLowerCase(),
+        info: { lengde, tid, høydemeter: hoyde },
+        vanskelighetsgrad: mapVanske(t.vanskelighetsgrad ?? undefined),
+        bilder: { galleri, sti },
+        isFavourite: Boolean(t.isFavourite),
+        lat: t.lat ?? "",
+        lon: t.lon ?? "",
+      };
+    });
+  }, [data]);
 
-  // utregn totalPages
   const totalPages =
     totalCount != null ? Math.max(1, Math.ceil(totalCount / PAGE_SIZE)) : null;
 
-  // helper for neste side
   function goNext() {
     setPage((p) => {
       if (totalPages) return Math.min(totalPages, p + 1);
@@ -196,16 +178,13 @@ export function useTurer(
   }
 
   return {
-    // data
     trips,
-    loading: loading || loadingCount,
+    loading,
     error,
-    // paginering
     page,
     setPage,
     totalPages,
     goNext,
-    // filtre
     applied,
     setApplied,
   };
