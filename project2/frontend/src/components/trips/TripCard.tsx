@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import "../../styles/TripCard.css";
 import FavouriteButton from "./FavouriteButton";
 import { activityIcon, activityLabel, capitalize } from "../../utils/turUtils";
+import { useState } from "react";
+import { useMe } from "../../hooks/useMe";
 
 export type TripInfo = {
   lengde?: string;
@@ -51,6 +53,12 @@ export default function TripCard({ trip }: TripCardProps) {
   const regionLabel = capitalize(lokasjon);
   const actIcon = activityIcon(turtype);
   const difficultyIcon = activityIcon(vanskelighetsgrad);
+
+  const [showPopup, setShowPopup] = useState(false);
+  const handleShowPopup = () => setShowPopup(prev => !prev);
+
+  const { loggedIn } = useMe();
+
   return (
     <li className="cards-list_item">
       <Link
@@ -86,7 +94,9 @@ export default function TripCard({ trip }: TripCardProps) {
                 <p className="turkort_region">{regionLabel}</p>
               </li>
               <li>
-                <FavouriteButton trip={trip} />
+                {loggedIn && (
+                  <FavouriteButton trip={trip} onShowPopup={handleShowPopup}/>
+                )}
               </li>
             </menu>
 
