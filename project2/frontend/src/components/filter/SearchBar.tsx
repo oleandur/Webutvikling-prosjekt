@@ -12,7 +12,7 @@ import {
 } from "react";
 import { useLocations } from "../../context/LocationsContext";
 
-import { useDebounce } from "../../hooks/useDebounce";
+import { useDebounce } from "../../hooks/filter/useDebounce";
 
 
 type Props = {
