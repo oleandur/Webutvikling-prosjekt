@@ -44,6 +44,10 @@ export default function ListPage() {
   const location = useLocation();
   const navigate = useNavigate();
 
+  useEffect(() => {
+    window.scrollTo(0,0);
+  }, [page, filters.activeQ, type, vanskelighet, sort, pageSize]);
+
   function handleClear() {
     navigate({ pathname: location.pathname, search: "" }, { replace: true });
 
