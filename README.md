@@ -134,11 +134,6 @@ Vi benyttet en struktur som gir oversikt og gjør navigasjon i prosjektet enkelt
 
 <details>
 
-├── README.md
-├── docs
-│   ├── commitStyle.md
-│   └── test.md
-└── project2
     ├── backend
     │   ├── src
     │   │   ├── api
