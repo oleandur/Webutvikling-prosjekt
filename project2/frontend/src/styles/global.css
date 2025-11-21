@@ -491,3 +491,8 @@ body.dark-mode select.chip {
 body.dark-mode section.empty-state {
   background: #3a3a3a;
 }
+
+body.dark-mode section.empty-title {
+  background: #3a3a3a;
+  color: white;
+}
