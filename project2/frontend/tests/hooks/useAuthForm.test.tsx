@@ -1,11 +1,12 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import React from 'react'
-import { ApolloClient, ApolloProvider, HttpLink, InMemoryCache } from '@apollo/client'
+import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client'
 import { MemoryRouter } from 'react-router-dom'
 import { useAuthForm } from '../../src/hooks/user/useAuthForm'
 import { server } from '../testServer'
 import { graphql, HttpResponse } from 'msw'
+import { ApolloProvider } from '@apollo/client/react'
 
 function makeClient() {
   return new ApolloClient({
@@ -57,7 +58,7 @@ describe('useAuthForm', () => {
 
     // Ensure server returns success
     server.use(
-      graphql.mutation('Register', () => HttpResponse.json({ data: { register: { user: { id: '1' } } } }))
+      graphql.mutation('Register', () => HttpResponse.json({ data: { register: { user: { id: '1', email: "a@a.no", displayName: "a" } } } }))
     )
 
     await act(async () => {

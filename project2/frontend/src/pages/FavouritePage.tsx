@@ -2,22 +2,21 @@ import { useMemo, useState } from "react";
 import "../styles/global.css";
 import NavBar from "../components/links/NavBar";
 import Footer from "../components/links/Footer";
-import { useQuery } from "@apollo/client";
+
 import { ME } from "../graphql/auth";
 import { useMyFavourites } from "../hooks/favourites/useMyFavourites";
 import FavouriteList from "../components/favourites/FavouriteList";
 import FavouritesEmptyState from "../components/favourites/FavouritesEmptyState";
 import { NavLink } from "react-router-dom";
 import Pagination from "../components/common/Pagination";
+import { useQuery } from "@apollo/client/react";
+import { useMe } from "../hooks/user/useMe";
 
 const PAGE_SIZE = 12;
 
 export default function FavouritePage() {
-  const { data: meData, loading: loadingMe } = useQuery(ME, {
-    fetchPolicy: "cache-and-network",
-  });
-  const loggedIn = !!meData?.me;
-
+  const {me, loggedIn} = useMe();
+  
   const [page, setPage] = useState(1);
 
   const { trips, loading, error, count } = useMyFavourites({
@@ -25,16 +24,15 @@ export default function FavouritePage() {
     offset: (page - 1) * PAGE_SIZE,
   });
 
-  const totalPages =
-    count > 0 ? Math.max(1, Math.ceil(count / PAGE_SIZE)) : 1;
+  const totalPages = count > 0 ? Math.max(1, Math.ceil(count / PAGE_SIZE)) : 1;
 
   const resultsText = useMemo(() => {
-    if (loadingMe || (loggedIn && loading)) return "Laster favoritter…";
+    if (loading || (loggedIn && loading)) return "Laster favoritter…";
     if (!loggedIn) return "Du må være innlogget for å se favoritter.";
     if (error) return "Kunne ikke hente favoritter.";
     if (count === 0) return "Ingen favoritter ennå";
     return `Viser ${trips.length} av ${count} favoritter`;
-  }, [loadingMe, loggedIn, loading, error, trips, count]);
+  }, [loading, loggedIn, loading, error, trips, count]);
 
   return (
     <>

@@ -54,9 +54,9 @@ export default function SelectFilter({
           });
         })()
       : [];
-        const maxLen = Math.max(...options.map((s) => s.length));
-        const nbsp = "\u00A0";
-        const pad = (s: string) => s.padEnd(maxLen + 1, nbsp);
+  const maxLen = Math.max(...options.map((s) => s.length));
+  const nbsp = "\u00A0";
+  const pad = (s: string) => s.padEnd(maxLen + 1, nbsp);
   return (
     <select
       className={className}
@@ -76,9 +76,10 @@ export default function SelectFilter({
               key={opt}
               value={opt}
               aria-label={optionAriaLabels?.[i] ?? opt}
-              disabled={disabledOptions?.includes(opt)}  
+              disabled={disabledOptions?.includes(opt)}
             >
-              {pad(opt.charAt(0).toUpperCase() + opt.slice(1).toLowerCase()) + ` (${count[i]})`}
+              {pad(opt.charAt(0).toUpperCase() + opt.slice(1).toLowerCase()) +
+                ` (${count[i]})`}
             </option>
           ))}
         </>

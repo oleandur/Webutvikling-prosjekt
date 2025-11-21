@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link, NavLink, useNavigate, useParams } from "react-router-dom";
 import "../styles/global.css";
 import "../styles/TripPage.css";
@@ -21,13 +21,7 @@ export default function TripPage() {
   const [showModel, setShowModel] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
 
-  const handleShowPopup = () => setShowPopup(prev => !prev);
-
-  useEffect(() => {
-    document.title = trip
-      ? `${trip.navn} – Turfinder`
-      : "Tur ikke funnet – Turfinder";
-  }, [trip]);
+  const handleShowPopup = () => setShowPopup((prev) => !prev);
 
   if (loading) {
     return (
@@ -144,16 +138,16 @@ export default function TripPage() {
                   </Link>
                 </li>
                 <li>
-                  <FavouriteButton trip={trip} onShowPopup={handleShowPopup}/>
+                  <FavouriteButton trip={trip} onShowPopup={handleShowPopup} />
                 </li>
               </ul>
               <span>
                 {showPopup && (
-                    <span className="popup" >
-                      <p>Du må logge inn for å favoritisere.</p>
-                      <NavLink to="/auth">Logg inn</NavLink>
-                    </span>
-                  )}
+                  <span className="popup">
+                    <p>Du må logge inn for å favoritisere.</p>
+                    <NavLink to="/auth">Logg inn</NavLink>
+                  </span>
+                )}
               </span>
             </nav>
           </section>

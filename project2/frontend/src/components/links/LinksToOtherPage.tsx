@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
-import { ME } from "../../graphql/auth";
-import { useQuery } from "@apollo/client";
+import { useMe } from "../../hooks/user/useMe";
+
 
 type LinksProps = {
   ulClassName?: string;
@@ -11,7 +11,7 @@ export default function LinksToOtherPage({
   ulClassName,
   linkClassName,
 }: LinksProps) {
-  const { data } = useQuery(ME);
+  const { me } = useMe()
 
   return (
     <ul className={ulClassName}>
@@ -36,7 +36,7 @@ export default function LinksToOtherPage({
         </NavLink>
       </li>
       <li>
-        {data?.me ? (
+        {me ? (
           <NavLink to="/user" className={linkClassName}>
             Bruker
           </NavLink>

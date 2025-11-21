@@ -1,16 +1,6 @@
 import { useState } from "react";
 
-const ruleIcons = [
-  "🗺️",
-  "⚖️",
-  "🌨️",
-  "❄️",
-  "🎒",
-  "⚠️",
-  "🧭",
-  "↩️",
-  "🏕️",
-];
+const ruleIcons = ["🗺️", "⚖️", "🌨️", "❄️", "🎒", "⚠️", "🧭", "↩️", "🏕️"];
 
 const fjellvettregler = [
   "Planlegg turen og meld fra hvor du går.",
@@ -21,7 +11,7 @@ const fjellvettregler = [
   "Ta trygge veivalg. Gjenkjenn skredfarlig terreng og usikker is.",
   "Bruk kart og kompass. Vit alltid hvor du er.",
   "Vend i tide, det er ingen skam å snu.",
-  "Spar på kreftene og søk ly om nødvendig."
+  "Spar på kreftene og søk ly om nødvendig.",
 ];
 
 export default function MountainRules() {
@@ -52,7 +42,6 @@ export default function MountainRules() {
 
       <article className="mountain-rules-shell">
         <article className="mountain-rules-inner">
-
           <article className="mountain-rules-nav">
             <button
               type="button"
@@ -78,21 +67,22 @@ export default function MountainRules() {
               ↓
             </button>
           </article>
-        
+
           <aside
             className={`mountain-rule-box ${isAnimating ? "fade-out" : "fade-in"}`}
             aria-live="polite"
           >
             <p className="mountain-rule-label">Fjellvettreglene</p>
-            <p className="mountain-rule-text">{fjellvettregler[currentIndex]}</p>
+            <p className="mountain-rule-text">
+              {fjellvettregler[currentIndex]}
+            </p>
           </aside>
 
-            <article className="mountain-rules-symbol">
-              <span className="mountain-rules-symbol">
-                {ruleIcons[currentIndex]}
-              </span>
-            </article>
-
+          <article className="mountain-rules-symbol">
+            <span className="mountain-rules-symbol">
+              {ruleIcons[currentIndex]}
+            </span>
+          </article>
         </article>
       </article>
     </section>

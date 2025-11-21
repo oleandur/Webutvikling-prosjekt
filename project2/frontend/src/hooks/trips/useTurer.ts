@@ -1,9 +1,10 @@
 // hooks/useTurer.ts
 import { useState, useEffect, useMemo, useRef } from "react";
-import { useLazyQuery } from "@apollo/client";
+
 import { GET_TURER_WITH_COUNT } from "../../graphql/queries"; // tilpass sti
 import { mapVanske } from "../../utils/turUtils";
 import { type Trip } from "../../components/trips/TripCard";
+import { useLazyQuery } from "@apollo/client/react";
 
 export type TurType = "FOT" | "SKI" | "SYKKEL" | "BREVANDRING";
 export type Vanskelighet = "LETT" | "MIDDELS" | "VANSKELIG";
@@ -34,7 +35,11 @@ type TurGql = {
   hoydemeter?: number | null;
   bilderGalleri?: string | null;
   bilderSti?: string | null;
-  info?: { lengde?: number | null; tid?: string | null; høydemeter?: number | null } | null;
+  info?: {
+    lengde?: number | null;
+    tid?: string | null;
+    høydemeter?: number | null;
+  } | null;
   bilder?: { galleri?: string | null; sti?: string | null } | null;
   vanskelighetsgrad?: string | null;
   isFavourite?: boolean | null;
@@ -57,7 +62,7 @@ type GetTurerWithCountVars = {
   sort: TurSort;
 };
 
-type UseTurerOptions = { PAGE_SIZE: number };
+export type UseTurerOptions = { PAGE_SIZE: number };
 
 export function useTurer(
   initialFilters: FiltersState,
@@ -69,13 +74,12 @@ export function useTurer(
 
   const [totalCount, setTotalCount] = useState<number | null>(null);
 
-  const [loadTurer, { data, loading, error }] =
-    useLazyQuery<GetTurerWithCountData, GetTurerWithCountVars>(
-      GET_TURER_WITH_COUNT,
-      {
-        fetchPolicy: "cache-and-network",
-      }
-    );
+  const [loadTurer, { data, loading, error }] = useLazyQuery<
+    GetTurerWithCountData,
+    GetTurerWithCountVars
+  >(GET_TURER_WITH_COUNT, {
+    fetchPolicy: "cache-and-network",
+  });
 
   const prevPageSizeRef = useRef(PAGE_SIZE);
 
@@ -104,23 +108,28 @@ export function useTurer(
 
   // Håndter endring av PAGE_SIZE (responsiv)
   useEffect(() => {
-    if (prevPageSizeRef.current === PAGE_SIZE) return;
+  if (prevPageSizeRef.current === PAGE_SIZE) return;
 
-    setPage((p) => {
-      const prevPageSize = prevPageSizeRef.current;
-      const firstItemIndex = (Math.max(1, p) - 1) * prevPageSize;
-      let nextPage = Math.floor(firstItemIndex / PAGE_SIZE) + 1;
+  setPage((p) => {
+    const prevPageSize = prevPageSizeRef.current;
 
-      if (totalCount != null) {
-        const maxPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
-        nextPage = Math.min(nextPage, maxPages);
-      }
+    // 1-basert indeks for første element på nåværende side
+    const firstItemIndex1 = (Math.max(1, p) - 1) * prevPageSize + 1;
 
-      return nextPage;
-    });
+    // Ny side: rund OPP slik at vi ikke "går bakover" i lista
+    let nextPage = Math.ceil(firstItemIndex1 / PAGE_SIZE);
 
-    prevPageSizeRef.current = PAGE_SIZE;
-  }, [PAGE_SIZE, totalCount]);
+    if (totalCount != null) {
+      const maxPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+      nextPage = Math.min(nextPage, maxPages);
+    }
+
+    return nextPage;
+  });
+
+  prevPageSizeRef.current = PAGE_SIZE;
+}, [PAGE_SIZE, totalCount]);
+
 
   // Oppdater totalCount når data kommer
   useEffect(() => {
@@ -140,8 +149,8 @@ export function useTurer(
         t.lengdeKm != null
           ? `${t.lengdeKm} km`
           : t.info?.lengde != null
-          ? `${t.info.lengde} km`
-          : "–";
+            ? `${t.info.lengde} km`
+            : "–";
 
       const tid = t.tid ?? t.info?.tid ?? "–";
 
@@ -149,8 +158,8 @@ export function useTurer(
         t.hoydemeter != null
           ? `${t.hoydemeter} hm`
           : t.info?.høydemeter != null
-          ? `${t.info.høydemeter} hm`
-          : "–";
+            ? `${t.info.høydemeter} hm`
+            : "–";
 
       return {
         id: Number(t.id),

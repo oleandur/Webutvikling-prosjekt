@@ -10,7 +10,7 @@ main.container_Auth {
   margin: auto;
   margin-bottom: 2rem;
 }
- 
+
 main.container_Auth > header h1 {
   font-size: clamp(1.75rem, 2.5vw, 2.25rem);
   line-height: 1.1;

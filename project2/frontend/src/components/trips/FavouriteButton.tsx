@@ -16,7 +16,7 @@ export default function FavouriteButton({ trip, onShowPopup }: Props) {
     }
   };
 
-return (
+  return (
     <button
       type="button"
       className="fav"

@@ -113,21 +113,18 @@ export const GET_TURER_COUNT = gql`
   }
 `;
 
-
-
-
 export const GET_ALL_LOCATIONS = gql`
   query GetAllLocations {
-    turer {        # ev. trips / allTrips / etc.
+    turer {
+      # ev. trips / allTrips / etc.
       navn
-      lokasjon     # tilpass feltnavn
+      lokasjon # tilpass feltnavn
       turtype
       vanskelighetsgrad
-      
-      
     }
   }
-`;export const GET_SITE_STATS = gql`
+`;
+export const GET_SITE_STATS = gql`
   query SiteStats {
     siteStats {
       turer

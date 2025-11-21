@@ -52,7 +52,7 @@
 @media (min-width: 960px) {
   .innholdsgrid {
     grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
-    grid-template-areas: 
+    grid-template-areas:
       "main side"
       "reviews side";
   }
@@ -116,7 +116,8 @@ menu.knapperad {
 
 /* Knappestiler (bruker eksisterende variabler hvis du har) */
 .knapp,
-.knapp.sekundar, .popup a {
+.knapp.sekundar,
+.popup a {
   display: inline-flex;
   font-size: 0.95rem;
   font-weight: 600;
@@ -163,7 +164,7 @@ menu.knapperad {
   margin-bottom: 0.5rem;
 }
 
-body.dark-mode .popup{
+body.dark-mode .popup {
   background: #3a3a3a;
   color: white;
   box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
@@ -250,10 +251,14 @@ body.dark-mode .popup{
 
 .sr-only {
   position: absolute !important;
-  width: 1px; height: 1px;
-  padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0,0,0,0);
-  white-space: nowrap; border: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .review_header {

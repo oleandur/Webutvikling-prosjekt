@@ -54,8 +54,8 @@ export default function TripCard({ trip }: TripCardProps) {
   const actIcon = activityIcon(turtype);
   const difficultyIcon = activityIcon(vanskelighetsgrad);
 
-  const [showPopup, setShowPopup] = useState(false);
-  const handleShowPopup = () => setShowPopup(prev => !prev);
+  const [, setShowPopup] = useState(false);
+  const handleShowPopup = () => setShowPopup((prev) => !prev);
 
   const { loggedIn } = useMe();
 
@@ -95,7 +95,7 @@ export default function TripCard({ trip }: TripCardProps) {
               </li>
               <li>
                 {loggedIn && (
-                  <FavouriteButton trip={trip} onShowPopup={handleShowPopup}/>
+                  <FavouriteButton trip={trip} onShowPopup={handleShowPopup} />
                 )}
               </li>
             </menu>

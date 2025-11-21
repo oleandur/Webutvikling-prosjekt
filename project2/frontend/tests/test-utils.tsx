@@ -1,6 +1,7 @@
 import { ApolloClient, InMemoryCache, ApolloProvider, HttpLink } from '@apollo/client';
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { LocationsProvider } from '../src/context/LocationsContext';
 
 export function renderWithProviders(ui: React.ReactNode) {
   const client = new ApolloClient({
@@ -9,8 +10,13 @@ export function renderWithProviders(ui: React.ReactNode) {
   });
 
   return render(
+    <MemoryRouter>
     <ApolloProvider client={client}>
-      <MemoryRouter>{ui}</MemoryRouter>
+      <LocationsProvider>
+      {ui}
+      </LocationsProvider>
+
     </ApolloProvider>
+    </MemoryRouter>
   );
 }

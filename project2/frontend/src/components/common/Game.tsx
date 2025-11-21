@@ -290,7 +290,6 @@ function TerminalPanel({
   const inputRef = useRef<HTMLInputElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
-  
   useEffect(() => {
     if (focused) inputRef.current?.focus();
     onFocusChange?.(focused);
@@ -546,54 +545,67 @@ export default function LostDog404Canvas() {
   }, []);
   // Offscreen world
   const redraw = React.useCallback(() => {
-  const ctx = ctxRef.current;
-  const world = worldCanvasRef.current;
-  if (!ctx || !world) return;
+    const ctx = ctxRef.current;
+    const world = worldCanvasRef.current;
+    if (!ctx || !world) return;
 
-  const camX = player.x * TILE + TILE / 2 - VIEW_W / 2;
-  const camY = player.y * TILE + TILE / 2 - VIEW_H / 2;
-  const cam = { x: Math.round(camX), y: Math.round(camY) };
+    const camX = player.x * TILE + TILE / 2 - VIEW_W / 2;
+    const camY = player.y * TILE + TILE / 2 - VIEW_H / 2;
+    const cam = { x: Math.round(camX), y: Math.round(camY) };
 
-  ctx.clearRect(0, 0, VIEW_W, VIEW_H);
-  ctx.fillStyle = COL_PATH;
-  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(world, -cam.x, -cam.y);
+    ctx.clearRect(0, 0, VIEW_W, VIEW_H);
+    ctx.fillStyle = COL_PATH;
+    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(world, -cam.x, -cam.y);
 
-  const toScreen = (wx: number, wy: number) => ({ x: wx - cam.x, y: wy - cam.y });
+    const toScreen = (wx: number, wy: number) => ({
+      x: wx - cam.x,
+      y: wy - cam.y,
+    });
 
-  if (!found) {
-    const d = toScreen(dog.x * TILE, dog.y * TILE);
+    if (!found) {
+      const d = toScreen(dog.x * TILE, dog.y * TILE);
+      const pad = 6;
+      ctx.fillStyle = "#f5f5f5";
+      ctx.fillRect(d.x + pad / 2, d.y + pad / 2, TILE - pad, TILE - pad);
+      ctx.font = "18px system-ui, Apple Color Emoji, Segoe UI Emoji";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("🐕", d.x + TILE / 2, d.y + TILE / 2);
+    }
+
+    const p = toScreen(player.x * TILE, player.y * TILE);
     const pad = 6;
-    ctx.fillStyle = "#f5f5f5";
-    ctx.fillRect(d.x + pad / 2, d.y + pad / 2, TILE - pad, TILE - pad);
-    ctx.font = "18px system-ui, Apple Color Emoji, Segoe UI Emoji";
+    ctx.fillStyle = COL_PLAYER;
+    roundRect(ctx, p.x + pad / 2, p.y + pad / 2, TILE - pad, TILE - pad, 8);
+    ctx.fill();
+
+    // Fog
+    const fogCx = p.x + TILE / 2;
+    const fogCy = p.y + TILE / 2;
+    const g = ctx.createRadialGradient(
+      fogCx,
+      fogCy,
+      0,
+      fogCx,
+      fogCy,
+      FOG_RADIUS
+    );
+    g.addColorStop(0, "rgba(0,0,0,0)");
+    g.addColorStop(
+      Math.max(0, (FOG_RADIUS - 0.5) / FOG_RADIUS),
+      "rgba(0,0,0,0)"
+    );
+    g.addColorStop(1, "rgba(0,0,0,0.9)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+
+    ctx.font = "16px system-ui, Segoe UI, Roboto";
+    ctx.fillStyle = COL_TEXT;
     ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("🐕", d.x + TILE / 2, d.y + TILE / 2);
-  }
-
-  const p = toScreen(player.x * TILE, player.y * TILE);
-  const pad = 6;
-  ctx.fillStyle = COL_PLAYER;
-  roundRect(ctx, p.x + pad / 2, p.y + pad / 2, TILE - pad, TILE - pad, 8);
-  ctx.fill();
-
-  // Fog
-  const fogCx = p.x + TILE / 2;
-  const fogCy = p.y + TILE / 2;
-  const g = ctx.createRadialGradient(fogCx, fogCy, 0, fogCx, fogCy, FOG_RADIUS);
-  g.addColorStop(0, "rgba(0,0,0,0)");
-  g.addColorStop(Math.max(0, (FOG_RADIUS - 0.5) / FOG_RADIUS), "rgba(0,0,0,0)");
-  g.addColorStop(1, "rgba(0,0,0,0.9)");
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-
-  ctx.font = "16px system-ui, Segoe UI, Roboto";
-  ctx.fillStyle = COL_TEXT;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "alphabetic";
-}, [player.x, player.y, dog.x, dog.y, found]);
+    ctx.textBaseline = "alphabetic";
+  }, [player.x, player.y, dog.x, dog.y, found]);
 
   useEffect(() => {
     const off = renderWorldToCanvas(walls, TILE, COL_PATH, COL_WALL);
@@ -606,7 +618,6 @@ export default function LostDog404Canvas() {
     if (!canvasRef.current) return;
     ctxRef.current = setupHiDPICanvas(canvasRef.current, VIEW_W, VIEW_H);
     redraw();
-     
   }, [redraw]);
 
   // Movement (disabled when a modal is open)
@@ -677,10 +688,8 @@ export default function LostDog404Canvas() {
   useEffect(() => {
     if (player.x === dog.x && player.y === dog.y) setFound(true);
     redraw();
-     
   }, [player, dog, found, redraw]);
 
-  
   function roundRect(
     ctx: CanvasRenderingContext2D,
     x: number,
@@ -769,7 +778,10 @@ export default function LostDog404Canvas() {
           </div>
           <div>
             &gt;{" "}
-            <NavLink to="/om" style={{ color: COL_TERM, textDecoration: "none" }}>
+            <NavLink
+              to="/om"
+              style={{ color: COL_TERM, textDecoration: "none" }}
+            >
               om()
             </NavLink>
           </div>
@@ -784,7 +796,10 @@ export default function LostDog404Canvas() {
           </div>
           <div>
             &gt;{" "}
-            <NavLink to="/auth" style={{ color: COL_TERM, textDecoration: "none" }}>
+            <NavLink
+              to="/auth"
+              style={{ color: COL_TERM, textDecoration: "none" }}
+            >
               login()
             </NavLink>
           </div>

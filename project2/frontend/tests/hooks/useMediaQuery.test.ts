@@ -1,10 +1,13 @@
 import { renderHook, act } from "@testing-library/react";
-import { useMediaQuery } from "../../src/hooks/useMediaQuery";
-import { expect, describe, beforeEach, afterEach, it, vi } from "vitest";
+import { useMediaQuery } from "../../src/hooks/common/useMediaQuery";
+import { expect, describe, beforeEach, afterEach, it, vi, Mock } from "vitest";
+
+type MediaQueryListener = (event: { matches: boolean }) => void;
+type MediaQueryListenersMap = Record<string, MediaQueryListener[]>;
 
 describe("useMediaQuery", () => {
-    let mockMatchMedia: any;
-    let listeners: Record<string, Function[]>;
+    let mockMatchMedia: Mock;
+    let listeners: MediaQueryListenersMap;
 
     beforeEach(() => {
         listeners = {};
@@ -13,11 +16,11 @@ describe("useMediaQuery", () => {
             const mql = {
                 media: query,
                 matches: false,
-                addEventListener: vi.fn((event: string, cb: Function) => {
+                addEventListener: vi.fn((event: string, cb: MediaQueryListener) => {
                     listeners[event] = listeners[event] || [];
                     listeners[event].push(cb);
                 }),
-                removeEventListener: vi.fn((event: string, cb: Function) => {
+                removeEventListener: vi.fn((event: string, cb: MediaQueryListener) => {
                     listeners[event] = (listeners[event] || []).filter((f) => f !== cb);
                 }),
             };

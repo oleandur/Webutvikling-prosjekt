@@ -13,7 +13,7 @@ createRoot(document.getElementById("root")!).render(
     <ApolloProvider client={apolloClient}>
       <BrowserRouter basename="/project2">
         <LocationsProvider>
-        <AppRoutes />
+          <AppRoutes />
         </LocationsProvider>
       </BrowserRouter>
     </ApolloProvider>

@@ -10,10 +10,9 @@ import {
   type ChangeEvent,
   type FocusEvent,
 } from "react";
-import { useLocations } from "../../context/LocationsContext";
 
 import { useDebounce } from "../../hooks/filter/useDebounce";
-
+import { useLocations } from "../../hooks/trips/useLocations";
 
 type Props = {
   id?: string;
@@ -41,12 +40,11 @@ export default function SearchBar({
   activeVanskelighet,
 }: Props) {
   const navigate = useNavigate();
-  const {locationsMap, loading} = useLocations();
+  const { locationsMap, loading } = useLocations();
 
   const [inputValue, setInputValue] = useState(value ?? "");
   const [showDropdown, setShowDropdown] = useState(false);
-  const [hasRequestedSuggestions, setHasRequestedSuggestions] =
-    useState(false);
+  const [hasRequestedSuggestions, setHasRequestedSuggestions] = useState(false);
 
   const wrapperRef = useRef<HTMLElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -58,29 +56,29 @@ export default function SearchBar({
   const trimmed = inputValue.trim();
   const rawQuery = trimmed.toLowerCase();
   const query = useDebounce(rawQuery, 200);
-  
 
   const filteredSuggestions = useMemo(() => {
-  if (query.length < MIN_CHARS_FOR_SUGGESTIONS) return [];
+    if (query.length < MIN_CHARS_FOR_SUGGESTIONS) return [];
 
-  return Object.values(locationsMap)
-    .filter((entry) => {
-      // minst én tur som matcher aktive filtre
-      const hasMatchingTrip = entry.trips.some((trip) => {
-        if (activeType && trip.turtype !== activeType) return false;
-        if (activeVanskelighet && trip.vanskelighet !== activeVanskelighet) return false;
-        // søk i navn + lokasjon
-        const q = query.toLowerCase();
-        return (
-          entry.pretty.toLowerCase().includes(q) ||
-          trip.navn.toLowerCase().includes(q)
-        );
-      });
+    return Object.values(locationsMap)
+      .filter((entry) => {
+        // minst én tur som matcher aktive filtre
+        const hasMatchingTrip = entry.trips.some((trip) => {
+          if (activeType && trip.turtype !== activeType) return false;
+          if (activeVanskelighet && trip.vanskelighet !== activeVanskelighet)
+            return false;
+          // søk i navn + lokasjon
+          const q = query.toLowerCase();
+          return (
+            entry.pretty.toLowerCase().includes(q) ||
+            trip.navn.toLowerCase().includes(q)
+          );
+        });
 
-      return hasMatchingTrip;
-    })
-    .map((entry) => entry.pretty);
-}, [query, locationsMap, activeType, activeVanskelighet]);
+        return hasMatchingTrip;
+      })
+      .map((entry) => entry.pretty);
+  }, [query, locationsMap, activeType, activeVanskelighet]);
 
   useEffect(() => {
     console.log("locationsMap ready", Object.keys(locationsMap).length);
@@ -102,24 +100,23 @@ export default function SearchBar({
   }
 
   function handleChange(e: ChangeEvent<HTMLInputElement>) {
-  const next = e.target.value;
-  setInputValue(next);
+    const next = e.target.value;
+    setInputValue(next);
 
-  const trimmedNext = next.trim();
-  const longEnough = trimmedNext.length >= MIN_CHARS_FOR_SUGGESTIONS;
+    const trimmedNext = next.trim();
+    const longEnough = trimmedNext.length >= MIN_CHARS_FOR_SUGGESTIONS;
 
-  if (longEnough) {
-    setShowDropdown(true);
-    if (!hasRequestedSuggestions) {
-      setHasRequestedSuggestions(true);
+    if (longEnough) {
+      setShowDropdown(true);
+      if (!hasRequestedSuggestions) {
+        setHasRequestedSuggestions(true);
+      }
+    } else {
+      setShowDropdown(false);
     }
-  } else {
-    setShowDropdown(false);
   }
-}
-
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   function handleFocus(_e: FocusEvent<HTMLInputElement>) {
-    
     if (trimmed.length > MIN_CHARS_FOR_SUGGESTIONS) {
       setShowDropdown(true);
       if (!hasRequestedSuggestions) {
@@ -191,7 +188,30 @@ export default function SearchBar({
         />
 
         <button type="submit" className="search-submit" aria-label="Søk">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" > <circle cx="11" cy="11" r="7" strokeWidth="2" stroke="currentColor" fill="none" /> <path d="M20 20l-3.5-3.5" strokeWidth="2" stroke="currentColor" fill="none" /> </svg> <span className="sr-only">Søk</span> 
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            aria-hidden="true"
+          >
+            {" "}
+            <circle
+              cx="11"
+              cy="11"
+              r="7"
+              strokeWidth="2"
+              stroke="currentColor"
+              fill="none"
+            />{" "}
+            <path
+              d="M20 20l-3.5-3.5"
+              strokeWidth="2"
+              stroke="currentColor"
+              fill="none"
+            />{" "}
+          </svg>{" "}
+          <span className="sr-only">Søk</span>
         </button>
       </form>
 

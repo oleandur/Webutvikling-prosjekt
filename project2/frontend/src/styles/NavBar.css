@@ -6,8 +6,8 @@
 
   /* Pill-container (lys blå) */
   --nb-pill-bg: rgba(255, 255, 255, 0.55);
---nb-pill-border: rgba(255, 255, 255, 0.35);
---nb-pill-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  --nb-pill-border: rgba(255, 255, 255, 0.35);
+  --nb-pill-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 
   /* Brand/aksent og CTA */
   --nb-brand: #9a4221; /* #c65a2e */
@@ -32,12 +32,11 @@
   z-index: 1000;
 
   /* rektangulær bar som går kant-til-kant */
-   background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-  padding-block: 0;          /* viktig: fjerner gapet på toppen */
-  
+  padding-block: 0; /* viktig: fjerner gapet på toppen */
 }
 
 /* Inner container, sentrert, men ikke pill */
@@ -96,7 +95,7 @@
   gap: var(--nb-gap);
   list-style: none;
   margin: 0;
-  padding: 6px 10px;               /* litt padding inni pillen */
+  padding: 6px 10px; /* litt padding inni pillen */
   font-size: var(--nb-fontsize);
   font-weight: 700;
 
@@ -113,7 +112,6 @@
     inset 0 0 0 1px rgba(255, 255, 255, 0.45);
   width: 42rem;
   margin: auto;
-
 }
 
 /* Menylenker. ren tekst, subtil hover */
@@ -339,6 +337,6 @@ body.dark-mode .navbar_cta {
     gap: 0.5rem;
     align-items: flex-start;
 
-    border-radius: 18px;      /* litt mindre rund på mobil */
+    border-radius: 18px; /* litt mindre rund på mobil */
   }
 }

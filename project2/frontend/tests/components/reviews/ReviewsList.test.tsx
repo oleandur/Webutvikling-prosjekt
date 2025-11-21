@@ -1,12 +1,13 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import ReviewsList from "../../../src/components/reviews/ReviewsList";
+import { renderWithProviders } from "../../test-utils";
 
 const now = new Date().toISOString();
 
 describe("ReviewsList", () => {
   it("renders items with author, rating, and message", () => {
-    render(
+    renderWithProviders(
       <ReviewsList
         items={[
           {

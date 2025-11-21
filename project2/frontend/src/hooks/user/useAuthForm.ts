@@ -53,33 +53,31 @@ export function useAuthForm(initialMode: Mode = "login") {
       navigate("/?resetFilters=1", { replace: true });
     } catch (err: unknown) {
       let msg =
-    typeof err === "string"
-      ? err
-      : err && typeof err === "object" && "message" in err
-      ? String((err as { message?: unknown }).message)
-      : "Ukjent feil";
+        typeof err === "string"
+          ? err
+          : err && typeof err === "object" && "message" in err
+            ? String((err as { message?: unknown }).message)
+            : "Ukjent feil";
 
       if (
-          mode === "login" &&
-          (msg.toLowerCase().includes("invalid") ||
-            msg.toLowerCase().includes("feil") ||
-            msg.toLowerCase().includes("incorrect") ||
-            msg.toLowerCase().includes("not found"))
-        ) {
-          msg = "E-post eller passord er feil";
+        mode === "login" &&
+        (msg.toLowerCase().includes("invalid") ||
+          msg.toLowerCase().includes("feil") ||
+          msg.toLowerCase().includes("incorrect") ||
+          msg.toLowerCase().includes("not found"))
+      ) {
+        msg = "E-post eller passord er feil";
+      } else if (
+        mode === "register" &&
+        (msg.toLowerCase().includes("invalid") ||
+          msg.toLowerCase().includes("feil") ||
+          msg.toLowerCase().includes("incorrect") ||
+          msg.toLowerCase().includes("not found"))
+      ) {
+        msg = "Enten er E-posten ugylde eller så finnes den allerede";
       }
 
-      else if (
-          mode === "register" &&
-          (msg.toLowerCase().includes("invalid") ||
-            msg.toLowerCase().includes("feil") ||
-            msg.toLowerCase().includes("incorrect") ||
-            msg.toLowerCase().includes("not found"))
-        ) {
-          msg = "Enten er E-posten ugylde eller så finnes den allerede";
-      }
-
-    setFormError(msg);
+      setFormError(msg);
     }
   }
 

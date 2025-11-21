@@ -1,10 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import { renderHook, waitFor } from '@testing-library/react'
 import React from 'react'
-import { ApolloClient, ApolloProvider, HttpLink, InMemoryCache } from '@apollo/client'
-import { useReviews } from '../../src/hooks/useReviews'
+import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client'
+import { useReviews } from '../../src/hooks/reviews/useReviews'
 import { server } from '../testServer'
 import { graphql, HttpResponse } from 'msw'
+import { ApolloProvider } from '@apollo/client/react'
 
 function makeClient() {
   return new ApolloClient({
@@ -17,7 +18,7 @@ describe('useReviews', () => {
   it('returns list and summary', async () => {
     server.use(
       graphql.query('ReviewsByTur', () => HttpResponse.json({ data: {
-        reviewsByTur: [ { id: 'r1', turId: 5, rating: 4, createdAt: new Date().toISOString(), melding: 'Bra', user: { id: 'u1', email: 'a@b.no' } } ],
+        reviewsByTur: [ { id: 'r1', turId: 5, rating: 4, createdAt: new Date().toISOString(), melding: 'Bra', user: { id: 'u1', email: 'a@b.no', displayName: 'a' } } ],
         turRating: { turId: 5, count: 1, average: 4 }
       } }))
     )

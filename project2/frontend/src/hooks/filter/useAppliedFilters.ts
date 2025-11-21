@@ -3,19 +3,20 @@ import { TurSort, TurType, Vanskelighet } from "../trips/useTurer";
 import type React from "react";
 
 import type { useFilterState } from "./useFilterState";
-type FiltersApi = ReturnType<typeof useFilterState>;
+
+export type FiltersApi = ReturnType<typeof useFilterState>;
 
 type Applied = {
   q: string;
   type: TurType | undefined;
   vanskelighet: Vanskelighet | undefined;
   sort: TurSort;
-}
+};
 
 export function useAppliedFilters(
   filters: FiltersApi,
   deps: ReadonlyArray<unknown>,
-  setPage:  (n: number | ((p: number) => number)) => void,
+  setPage: (n: number | ((p: number) => number)) => void,
   setApplied: (a: Applied) => void
 ) {
   const { q, type, vanskelighet, sort, activateFiltersOnly } = filters;

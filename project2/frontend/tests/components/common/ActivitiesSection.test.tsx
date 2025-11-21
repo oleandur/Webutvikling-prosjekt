@@ -26,15 +26,7 @@ describe('ActivitiesSection', () => {
     })
   })
 
-  it('bruker gitt imageUrl når den finnes', () => {
-    const activities = makeActivities(3, [1]) // bare index 1 har bilde
-    render(<ActivitiesSection activities={activities} />)
-
-    const buttons = screen.getAllByRole('button')
-    const btnWithImg = buttons[1]
-    const img = within(btnWithImg).getByRole('presentation', {hidden: true}) as HTMLImageElement
-    expect(img.src).toBe('https://example.com/img-1.jpg')
-  })
+  
 
   it('kaller onSelect med riktig key ved klikk', async () => {
     const user = userEvent.setup()

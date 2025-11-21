@@ -43,14 +43,14 @@ exports[`UserProfileCard snapshot > matches snapshot for default view 1`] = `
       <li>
         <button
           aria-pressed="false"
-          class="knapp"
+          class="chip"
         >
           Vis mine omtaler
         </button>
       </li>
       <li>
         <button
-          class="knapp sekundar"
+          class="chip"
         >
           ← Tilbake
         </button>
@@ -113,14 +113,14 @@ exports[`UserProfileCard snapshot > matches snapshot when showing reviews 1`] = 
       <li>
         <button
           aria-pressed="true"
-          class="knapp"
+          class="chip"
         >
-          Vis mine omtaler
+          Skjul mine omtaler
         </button>
       </li>
       <li>
         <button
-          class="knapp sekundar"
+          class="chip"
         >
           ← Tilbake
         </button>

@@ -80,7 +80,9 @@
 
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
 .mountain-rule-box.fade-out {
@@ -117,7 +119,7 @@
 .mountain-rules-symbol span {
   font-size: 3.4rem;
   line-height: 1;
-  filter: drop-shadow(0 4px 18px rgba(0,0,0,0.12));
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.12));
 }
 
 body.dark-mode span {

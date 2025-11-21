@@ -27,8 +27,8 @@ export default function ErrorMessage({
     (typeof error === "string"
       ? error
       : hasMessage(error)
-      ? error.message
-      : "Kunne ikke laste innholdet. Prøv igjen.");
+        ? error.message
+        : "Kunne ikke laste innholdet. Prøv igjen.");
 
   return (
     <section

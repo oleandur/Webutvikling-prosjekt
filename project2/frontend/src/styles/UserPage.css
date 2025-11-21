@@ -119,7 +119,7 @@
   justify-content: flex-end;
 }
 
-.review_tur_navn{
+.review_tur_navn {
   color: #9a4221;
 }
 
@@ -152,5 +152,5 @@ body.dark-mode .review_stars {
 }
 
 body.dark-mode .user_email {
-   color: #e0e0e0;
+  color: #e0e0e0;
 }

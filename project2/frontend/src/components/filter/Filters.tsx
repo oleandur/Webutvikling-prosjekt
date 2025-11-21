@@ -9,12 +9,10 @@ import {
 import { useFilterState } from "../../hooks/filter/useFilterState";
 import SearchBar from "./SearchBar";
 import SelectFilter from "../filter/SelectFilter";
-import {
-  ALL_TYPES,
-  ALL_VANSKE,
-} from "../../utils/turUtils";
-import { useQuery } from "@apollo/client";
+import { ALL_TYPES, ALL_VANSKE } from "../../utils/turUtils";
+
 import { GET_TRIP_FACETS } from "../../graphql/queries";
+import { useQuery } from "@apollo/client/react";
 
 type FiltersProps = {
   filters: ReturnType<typeof useFilterState>;
@@ -31,69 +29,68 @@ export default function Filters({
   onClear,
   canSort,
 }: FiltersProps) {
-  const { q, type, setType, vanskelighet, setVanskelighet, sort, setSort } = filters;
+  const { q, type, setType, vanskelighet, setVanskelighet, sort, setSort } =
+    filters;
   const {
-  data: facetsData,
-  loading: facetsLoading,
-  error: facetsError,
-} = useQuery(GET_TRIP_FACETS, {
-  variables: {
-    q: q ?? null,
-    lokasjon: null,          
-    type: type ?? null,
-    vanskelighet: vanskelighet ?? null,
-  },
-  fetchPolicy: "cache-first",
-});
+    data: facetsData,
+    loading: facetsLoading,
+    error: facetsError,
+  } = useQuery(GET_TRIP_FACETS, {
+    variables: {
+      q: q ?? null,
+      lokasjon: null,
+      type: type ?? null,
+      vanskelighet: vanskelighet ?? null,
+    },
+    fetchPolicy: "cache-first",
+  });
   const [showFilters, setShowFilters] = useState(false);
 
   const hasActiveFilters =
     type !== undefined || vanskelighet !== undefined || sort !== undefined;
   type FacetCounts = Record<string, number>;
 
-const { disabledTypes, disabledVanske } = useMemo(() => {
-  if (facetsError) {
-    return {
-      disabledTypes: [] as TurType[],
-      disabledVanske: [] as Vanskelighet[],
-    };
-  }
+  const { disabledTypes, disabledVanske } = useMemo(() => {
+    if (facetsError) {
+      return {
+        disabledTypes: [] as TurType[],
+        disabledVanske: [] as Vanskelighet[],
+      };
+    }
     if (!facetsData?.tripFacets) {
+      return {
+        disabledTypes: [] as TurType[],
+        disabledVanske: [] as Vanskelighet[],
+      };
+    }
+
+    const typeCounts: FacetCounts = {};
+    for (const f of facetsData.tripFacets.typeCounts) {
+      typeCounts[f.type] = f.count;
+    }
+
+    const vanskeCounts: FacetCounts = {};
+    for (const f of facetsData.tripFacets.vanskeCounts) {
+      vanskeCounts[f.vanskelighetsgrad] = f.count;
+    }
+
     return {
-      disabledTypes: [] as TurType[],
-      disabledVanske: [] as Vanskelighet[],
+      disabledTypes: ALL_TYPES.filter((t) => (typeCounts[t] ?? 0) === 0),
+      disabledVanske: ALL_VANSKE.filter((v) => (vanskeCounts[v] ?? 0) === 0),
     };
-  }
+  }, [facetsData, facetsError]);
 
-  const typeCounts: FacetCounts = {};
-  for (const f of facetsData.tripFacets.typeCounts) {
-    typeCounts[f.type] = f.count;
-  }
+  const typeCountMap: Record<string, number> = {};
+  const vanskeCountMap: Record<string, number> = {};
 
-  const vanskeCounts: FacetCounts = {};
-  for (const f of facetsData.tripFacets.vanskeCounts) {
-    vanskeCounts[f.vanskelighetsgrad] = f.count;
+  if (facetsData?.tripFacets) {
+    for (const f of facetsData.tripFacets.typeCounts) {
+      typeCountMap[f.type] = f.count;
+    }
+    for (const f of facetsData.tripFacets.vanskeCounts) {
+      vanskeCountMap[f.vanskelighetsgrad] = f.count;
+    }
   }
-
-  return {
-    disabledTypes: ALL_TYPES.filter((t) => (typeCounts[t] ?? 0) === 0),
-    disabledVanske: ALL_VANSKE.filter(
-      (v) => (vanskeCounts[v] ?? 0) === 0
-    ),
-  };
-}, [facetsData]);
-
-const typeCountMap: Record<string, number> = {};
-const vanskeCountMap: Record<string, number> = {};
-
-if (facetsData?.tripFacets) {
-  for (const f of facetsData.tripFacets.typeCounts) {
-    typeCountMap[f.type] = f.count;
-  }
-  for (const f of facetsData.tripFacets.vanskeCounts) {
-    vanskeCountMap[f.vanskelighetsgrad] = f.count;
-  }
-}
 
   return (
     <>
@@ -105,8 +102,8 @@ if (facetsData?.tripFacets) {
           to="/liste"
           param="q"
           value={q ?? ""}
-          activeType= {type?.toString()}
-          activeVanskelighet= {vanskelighet?.toString()}
+          activeType={type?.toString()}
+          activeVanskelighet={vanskelighet?.toString()}
         />
       </nav>
 
@@ -160,7 +157,7 @@ if (facetsData?.tripFacets) {
                   value={type}
                   onChange={(val) => setType(val as TurType | undefined)}
                   options={["FOT", "SKI", "SYKKEL", "BREVANDRING"]}
-                  count = {["FOT", "SKI", "SYKKEL", "BREVANDRING"].map((t) => {
+                  count={["FOT", "SKI", "SYKKEL", "BREVANDRING"].map((t) => {
                     const c = typeCountMap[t] ?? 0;
                     return c > 0 ? `${c}` : `0`;
                   })}
@@ -182,7 +179,7 @@ if (facetsData?.tripFacets) {
                     setVanskelighet(val as Vanskelighet | undefined)
                   }
                   options={["LETT", "MIDDELS", "VANSKELIG"]}
-                  count = {["LETT", "MIDDELS", "VANSKELIG"].map((t) => {
+                  count={["LETT", "MIDDELS", "VANSKELIG"].map((t) => {
                     const c = vanskeCountMap[t] ?? 0;
                     return c > 0 ? `${c}` : `0`;
                   })}

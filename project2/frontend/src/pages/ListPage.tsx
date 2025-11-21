@@ -45,13 +45,13 @@ export default function ListPage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    window.scrollTo(0,0);
+    window.scrollTo(0, 0);
   }, [page, filters.activeQ, type, vanskelighet, sort, pageSize]);
 
   function handleClear() {
     navigate({ pathname: location.pathname, search: "" }, { replace: true });
 
-    const reset = clearFilters(); 
+    const reset = clearFilters();
     filters.setQ("");
     setPage(1);
     setApplied(reset);

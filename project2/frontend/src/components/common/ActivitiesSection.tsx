@@ -24,8 +24,7 @@ export default function ActivitiesSection({ activities, onSelect }: Props) {
         >
           <img
             src={a.imageUrl ?? placeholders[i % placeholders.length]}
-            alt=""
-            aria-hidden="true"
+            alt= ""
             loading="lazy"
           />
           <span>{a.label}</span>

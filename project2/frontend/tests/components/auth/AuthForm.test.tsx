@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import AuthForm from "../../../src/components/user/AuthForm";
+import { MemoryRouter } from "react-router-dom";
 
 describe("AuthForm", () => {
   it("renders fields and calls submit and switch", () => {
@@ -18,6 +19,7 @@ describe("AuthForm", () => {
     };
 
     render(
+      <MemoryRouter>
       <AuthForm
         mode="login"
         title="Logg inn"
@@ -27,6 +29,7 @@ describe("AuthForm", () => {
         onSubmit={onSubmit}
         onSwitchMode={onSwitchMode}
       />
+      </MemoryRouter>
     );
 
     expect(screen.getByLabelText(/e-post/i)).toBeInTheDocument();

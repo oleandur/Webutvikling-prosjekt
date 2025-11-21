@@ -1,4 +1,5 @@
-import { useQuery } from "@apollo/client";
+
+import { useQuery } from "@apollo/client/react";
 import { ME } from "../../graphql/auth";
 
 export type ReviewUser = {
@@ -19,12 +20,12 @@ export type ReviewItem = {
 export default function ReviewsList({ items }: { items: ReviewItem[] }) {
   const { data: meData } = useQuery(ME);
   const myId = meData?.me?.id;
-  
+
   return (
     <ul className="reviews_list" aria-label="Omtaleliste">
       {items.map((r) => {
         const isMine = myId != null && String(r.user.id) === String(myId);
-        
+
         return (
           <li
             key={r.id}

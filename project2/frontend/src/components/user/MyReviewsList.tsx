@@ -1,6 +1,6 @@
 import "../../styles/UserPage.css";
 import { NavLink } from "react-router-dom";
-import "../../styles/global.css"
+import "../../styles/global.css";
 
 export type Review = {
   id: string | number;
@@ -16,11 +16,10 @@ type Props = {
   reviews: Review[];
 };
 export function MyReviewsList({ loading, error, reviews }: Props) {
-
   function truncateChars(text: string, maxChars: number): string {
-  if (text.length <= maxChars) return text;
-  return text.slice(0, maxChars) + "…";
-}
+    if (text.length <= maxChars) return text;
+    return text.slice(0, maxChars) + "…";
+  }
 
   return (
     <section className="user_reviews" aria-labelledby="user-reviews-title">

@@ -35,11 +35,16 @@ describe("Filters", () => {
         resultsText="42 treff"
         onFilterSubmit={onFilterSubmit}
         onClear={onClear}
+        canSort={true}
       />
     );
 
     // Search landmark
     expect(screen.getByRole("search")).toBeInTheDocument();
+
+    // 👉 Open the filters so the selects are rendered
+    const toggleButton = screen.getByRole("button", { name: /vis filtre/i });
+    fireEvent.click(toggleButton);
 
     // First select: turtype
     const selects = screen.getAllByRole("combobox");

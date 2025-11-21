@@ -1,3 +1,4 @@
+import { LocationTrip } from "../context/LocationTypes";
 import { TurType, Vanskelighet } from "../hooks/trips/useTurer";
 
 export function capitalize(s: string): string {
@@ -51,17 +52,11 @@ export function mapVanske(v?: string): "lett" | "middels" | "vanskelig" {
   }
 }
 
-
 export const ALL_TYPES: TurType[] = ["FOT", "SKI", "SYKKEL", "BREVANDRING"];
 export const ALL_VANSKE: Vanskelighet[] = ["LETT", "MIDDELS", "VANSKELIG"];
 
-export function getTripType(trip: any): TurType | undefined {
-  const raw =
-    trip.type ??
-    trip.turtype ??
-    trip.meta?.type ??
-    trip.meta?.turtype ??
-    trip.meta?.typeCode;
+export function getTripType(trip: LocationTrip): TurType | undefined {
+  const raw = trip.turtype;
 
   if (typeof raw === "string") {
     const upper = raw.toUpperCase();
@@ -76,24 +71,11 @@ export function getTripType(trip: any): TurType | undefined {
     if (norm.startsWith("brev")) return "BREVANDRING";
   }
 
-  const label = trip.meta?.typeLabel;
-  if (typeof label === "string") {
-    const norm = label.trim().toLowerCase();
-    if (norm.startsWith("fot")) return "FOT";
-    if (norm.startsWith("ski")) return "SKI";
-    if (norm.startsWith("sykkel")) return "SYKKEL";
-    if (norm.startsWith("brev")) return "BREVANDRING";
-  }
-
   return undefined;
 }
 
-export function getTripVanske(trip: any): Vanskelighet | undefined {
-  const raw =
-    trip.vanskelighet ??
-    trip.vanskelighetsgrad ??
-    trip.meta?.vanskelighetsgrad ??
-    trip.meta?.vanske;
+export function getTripVanske(trip: LocationTrip): Vanskelighet | undefined {
+  const raw = trip.vanskelighetsgrad;
 
   if (typeof raw === "string") {
     const upper = raw.toUpperCase();

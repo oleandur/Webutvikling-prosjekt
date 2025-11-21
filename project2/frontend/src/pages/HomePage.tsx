@@ -58,7 +58,7 @@ export default function HomePage() {
           />
         </section>
         <section className="mountain-rules section">
-          <MountainRules/>
+          <MountainRules />
         </section>
 
         <section
