@@ -1,6 +1,6 @@
 import type { Pool } from "pg";
 import * as repo from "./repo.js";
-import { mapRow, sortToSql, toDbTurtype, toDbVanske } from "./mappers.js";
+import { fromDbTurtype, fromDbVanske, mapRow, sortToSql, toDbTurtype, toDbVanske } from "./mappers.js";
 
 type Ctx = {
   pool: Pool;
@@ -36,7 +36,7 @@ export async function listTurer(
         ? toDbVanske[args.vanskelighet]
         : undefined,
       lokasjon: args.lokasjon,
-      first: args.first ?? 50,
+      first: args.first ?? 160,
       offset: args.offset ?? 0,
       orderBy,
     },
@@ -60,6 +60,50 @@ export async function turerCount(
     vanskelighet: args.vanskelighet ? toDbVanske[args.vanskelighet] : undefined,
     lokasjon: args.lokasjon,
   });
+}
+
+export async function tripFacets(
+  ctx: Ctx,
+  args: {
+    q?: string;
+    lokasjon?: string;
+    type?: string;
+    vanskelighet?: string;
+  }
+) {
+  const baseFilter = {
+    q: args.q ?? null,
+    lokasjon: args.lokasjon ?? null,
+  };
+
+  const dbType = args.type ? toDbTurtype[args.type] : null;
+  const dbVanske = args.vanskelighet ? toDbVanske[args.vanskelighet] : null;
+
+  const [typeRows, vanskeRows] = await Promise.all([
+    repo.facetCountsByType(ctx.pool, {
+      ...baseFilter,
+      type: null,
+      vanskelighet: dbVanske,
+    }),
+    repo.facetCountsByVanskelighet(ctx.pool, {
+      ...baseFilter,
+      type: dbType,
+      vanskelighet: null,
+    }),
+  ]);
+
+  return {
+    typeCounts: typeRows.map((r) => ({
+      type: fromDbTurtype[r.type] ?? r.type.toUpperCase(),
+      count: r.count,
+    })),
+    vanskeCounts: vanskeRows.map((r) => ({
+      vanskelighetsgrad:
+        fromDbVanske[r.vanskelighetsgrad] ??
+        r.vanskelighetsgrad.toUpperCase(),
+      count: r.count,
+    })),
+  };
 }
 
 export async function upsertTur(
