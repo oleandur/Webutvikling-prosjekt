@@ -22,6 +22,10 @@ export default function Pagination({
   const atFirst = currentPage <= 1;
   const atLast = totalPages != null ? currentPage >= totalPages : false;
 
+  if (totalPages !== null && totalPages <= 1) {
+    return null;
+  }
+
   return (
     <nav
       className="pagination"
