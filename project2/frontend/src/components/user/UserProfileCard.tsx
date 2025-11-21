@@ -37,7 +37,7 @@ export function UserProfileCard({
       >
         <li>
           <button
-            className="knapp"
+            className="chip"
             onClick={onShowReviews}
             aria-pressed={showingReviews}
           >
@@ -45,7 +45,7 @@ export function UserProfileCard({
           </button>
         </li>
         <li>
-          <button className="knapp sekundar" onClick={onBack}>
+          <button className="chip" onClick={onBack}>
             ← Tilbake
           </button>
         </li>
