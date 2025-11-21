@@ -81,3 +81,19 @@ export async function listFavouritesRaw(
   );
   return rows;
 }
+
+export async function countFavouriteTrips(
+  pool: Pool,
+  userId: string
+): Promise<number> {
+  const { rows } = await pool.query<{ count: number }>(
+    `
+    SELECT COUNT(*)::int AS count
+    FROM public.favourites
+    WHERE user_id=$1
+    `,
+    [userId]
+  );
+
+  return rows[0]?.count ?? 0;
+}

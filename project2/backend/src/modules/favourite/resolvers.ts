@@ -14,6 +14,12 @@ export const resolvers = {
       ctx: GraphQLContext
     ) => service.myFavouriteTrips(ctx, args),
 
+    myFavouriteTripsTotal: (
+      _: unknown,
+      __: unknown,
+      ctx: GraphQLContext
+    ) => service.myFavouriteTripsTotal(ctx),
+
     myFavourites: (
       _: unknown,
       args: { first?: number; offset?: number },

@@ -31,14 +31,7 @@ export default function ReviewsSection({ turId }: Props) {
   const list: ReviewItem[] = (data?.reviewsByTur ?? []) as ReviewItem[];
   const summary = data?.turRating;
 
-  // Pagination componenter <
   const totalPages = summary ? Math.max(1, Math.ceil(summary.count / PAGE_SIZE)) : 1;
-
-  useEffect(() => {
-    if (currentPage > totalPages) {
-      setCurrentPage(totalPages);
-    }
-  }, [currentPage, totalPages]);
 
   // Finn min review (om jeg er innlogget)
   const myReview = useMemo(() => {
