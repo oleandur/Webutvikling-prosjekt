@@ -3,27 +3,20 @@ body {
 }
 
 main.container_Auth {
-  background: #fff;
+  background: var(--panel, #fafafa);
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(16, 24, 40, 0.08);
   padding: clamp(1.25rem, 2.5vw, 2rem);
   margin: auto;
+  margin-bottom: 2rem;
 }
-
+ 
 main.container_Auth > header h1 {
   font-size: clamp(1.75rem, 2.5vw, 2.25rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: #111827;
   font-weight: 700;
-}
-
-.container_Auth {
-  background: var(--panel, #fafafa);
-}
-
-.container_Auth {
-  background: var(--panel, #fafafa);
 }
 
 .chip_Auth {
@@ -128,13 +121,13 @@ menu[type="toolbar"] li:nth-child(3) .chip {
 }
 
 form [role="alert"] {
-  color: #b00020 !important; /* overstyr inline */
+  color: #b00020 !important;
   margin-top: 0.25rem !important;
   font-size: 0.95rem;
 }
 
 #form-help {
-  color: #667085 !important; /* overstyr inline #666 */
+  color: #667085 !important;
   margin-top: 0.75rem !important;
   text-align: left;
   font-size: 0.95rem;
