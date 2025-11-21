@@ -10,7 +10,6 @@ import {
   type ChangeEvent,
   type FocusEvent,
 } from "react";
-import { type TurType, type Vanskelighet } from "../../hooks/useTurer";
 import { useLocations } from "../../context/LocationsContext";
 
 type Props = {

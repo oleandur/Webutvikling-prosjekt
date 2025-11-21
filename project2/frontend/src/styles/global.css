@@ -232,6 +232,8 @@ h3 {
     transform 0.06s ease,
     box-shadow 0.15s ease,
     background 0.2s ease;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
 }
 
 .chip:active {
