@@ -14,7 +14,7 @@ const placeholders: string[] = [
 
 export default function ActivitiesSection({ activities, onSelect }: Props) {
   return (
-    <div className="activities">
+    <section className="activities">
       {activities.map((a, i) => (
         <button
           key={a.key}
@@ -31,6 +31,6 @@ export default function ActivitiesSection({ activities, onSelect }: Props) {
           <span>{a.label}</span>
         </button>
       ))}
-    </div>
+    </section>
   );
 }
