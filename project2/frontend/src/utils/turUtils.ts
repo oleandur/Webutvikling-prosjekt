@@ -1,4 +1,4 @@
-import { TurType, Vanskelighet } from "../hooks/useTurer";
+import { TurType, Vanskelighet } from "../hooks/trips/useTurer";
 
 export function capitalize(s: string): string {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";

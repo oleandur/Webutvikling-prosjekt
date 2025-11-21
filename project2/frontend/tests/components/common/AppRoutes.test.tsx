@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { renderWithProviders } from "../../test-utils";
-import AppRoutes from "../../../src/components/common/AppRoutes";
+import AppRoutes from "../../../src/components/links/AppRoutes";
 
 // Smoke test to ensure routes render without crashing at '/'
 describe("AppRoutes", () => {

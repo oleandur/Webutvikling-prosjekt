@@ -5,8 +5,8 @@ import {
   type TurType,
   type Vanskelighet,
   type TurSort,
-} from "../../hooks/useTurer";
-import { useFilterState } from "../../hooks/useFilterState";
+} from "../../hooks/trips/useTurer";
+import { useFilterState } from "../../hooks/filter/useFilterState";
 import SearchBar from "./SearchBar";
 import SelectFilter from "../filter/SelectFilter";
 import {

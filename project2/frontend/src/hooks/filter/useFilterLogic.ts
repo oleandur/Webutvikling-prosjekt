@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import type { TurType, Vanskelighet, TurSort } from "./useTurer";
+import type { TurType, Vanskelighet, TurSort } from "../trips/useTurer";
 
 type FilterLogicInit = {
   q?: string;

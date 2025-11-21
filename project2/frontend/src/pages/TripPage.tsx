@@ -3,9 +3,9 @@ import { Link, NavLink, useNavigate, useParams } from "react-router-dom";
 import "../styles/global.css";
 import "../styles/TripPage.css";
 
-import NavBar from "../components/common/NavBar";
-import Footer from "../components/common/Footer";
-import { useTur } from "../hooks/useTur";
+import NavBar from "../components/links/NavBar";
+import Footer from "../components/links/Footer";
+import { useTur } from "../hooks/trips/useTur";
 import { activityIcon, activityLabel, capitalize } from "../utils/turUtils";
 import ReviewsSection from "../components/reviews/ReviewsSection";
 import ErrorBoundary from "../components/ui/ErrorBoundary";

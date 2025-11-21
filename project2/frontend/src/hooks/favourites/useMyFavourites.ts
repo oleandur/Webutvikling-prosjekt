@@ -1,8 +1,8 @@
 // useMyFavourites.ts
 import { useMemo } from "react";
 import { useQuery } from "@apollo/client";
-import { GET_MY_FAVOURITE_TRIPS } from "../graphql/favourite";
-import type { Trip } from "../components/trips/TripCard";
+import { GET_MY_FAVOURITE_TRIPS } from "../../graphql/favourite";
+import type { Trip } from "../../components/trips/TripCard";
 
 type MyFavGql = {
   id: string | number;

@@ -1,5 +1,5 @@
 import type { Trip } from "./TripCard";
-import { useFavourite } from "../../hooks/useFavourite";
+import { useFavourite } from "../../hooks/favourites/useFavourite";
 
 type Props = { trip: Trip; onShowPopup: () => void };
 

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery } from "@apollo/client";
 import { useNavigate } from "react-router-dom";
-import { LOGIN, REGISTER, ME } from "../graphql/auth";
+import { LOGIN, REGISTER, ME } from "../../graphql/auth";
 
 export type Mode = "login" | "register";
 

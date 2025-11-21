@@ -3,14 +3,14 @@ import "../styles/HomePage.css";
 import "../styles/ActivitiesSection.css";
 import "../styles/MountainRules.css";
 
-import NavBar from "../components/common/NavBar";
+import NavBar from "../components/links/NavBar";
 import ActivitiesSection from "../components/common/ActivitiesSection";
-import Footer from "../components/common/Footer";
-import SearchBar from "../components/common/SearchBar";
+import Footer from "../components/links/Footer";
+import SearchBar from "../components/filter/SearchBar";
 import MountainRules from "../components/common/MountainRules";
 import { createSearchParams, useNavigate } from "react-router-dom";
-import { useSiteStats } from "../hooks/useSiteStats";
-import { useResetFilters } from "../hooks/useResetFilters";
+import { useSiteStats } from "../hooks/common/useSiteStats";
+import { useResetFilters } from "../hooks/filter/useResetFilters";
 
 const FALLBACK_HERO =
   "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Coastline_of_Raftsundet_at_Digermulen_in_V%C3%A5gan%2C_Nordland%2C_Norway%2C_2022_June.jpg/1280px-Coastline_of_Raftsundet_at_Digermulen_in_V%C3%A5gan%2C_Nordland%2C_Norway%2C_2022_June.webp";

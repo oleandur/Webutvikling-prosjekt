@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import "../styles/global.css";
-import NavBar from "../components/common/NavBar";
-import Footer from "../components/common/Footer";
+import NavBar from "../components/links/NavBar";
+import Footer from "../components/links/Footer";
 import { useQuery } from "@apollo/client";
 import { ME } from "../graphql/auth";
-import { useMyFavourites } from "../hooks/useMyFavourites";
+import { useMyFavourites } from "../hooks/favourites/useMyFavourites";
 import FavouriteList from "../components/favourites/FavouriteList";
 import FavouritesEmptyState from "../components/favourites/FavouritesEmptyState";
 import { NavLink } from "react-router-dom";

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import "../../styles/NavBar.css";
-import DarkModeButton from "./DarkModeButton";
+import DarkModeButton from "../common/DarkModeButton";
 import { useState } from "react";
 import Links from "./LinksToOtherPage";
 

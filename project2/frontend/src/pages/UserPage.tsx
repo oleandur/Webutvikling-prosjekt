@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { ApolloError, useLazyQuery } from "@apollo/client";
 import { Link, useNavigate } from "react-router-dom";
-import NavBar from "../components/common/NavBar";
-import Footer from "../components/common/Footer";
-import { useMe } from "../hooks/useMe";
-import { useLogout } from "../hooks/useLogout";
+import NavBar from "../components/links/NavBar";
+import Footer from "../components/links/Footer";
+import { useMe } from "../hooks/user/useMe";
+import { useLogout } from "../hooks/user/useLogout";
 import { MY_REVIEWS } from "../graphql/user";
 import Pagination from "../components/common/Pagination";
 import { UserProfileCard } from "../components/user/UserProfileCard";

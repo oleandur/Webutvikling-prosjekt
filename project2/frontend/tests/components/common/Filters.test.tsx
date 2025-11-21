@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { screen, fireEvent } from "@testing-library/react";
 import { renderWithProviders } from "../../test-utils";
-import Filters from "../../../src/components/common/Filters";
-type FiltersType = ReturnType<typeof import("../../../src/hooks/useFilterState").useFilterState>;
+import Filters from "../../../src/components/filter/Filters";
+type FiltersType = ReturnType<typeof import("../../../src/hooks/filter/useFilterState").useFilterState>;
 
 type MockFilters = {
   q: string;
