@@ -352,7 +352,7 @@ function TerminalPanel({
       return;
     }
     if (c === "home()") {
-      navigateTo("/");
+      navigateTo("/?resetFilters=1");
       printOut("> navigating: /");
       return;
     }

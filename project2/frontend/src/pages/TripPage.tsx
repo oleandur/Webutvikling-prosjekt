@@ -65,7 +65,7 @@ export default function TripPage() {
           <nav aria-label="Brødsmuler" className="breadcrumbs">
             <ol>
               <li>
-                <Link to="/">Forside</Link>
+                <Link to="/?resetFilters=1">Forside</Link>
               </li>
               <li aria-current="page">Ukjent tur</li>
             </ol>
@@ -75,7 +75,7 @@ export default function TripPage() {
             Beklager, turen med id <code>{id}</code> finnes ikke.
           </p>
           <p>
-            <Link className="link" to="/">
+            <Link className="link" to="/?resetFilters=1">
               Tilbake til forsiden
             </Link>
           </p>
