@@ -40,7 +40,7 @@ describe('Enum mappers', () => {
   describe('toDbVanske', () => {
     it('mapper GraphQL vanskelighetsgrad til database format', () => {
       expect(toDbVanske.LETT).toBe('lett');
-      expect(toDbVanske.MODERAT).toBe('moderat');
+      expect(toDbVanske.MODERAT).toBe('middels');
       expect(toDbVanske.VANSKELIG).toBe('vanskelig');
     });
   });
@@ -48,7 +48,7 @@ describe('Enum mappers', () => {
   describe('fromDbVanske', () => {
     it('mapper database vanskelighetsgrad til GraphQL format', () => {
       expect(fromDbVanske.lett).toBe('LETT');
-      expect(fromDbVanske.moderat).toBe('MODERAT');
+      expect(fromDbVanske.moderat).toBe('MIDDELS');
       expect(fromDbVanske.vanskelig).toBe('VANSKELIG');
     });
   });
@@ -81,7 +81,7 @@ describe('mapRow', () => {
       lengdeKm: 5.5,
       hoydemeter: 300,
       tid: '2 timer',
-      vanskelighetsgrad: 'MODERAT',
+      vanskelighetsgrad: 'MIDDELS',
       bilderSti: '/images/test.jpg',
       bilderGalleri: '/gallery/test',
       lat: null,

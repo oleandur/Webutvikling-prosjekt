@@ -3,7 +3,7 @@ import http from "http";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { ApolloServer } from "@apollo/server";
-import { expressMiddleware, type ExpressContextFunctionArgument, } from "@apollo/server/express4";
+import { expressMiddleware, type ExpressContextFunctionArgument, } from "@as-integrations/express4";
 import { ApolloServerPluginDrainHttpServer } from "@apollo/server/plugin/drainHttpServer";
 import type { GraphQLFormattedError } from "graphql";
 import { typeDefs, resolvers } from "../../src/api/schema.js";
