@@ -15,16 +15,14 @@
   --brand: #9a4221; /* #c65a2e */ /* oransje hovedfarge */
   --brand-700: #9a4221;
   --brand-50: #fff0e9;
+  --icon-color: #0e1116;
 }
 
 /* Grunnstil */
 * {
   box-sizing: border-box;
 }
-html,
-body {
-  height: 100%;
-}
+
 html,
 body {
   background-color: #f5f8f6;
@@ -32,11 +30,8 @@ body {
   background-image: none;
   background-attachment: fixed;
   background-size: cover;
+  height: 100%;
 }
-
-/* html {
-  overflow-x: hidden;
-} */
 
 header,
 main,
@@ -72,6 +67,10 @@ video,
 iframe {
   max-width: 100%;
   height: auto;
+}
+
+.handwritten {
+  font-family: "Segoe Script", sans-serif;
 }
 
 .sr-only {
@@ -231,6 +230,9 @@ h3 {
     transform 0.06s ease,
     box-shadow 0.15s ease,
     background 0.2s ease;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
 }
 
 .chip:active {
@@ -254,6 +256,13 @@ select.chip {
 select.chip:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+
+.chip--sort option {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+  white-space: pre;
 }
 
 .clear {
@@ -351,8 +360,8 @@ body {
 }
 .clear-btn {
   display: block;
-  margin: 1rem auto 0; /* Sentral + litt luft over */
-  padding: 0.65rem 1.4rem;
+  /* margin: 1rem auto 0 */ /* Sentral + litt luft over */
+  /*  padding: 0.65rem 1.4rem; */
 
   background: var(--accent-soft);
   color: var(--accent-700);
@@ -432,11 +441,40 @@ body {
 }
 
 body.dark-mode {
+  --bg: #05070b;
+  --surface: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: #1f2937;
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+
+  --accent: #f97316;
+  --accent-700: #ea580c;
+  --accent-soft: rgba(249, 115, 22, 0.12);
+  --accent-soft-border: rgba(249, 115, 22, 0.35);
+
+  /* navbar + pill */
+  --nb-bg: #020617;
+  --nb-fg: #e5e7eb;
+  --nb-pill-bg: rgba(15, 23, 42, 0.96);
+  --nb-pill-border: rgba(148, 163, 184, 0.35);
+  --nb-cta-bg: #f97316;
+  --nb-cta-bg-hover: #ea580c;
+  --nb-cta-fg: #0b1020;
+  --icon-color: #f5f5f5;
+}
+
+body.dark-mode {
   background-color: #1e1e1e;
   color: #e0e0e0;
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
+}
+
+html,
+body {
+  background-color: var(--bg);
 }
 
 body.dark-mode .community-stat-number {
@@ -451,6 +489,10 @@ body.dark-mode .sr-only {
 }
 body.dark-mode .article-login-needed {
   background: #3a3a3a;
+}
+
+body.dark-mode .results-info {
+  color: white;
 }
 
 body.dark-mode footer {
@@ -477,4 +519,115 @@ body.dark-mode select.chip {
 
 body.dark-mode section.empty-state {
   background: #3a3a3a;
+}
+
+body.dark-mode .search-input {
+  background: #020617;
+  border-color: #1f2937;
+  color: var(--text);
+}
+
+body.dark-mode .search-input::placeholder {
+  color: #6b7280;
+}
+
+body.dark-mode .search-submit {
+  background: #111827;
+  border-color: #1f2937;
+  color: #f97316;
+}
+
+/* Filter-chips */
+body.dark-mode .chip {
+  background: #020617;
+  border-color: #1f2937;
+  color: #e5e7eb;
+  box-shadow: none;
+}
+
+body.dark-mode .chip.is-active {
+  background: rgba(249, 115, 22, 0.12);
+  border-color: rgba(249, 115, 22, 0.7);
+  color: #fed7aa;
+}
+
+.searchbar-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 42rem; /* lar eksisterende layout (flex / margin: 0 auto osv.) styre bredden */
+  margin: auto;
+}
+
+/* gjør forslagsboksen like bred som selve searchbaren (form-en) */
+.search-suggestions {
+  position: absolute;
+  left: 0;
+  right: 0; /* => samme bredde som wrapper */
+  top: 100%;
+  margin: 0.25rem auto 0;
+
+  background: white;
+  border-radius: 4px;
+  max-height: 16rem;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  z-index: 20;
+  padding: 0.25rem 0;
+  max-width: 42rem;
+}
+
+.search-suggestions ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.search-suggestion-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.search-suggestion-item:hover,
+.search-suggestion-item:focus-visible {
+  background: #f3f4f6;
+}
+
+.search-suggestions-empty {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.toggle-filters-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.toggle-filters-btn:hover {
+  background: #f3f4f6;
+}
+
+.filters-active-indicator {
+  font-size: 0.8rem;
+  color: #4b5563;
+}
+
+.facet-loading {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-bottom: 0.25rem;
+}
+
+.facet-error {
+  font-size: 0.9rem;
+  color: #b30000;
+  margin-bottom: 0.25rem;
 }

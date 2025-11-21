@@ -9,7 +9,7 @@ export const server = setupServer(
 
   // Navngitt Me
   graphql.query('Me', () =>
-    HttpResponse.json({ data: { me: null } })  // mock: ikke innlogget
+    HttpResponse.json({ data: { me: null} })  // mock: ikke innlogget
   ),
 
   // (valgfritt) resten om du trenger dem i tester
@@ -50,4 +50,61 @@ export const server = setupServer(
   graphql.query('GetTurerCount', () =>
     HttpResponse.json({ data: { turerCount: 42 } })
   ),
+  graphql.query('GetTurerWithCount', () =>
+    HttpResponse.json({ 
+      data: {
+        turer: [
+          {
+            id: 1,
+            navn: 'Rundtur A',
+            lokasjon: 'Oslo',
+            turtype: 'FOT',
+            lengdeKm: 5.2,
+            hoydemeter: 200,
+            tid: '1t 30m',
+            vanskelighetsgrad: 'LETT',
+            bilderGalleri: 'a.jpg,b.jpg',
+            bilderSti: '/img/a',
+            isFavourite: true,
+            lat: 0,
+            lon: 0,
+            __typename: "Tur",
+          },
+        ],
+        turerCount: 42,
+    } })
+  ),
+  graphql.query("GetAllLocations", () => {
+    HttpResponse.json({
+      data: {
+        turer: [
+          {
+            navn: "Topptur",
+            lokasjon: "Bergen",
+            turtype: "FOT",
+            vanskelighetsgrad: "LETT",
+            __typename: "Tur",
+          }
+        ]
+      }
+    }
+  )
+  }
+),
+
+  graphql.query("ReviewsByTur", () => {
+    HttpResponse.json({
+      data: {
+        reviewsByTur: [],
+        turRating: {
+          turId: 1,
+          count: 0,
+          average: 0,
+          __typename: "TurRating",
+        }
+      }
+    }
+  )
+}
+  )
 );

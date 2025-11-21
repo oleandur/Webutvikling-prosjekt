@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
-import { useAppliedFilters } from '../../src/hooks/useAppliedFilters'
+import { FiltersApi, useAppliedFilters } from '../../src/hooks/filter/useAppliedFilters'
 
 function makeFilters() {
   return {
@@ -20,7 +20,7 @@ describe('useAppliedFilters', () => {
     const filters = makeFilters()
     const setPage = vi.fn()
     const setApplied = vi.fn()
-  const { result, rerender } = renderHook(() => useAppliedFilters(filters as any, [filters.type, filters.vanskelighet, filters.sort], setPage, setApplied))
+  const { result, rerender } = renderHook(() => useAppliedFilters(filters as unknown as FiltersApi, [filters.type, filters.vanskelighet, filters.sort], setPage, setApplied))
 
     // Change a dep
     filters.type = 'FOT'

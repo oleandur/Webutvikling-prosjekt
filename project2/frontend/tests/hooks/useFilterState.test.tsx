@@ -1,12 +1,13 @@
 import { describe, it, expect, beforeEach, } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { useFilterState } from '../../src/hooks/useFilterState'
+import { useFilterState } from '../../src/hooks/filter/useFilterState'
+import { TurSort, TurType, Vanskelighet } from '../../src/hooks/trips/useTurer'
 
 // Wrapper for å gi useSearchParams() en router-kontekst
 function wrapper({ children }: { children: React.ReactNode }) {
   return (
-    <MemoryRouter initialEntries= { ['/turer?q=skog&type=fjelltur']} >
+    <MemoryRouter initialEntries= { ['/turer?q=skog&type=fottur']} >
     <Routes>
     <Route path="*" element = { children } />
       </Routes>
@@ -23,31 +24,31 @@ describe('useFilterState', () => {
     const { result } = renderHook(() => useFilterState('testkey'), { wrapper })
 
     expect(result.current.q).toBe('skog')
-    expect(result.current.type).toBe('FJELLTUR')
+    expect(result.current.type).toBe('FOTTUR')
     expect(result.current.sort).toBe('NAVN_ASC')
 
     const stored = JSON.parse(sessionStorage.getItem('testkey')!)
     expect(stored.q).toBe('skog')
-    expect(stored.type).toBe('FJELLTUR')
+    expect(stored.type).toBe('FOTTUR')
   })
 
   it('oppdaterer verdier og reflekterer i getDraft()', () => {
     const { result } = renderHook(() => useFilterState('testkey'), { wrapper })
 
     act(() => {
-      result.current.setQ('fjelltur')
-      result.current.setType('FJELLTUR' as any)
-      result.current.setVanskelighet('LETT' as any)
-      result.current.setSort('LENGDE_DESC' as any)
+      result.current.setQ('fottur')
+      result.current.setType('FOTTUR' as TurType)
+      result.current.setVanskelighet('LETT' as Vanskelighet)
+      result.current.setSort('LENGDE_DESC' as TurSort)
     })
 
     const draft = result.current.getDraft()
-    expect(draft.q).toBe('fjelltur')
+    expect(draft.q).toBe('fottur')
     expect(draft.vanskelighet).toBe('LETT')
     expect(draft.sort).toBe('LENGDE_DESC')
 
     const stored = JSON.parse(sessionStorage.getItem('testkey')!)
-    expect(stored.q).toBe('fjelltur')
+    expect(stored.q).toBe('fottur')
   })
   it('kan aktivere kun søk (activateQOnly) men beholder eksisterende activeQ', () => {
     const { result } = renderHook(() => useFilterState('testkey'), { wrapper })
@@ -64,9 +65,9 @@ describe('useFilterState', () => {
     const { result } = renderHook(() => useFilterState('testkey'), { wrapper })
 
     act(() => {
-      result.current.setType('FJELLTUR' as any)
-      result.current.setVanskelighet('MODERAT' as any)
-      result.current.setSort('TID_DESC' as any)
+      result.current.setType('FOTTUR' as TurType)
+      result.current.setVanskelighet('MIDDELS' as Vanskelighet)
+      result.current.setSort('HOYDE_DESC' as TurSort)
     })
 
     //  vent på at state commit’er
@@ -74,9 +75,9 @@ describe('useFilterState', () => {
 
     act(() => result.current.activateFiltersOnly())
 
-    expect(result.current.activeFilters.type).toBe('FJELLTUR')
-    expect(result.current.activeFilters.vanskelighet).toBe('MODERAT')
-    expect(result.current.activeFilters.sort).toBe('TID_DESC')
+    expect(result.current.activeFilters.type).toBe('FOTTUR')
+    expect(result.current.activeFilters.vanskelighet).toBe('MIDDELS')
+    expect(result.current.activeFilters.sort).toBe('HOYDE_DESC')
   })
 
   it('clearFilters nullstiller alt og skriver tom-state', async () => {
@@ -84,7 +85,7 @@ describe('useFilterState', () => {
 
     act(() => {
       result.current.setQ('hei')
-      result.current.setType('SKOGSTUR' as any)
+      result.current.setType('SKITUR' as TurType)
     })
     expect(sessionStorage.getItem('testkey')).toBeTruthy()
 
@@ -125,9 +126,9 @@ describe('useFilterState', () => {
         sort: 'NAVN_ASC',
         activeQ: 'lagret',
         activeFilters: {
-          type: 'FJELLTUR',
+          type: 'FOTTUR',
           vanskelighet: 'LETT',
-          sort: 'TID_ASC',
+          sort: 'HOYDE_ASC',
         },
       })
     )

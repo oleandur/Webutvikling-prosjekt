@@ -1,11 +1,12 @@
 import { describe, it, expect, vi } from 'vitest'
 import { renderHook, act, waitFor } from '@testing-library/react'
 import React from 'react'
-import { ApolloClient, ApolloProvider, HttpLink, InMemoryCache } from '@apollo/client'
-import { useLogout } from '../../src/hooks/useLogout'
+import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client'
+import { useLogout } from '../../src/hooks/user/useLogout'
 import { server } from '../testServer'
 import { HttpResponse, http } from 'msw'
 import { MemoryRouter } from 'react-router-dom'
+import { ApolloProvider } from '@apollo/client/react'
 
 function makeClient() {
   return new ApolloClient({

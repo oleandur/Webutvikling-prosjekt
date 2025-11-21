@@ -1,4 +1,6 @@
 import { mergeTypeDefs, mergeResolvers } from "@graphql-tools/merge";
+import type { IResolvers } from "@graphql-tools/utils";
+import type { GraphQLContext } from "./context.js";
 
 // Moduler
 import { typeDefs as turTD } from "../modules/tur/typeDefs.js";
@@ -29,4 +31,10 @@ export const typeDefs = mergeTypeDefs([
   favTD,
   statsTD,
 ]);
-export const resolvers = mergeResolvers([turR, userR, reviewR, favR, statsR]);
+export const resolvers: IResolvers<unknown, GraphQLContext> = mergeResolvers([
+  turR,
+  userR,
+  reviewR,
+  favR,
+  statsR,
+]) as IResolvers<unknown, GraphQLContext>;

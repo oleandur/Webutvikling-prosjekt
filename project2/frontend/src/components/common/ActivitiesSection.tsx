@@ -14,7 +14,7 @@ const placeholders: string[] = [
 
 export default function ActivitiesSection({ activities, onSelect }: Props) {
   return (
-    <div className="activities">
+    <section className="activities">
       {activities.map((a, i) => (
         <button
           key={a.key}
@@ -24,13 +24,12 @@ export default function ActivitiesSection({ activities, onSelect }: Props) {
         >
           <img
             src={a.imageUrl ?? placeholders[i % placeholders.length]}
-            alt=""
-            aria-hidden="true"
+            alt= ""
             loading="lazy"
           />
           <span>{a.label}</span>
         </button>
       ))}
-    </div>
+    </section>
   );
 }

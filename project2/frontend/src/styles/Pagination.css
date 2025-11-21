@@ -11,16 +11,21 @@
   border: 1px solid rgba(0, 0, 0, 0.08);
   background: #fff;
   color: #333;
-  padding: 0.5rem 0.85rem;
-  min-width: 2.6rem;
+  padding: 0.3rem 1.6rem;
+  min-width: 4rem;
   border-radius: 999px;
   cursor: pointer;
   font-weight: 700;
   box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition:
     transform 0.06s ease,
     box-shadow 0.15s ease,
     background 0.2s ease;
+
+  font-size: 1.5rem;
 }
 .page-btn:hover {
   transform: translateY(-1px);
@@ -40,43 +45,5 @@
     background: #10131a;
     color: #e8ecf2;
     border-color: #232833;
-  }
-}
-
-/* Skjul tekst på små skjermer */
-@media (max-width: 600px) {
-  .page-btn.first,
-  .page-btn.prev,
-  .page-btn.next,
-  .page-btn.last {
-    font-size: 0.9rem;
-    padding: 0.3rem;
-    position: relative;
-    color: transparent; /* skjul tekst */
-  }
-
-  /* Fjern teksten og vis bare symbolene */
-  .page-btn.first::before {
-    content: "«";
-  }
-  .page-btn.prev::before {
-    content: "←";
-  }
-  .page-btn.next::after {
-    content: "→";
-  }
-  .page-btn.last::after {
-    content: "»";
-  }
-
-  .page-btn.first::before,
-  .page-btn.prev::before,
-  .page-btn.next::after,
-  .page-btn.last::after {
-    color: #e8ecf2;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
   }
 }

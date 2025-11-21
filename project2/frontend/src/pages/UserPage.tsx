@@ -1,31 +1,56 @@
-// pages/UserPage.tsx  (container)
+import { useState } from "react";
 import { ApolloError, useLazyQuery } from "@apollo/client";
 import { Link, useNavigate } from "react-router-dom";
-import NavBar from "../components/common/NavBar";
-import Footer from "../components/common/Footer";
-import { useMe } from "../hooks/useMe";
-import { useLogout } from "../hooks/useLogout";
+import NavBar from "../components/links/NavBar";
+import Footer from "../components/links/Footer";
+import { useMe } from "../hooks/user/useMe";
+import { useLogout } from "../hooks/user/useLogout";
 import { MY_REVIEWS } from "../graphql/user";
+import Pagination from "../components/common/Pagination";
 import { UserProfileCard } from "../components/user/UserProfileCard";
 import { MyReviewsList, type Review } from "../components/user/MyReviewsList";
 
+const PAGE_SIZE = 8;
 
-type MyReviewsData = { myReviews: Review[] };
+type MyReviewsData = {
+  myReviews: Review[];
+  myReviewsTotal: number;
+};
 type MyReviewsVars = { first: number; offset: number };
 
 export default function UserPage() {
   const navigate = useNavigate();
   const { me, loading, error } = useMe();
   const { logout, loading: loggingOut } = useLogout();
+  const [showingReviews, setShowingReviews] = useState(false);
+  const [page, setPage] = useState(1);
 
   const [
     loadReviews,
-    { data: revData, loading: loadingReviews, called, error: reviewsError },
+    { data: revData, loading: loadingReviews, error: reviewsError },
   ] = useLazyQuery<MyReviewsData, MyReviewsVars>(MY_REVIEWS, {
-    variables: { first: 20, offset: 0 },
+    variables: { first: PAGE_SIZE, offset: 0 },
     fetchPolicy: "cache-and-network",
   });
 
+  const fetchPage = (pageNumber: number) => {
+    const offset = (pageNumber - 1) * PAGE_SIZE;
+    loadReviews({ variables: { first: PAGE_SIZE, offset } });
+  };
+
+  const totalPages = revData
+    ? Math.max(1, Math.ceil(revData.myReviewsTotal / PAGE_SIZE))
+    : 1;
+
+  const handleToggleReviews = () => {
+    if (showingReviews) {
+      setShowingReviews(false);
+      return;
+    }
+    setPage(1);
+    setShowingReviews(true);
+    fetchPage(1);
+  };
 
   if (loading) {
     return (
@@ -68,18 +93,47 @@ export default function UserPage() {
             <UserProfileCard
               name={me.displayName ?? me.email}
               email={me.email}
-              onShowReviews={() => loadReviews()}
-              showingReviews={called}
+              onShowReviews={handleToggleReviews}
+              showingReviews={showingReviews}
               onBack={() => navigate(-1)}
               onLogout={() => logout()}
               loggingOut={loggingOut}
             />
-            {called && (
-              <MyReviewsList
-                loading={loadingReviews}
-                error={reviewsError as ApolloError | undefined}
-                reviews={(revData?.myReviews ?? [])}
-              />
+            {showingReviews && (
+              <>
+                <MyReviewsList
+                  loading={loadingReviews}
+                  error={reviewsError as ApolloError | undefined}
+                  reviews={revData?.myReviews ?? []}
+                />
+                <Pagination
+                  currentPage={page}
+                  totalPages={totalPages}
+                  isLoading={loadingReviews}
+                  onFirst={() => {
+                    if (page === 1) return;
+                    setPage(1);
+                    fetchPage(1);
+                  }}
+                  onPrev={() => {
+                    if (page <= 1) return;
+                    const prev = page - 1;
+                    setPage(prev);
+                    fetchPage(prev);
+                  }}
+                  onNext={() => {
+                    if (!totalPages || page === totalPages) return;
+                    const next = page + 1;
+                    setPage(next);
+                    fetchPage(next);
+                  }}
+                  onLast={() => {
+                    if (!totalPages || page === totalPages) return;
+                    setPage(totalPages);
+                    fetchPage(totalPages);
+                  }}
+                />
+              </>
             )}
           </>
         )}

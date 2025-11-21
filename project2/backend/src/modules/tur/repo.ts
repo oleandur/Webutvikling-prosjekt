@@ -11,6 +11,90 @@ export type ListFilters = {
   orderBy?: string | undefined;
 };
 
+export type TripFilter = {
+  q?: string | null | undefined;
+  lokasjon?: string | null | undefined;
+  type?: string | null | undefined;
+  vanskelighet?: string | null | undefined;
+};
+type TypeFacetRow = {
+  type: string;
+  count: number;
+};
+
+type VanskeFacetRow = {
+  vanskelighetsgrad: string;
+  count: number;
+};
+
+function buildTripFilterWhere(filters: TripFilter) {
+  const { q, lokasjon, type, vanskelighet } = filters;
+
+  const where: string[] = [];
+  const params: unknown[] = [];
+
+  if (q && q.trim() !== "") {
+    params.push(`%${q.trim()}%`);
+    const p = `$${params.length}`;
+    where.push(`(navn ILIKE ${p} OR lokasjon ILIKE ${p})`);
+  }
+
+  if (type) {
+    params.push(type);
+    where.push(`turtype = $${params.length}`);
+  }
+
+  if (vanskelighet) {
+    params.push(vanskelighet);
+    where.push(`vanskelighetsgrad = $${params.length}`);
+  }
+
+  if (lokasjon && lokasjon.trim() !== "") {
+    params.push(lokasjon.trim());
+    where.push(`lower(lokasjon) = lower($${params.length})`);
+  }
+
+  return { where, params };
+}
+
+export async function facetCountsByType(
+  pool: Pool,
+  filters: TripFilter
+): Promise<TypeFacetRow[]> {
+  const { where, params } = buildTripFilterWhere(filters);
+
+  const { rows } = await pool.query<TypeFacetRow>(
+    `
+    SELECT turtype AS type, COUNT(*)::int AS count
+    FROM public.tur
+    ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
+    GROUP BY turtype
+    `,
+    params
+  );
+
+  return rows;
+}
+
+export async function facetCountsByVanskelighet(
+  pool: Pool,
+  filters: TripFilter
+): Promise<VanskeFacetRow[]> {
+  const { where, params } = buildTripFilterWhere(filters);
+
+  const { rows } = await pool.query<VanskeFacetRow>(
+    `
+    SELECT vanskelighetsgrad, COUNT(*)::int AS count
+    FROM public.tur
+    ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
+    GROUP BY vanskelighetsgrad
+    `,
+    params
+  );
+
+  return rows;
+}
+
 export async function getById(
   pool: Pool,
   id: number,
@@ -54,7 +138,7 @@ export async function list(
     type,
     vanskelighet,
     lokasjon,
-    first = 50,
+    first = 160,
     offset = 0,
     orderBy = "navn ASC",
   } = filters;

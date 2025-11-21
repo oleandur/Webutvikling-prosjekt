@@ -28,10 +28,42 @@
   grid-template-columns: 1fr;
   align-items: start;
   margin-block: 1rem 2rem;
+
+  /* grid-template-columns: 1fr; */
+  grid-template-areas:
+    "main"
+    "side"
+    "reviews";
 }
 
-.hovedinnhold > h2 {
-  margin-block: 0 0.5rem;
+.hovedinnhold {
+  grid-area: main;
+  position: relative;
+}
+
+.hoyre-kolonne {
+  grid-area: side;
+}
+
+.omtaler-seksjon {
+  grid-area: reviews;
+}
+
+@media (min-width: 960px) {
+  .innholdsgrid {
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    grid-template-areas:
+      "main side"
+      "reviews side";
+  }
+
+  .fakta-panel {
+    position: sticky;
+  }
+}
+
+.bunnnav .knapperad > li:last-child {
+  margin-left: auto;
 }
 
 /* Fakta-panel (sticky på desktop) */
@@ -42,16 +74,6 @@
   padding: 1.25rem 1.25rem 1rem;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
   position: relative;
-}
-@media (min-width: 960px) {
-  .innholdsgrid {
-    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
-  }
-  .fakta-panel {
-    position: sticky;
-    top: 1.25rem; /* under header */
-    top: calc(var(--nb-height, 64px) + 12px) /* under navbar + litt luft */;
-  }
 }
 
 /* Fakta-liste (dt/dd par i to kolonner) */
@@ -94,7 +116,8 @@ menu.knapperad {
 
 /* Knappestiler (bruker eksisterende variabler hvis du har) */
 .knapp,
-.knapp.sekundar {
+.knapp.sekundar,
+.popup a {
   display: inline-flex;
   font-size: 0.95rem;
   font-weight: 600;
@@ -121,6 +144,30 @@ menu.knapperad {
 }
 .knapp:active {
   transform: translateY(1px) scale(0.98);
+}
+
+.popup {
+  position: absolute;
+  right: 0;
+  margin-top: 0.5rem;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  max-width: 275px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  z-index: 9999;
+}
+
+.popup p {
+  margin: 0;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+body.dark-mode .popup {
+  background: #3a3a3a;
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
 }
 
 /* Små detaljer */
@@ -192,6 +239,26 @@ menu.knapperad {
 .review_item:hover {
   transform: translateY(-2px);
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+}
+
+.review_item--mine {
+  outline: 3px solid var(--accent, #0b74de);
+  outline-offset: 2px;
+  border-radius: 8px;
+  position: relative;
+  padding: 0.6rem;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .review_header {

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { screen } from "@testing-library/react";
 import { renderWithProviders } from "../../test-utils";
-import SearchBar from "../../../src/components/common/SearchBar";
+import SearchBar from "../../../src/components/filter/SearchBar";
 
 describe("SearchBar", () => {
   it("renders a search form with input and submit button", () => {

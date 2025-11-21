@@ -12,8 +12,8 @@ describe("SelectFilter", () => {
         ariaLabel="Velg turtype"
         value={undefined}
         onChange={onChange}
-        options={["FOT", "SKI"]}
-      />
+        options={["FOT", "SKI", "SYKKEL", "BREVANDRING"]}  count={["3", "5"]} optionAriaLabels={["Fottur", "Sykkeltur"]}
+    disabledOptions={[]}      />
     );
 
     const select = screen.getByRole("combobox", { name: /velg turtype/i });

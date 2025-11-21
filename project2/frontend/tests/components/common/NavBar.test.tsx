@@ -1,7 +1,7 @@
 import { screen, within } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import { renderWithProviders } from "../../test-utils";
-import NavBar from "../../../src/components/common/NavBar";
+import NavBar from "../../../src/components/links/NavBar";
 
 describe("NavBar", () => {
   it("renders main navigation links and login when logged out", async () => {

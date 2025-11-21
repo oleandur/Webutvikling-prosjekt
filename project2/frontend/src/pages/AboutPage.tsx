@@ -1,7 +1,7 @@
 import "../styles/AboutPage.css";
 import "../styles/global.css";
-import NavBar from "../components/common/NavBar";
-import Footer from "../components/common/Footer";
+import NavBar from "../components/links/NavBar";
+import Footer from "../components/links/Footer";
 
 export default function AboutPage() {
   return (
@@ -14,7 +14,6 @@ export default function AboutPage() {
           className="about-article container"
         >
           <header>
-            <h1 id="about-heading">Om nettsiden</h1>
             <p className="subtitle">
               En fullstack-applikasjon for å utforske turer i Norge.
             </p>

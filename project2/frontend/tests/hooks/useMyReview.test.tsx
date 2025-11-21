@@ -1,10 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-import { ApolloClient, ApolloProvider, InMemoryCache, HttpLink } from "@apollo/client";
+import { ApolloClient, InMemoryCache, HttpLink } from "@apollo/client";
 import { MemoryRouter } from "react-router-dom";
 import { server } from "../testServer";
 import { graphql, HttpResponse } from "msw";
-import { useMyReview } from "../../src/hooks/useMyReview";
+import { useMyReview } from "../../src/hooks/reviews/useMyReview";
+import { ApolloProvider } from "@apollo/client/react";
 
 function wrapper({ children }: { children: React.ReactNode }) {
   const client = new ApolloClient({
@@ -23,7 +24,9 @@ describe("useMyReview", () => {
     // Default MSW handlers: ensure me is null to simplify
     server.use(
       graphql.query("Me", () => HttpResponse.json({ data: { me: null } })),
-      graphql.query("ReviewsByTur", () => HttpResponse.json({ data: { reviewsByTur: [] } }))
+      graphql.query("ReviewsByTur", () => HttpResponse.json({ data: { reviewsByTur: [], turRating: {turId: 1,
+          count: 0,
+          average: 0,} } }))
     );
 
     const { result } = renderHook(() => useMyReview(1), { wrapper });

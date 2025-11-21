@@ -5,14 +5,16 @@ import "./styles/global.css";
 import { ApolloProvider } from "@apollo/client/react";
 import { apolloClient } from "./lib/apolloClient.ts";
 import { BrowserRouter } from "react-router-dom";
-
-import AppRoutes from "./components/common/AppRoutes.tsx";
+import { LocationsProvider } from "./context/LocationsContext";
+import AppRoutes from "./components/links/AppRoutes.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ApolloProvider client={apolloClient}>
       <BrowserRouter basename="/project2">
-        <AppRoutes />
+        <LocationsProvider>
+          <AppRoutes />
+        </LocationsProvider>
       </BrowserRouter>
     </ApolloProvider>
   </StrictMode>

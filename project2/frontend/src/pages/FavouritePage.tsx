@@ -1,31 +1,38 @@
-// pages/FavouritePage.tsx  (oppdatert til hook + presentere)
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import "../styles/global.css";
-import NavBar from "../components/common/NavBar";
-import Footer from "../components/common/Footer";
-import { useQuery } from "@apollo/client";
+import NavBar from "../components/links/NavBar";
+import Footer from "../components/links/Footer";
+
 import { ME } from "../graphql/auth";
-import { useMyFavourites } from "../hooks/useMyFavourites";
+import { useMyFavourites } from "../hooks/favourites/useMyFavourites";
 import FavouriteList from "../components/favourites/FavouriteList";
 import FavouritesEmptyState from "../components/favourites/FavouritesEmptyState";
+import { NavLink } from "react-router-dom";
+import Pagination from "../components/common/Pagination";
+import { useQuery } from "@apollo/client/react";
+import { useMe } from "../hooks/user/useMe";
+
+const PAGE_SIZE = 12;
 
 export default function FavouritePage() {
-  const { data: meData, loading: loadingMe } = useQuery(ME, {
-    fetchPolicy: "cache-and-network",
-  });
-  const loggedIn = !!meData?.me;
+  const {me, loggedIn} = useMe();
+  
+  const [page, setPage] = useState(1);
 
   const { trips, loading, error, count } = useMyFavourites({
-    first: 50,
-    offset: 0,
+    first: PAGE_SIZE,
+    offset: (page - 1) * PAGE_SIZE,
   });
+
+  const totalPages = count > 0 ? Math.max(1, Math.ceil(count / PAGE_SIZE)) : 1;
+
   const resultsText = useMemo(() => {
-    if (loadingMe || (loggedIn && loading)) return "Laster favoritter…";
+    if (loading || (loggedIn && loading)) return "Laster favoritter…";
     if (!loggedIn) return "Du må være innlogget for å se favoritter.";
     if (error) return "Kunne ikke hente favoritter.";
     if (count === 0) return "Ingen favoritter ennå";
-    return `Viser ${count} favoritter`;
-  }, [loadingMe, loggedIn, loading, error, count]);
+    return `Viser ${trips.length} av ${count} favoritter`;
+  }, [loading, loggedIn, loading, error, trips, count]);
 
   return (
     <>
@@ -35,8 +42,6 @@ export default function FavouritePage() {
           className="page-header"
           style={{ marginTop: "1rem", marginBottom: "1rem" }}
         >
-          <h1 className="section__title">Favoritter</h1>
-          <p className="subtitle">Se dine tur favoritter!</p>
           <p className="results-info" role="status" aria-live="polite">
             {resultsText}
           </p>
@@ -48,11 +53,11 @@ export default function FavouritePage() {
               Krever innlogging
             </h2>
             <article className="article-login-needed">
-              <p>Logg inn for å se dine favoritter fra databasen.</p>
+              <p>Logg inn for å se og lagre dine favoritturer.</p>
               <p>
-                <a className="knapp" href="/project2/auth">
+                <NavLink className="knapp" to="/auth">
                   Logg inn
-                </a>
+                </NavLink>
               </p>
             </article>
           </section>
@@ -63,7 +68,18 @@ export default function FavouritePage() {
         ) : count === 0 && !loading ? (
           <FavouritesEmptyState />
         ) : (
-          <FavouriteList trips={trips} />
+          <>
+            <FavouriteList trips={trips} />
+            <Pagination
+              currentPage={page}
+              totalPages={totalPages}
+              isLoading={loading}
+              onFirst={() => setPage(1)}
+              onPrev={() => setPage((p) => Math.max(1, p - 1))}
+              onNext={() => setPage((p) => Math.min(totalPages, p + 1))}
+              onLast={() => setPage(totalPages)}
+            />
+          </>
         )}
       </main>
       <Footer />

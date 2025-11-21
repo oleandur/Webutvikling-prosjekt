@@ -1,12 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, act, waitFor } from '@testing-library/react'
 import React from 'react'
-import { ApolloClient, ApolloProvider, HttpLink, InMemoryCache } from '@apollo/client'
-import { useFavourite } from '../../src/hooks/useFavourite'
+import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client'
+import { useFavourite } from '../../src/hooks/favourites/useFavourite'
 import { server } from '../testServer'
 import { graphql, HttpResponse, http } from 'msw'
 import * as favLib from '../../src/lib/favourites'
 import type { Trip } from '../../src/components/trips/TripCard'
+import { ApolloProvider } from '@apollo/client/react'
 
 function makeClient() {
   return new ApolloClient({
@@ -32,7 +33,7 @@ describe('useFavourite', () => {
     const addSpy = vi.spyOn(favLib, 'addFavourite').mockImplementation(() => {})
     const rmSpy = vi.spyOn(favLib, 'removeFavourite').mockImplementation(() => {})
 
-  const trip: Trip = { id: 1, navn: 'A', turtype: 'fot', vanskelighetsgrad: 'lett' }
+  const trip: Trip = { id: 1, navn: 'A', turtype: 'fot', vanskelighetsgrad: 'lett', isFavourite: false}
     const { result } = renderHook(() => useFavourite(trip), { wrapper })
 
     expect(result.current.fav).toBe(false)

@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { screen, fireEvent } from "@testing-library/react";
 import { renderWithProviders } from "../../test-utils";
-import Filters from "../../../src/components/common/Filters";
-type FiltersType = ReturnType<typeof import("../../../src/hooks/useFilterState").useFilterState>;
+import Filters from "../../../src/components/filter/Filters";
+type FiltersType = ReturnType<typeof import("../../../src/hooks/filter/useFilterState").useFilterState>;
 
 type MockFilters = {
   q: string;
@@ -35,11 +35,16 @@ describe("Filters", () => {
         resultsText="42 treff"
         onFilterSubmit={onFilterSubmit}
         onClear={onClear}
+        canSort={true}
       />
     );
 
     // Search landmark
     expect(screen.getByRole("search")).toBeInTheDocument();
+
+    // 👉 Open the filters so the selects are rendered
+    const toggleButton = screen.getByRole("button", { name: /vis filtre/i });
+    fireEvent.click(toggleButton);
 
     // First select: turtype
     const selects = screen.getAllByRole("combobox");

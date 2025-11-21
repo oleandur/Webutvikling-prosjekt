@@ -49,6 +49,12 @@ export const resolvers = {
       args: Record<string, unknown>,
       ctx: GraphQLContext
     ) => service.turerCount(ctx, args),
+
+    tripFacets: (
+      _: unknown,
+      args: Parameters<typeof service.tripFacets>[1],
+      ctx: GraphQLContext
+    ) => service.tripFacets(ctx, args),
   },
 
   Mutation: {

@@ -5,17 +5,15 @@ import {
   ApolloClient,
   InMemoryCache,
   HttpLink,
-  ApolloProvider,
 } from '@apollo/client';
 import { graphql, HttpResponse } from 'msw';
 import { server } from '../testServer';
-import { useTurer, type FiltersState } from '../../src/hooks/useTurer.ts';
+import { useTurer, UseTurerOptions, type FiltersState } from '../../src/hooks/trips/useTurer.ts';
+import { ApolloProvider } from '@apollo/client/react';
 
-// mock mapVanske slik at den oppfører seg som i produksjon (lowercase)
-vi.mock('../../../utils/turUtils', () => ({
+vi.mock('../../src/utils/turUtils', () => ({
   mapVanske: (v: string) => v.toLowerCase(),
 }));
-
 // felles ApolloProvider-wrapper
 function makeClient() {
   return new ApolloClient({
@@ -24,12 +22,23 @@ function makeClient() {
   });
 }
 
-function renderUseTurer(initialFilters: FiltersState, options?: { PAGE_SIZE?: number }) {
+function renderUseTurer(initialFilters: FiltersState, initialOptions?: UseTurerOptions) {
   const client = makeClient();
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <ApolloProvider client={client}>{children}</ApolloProvider>
   );
-  return renderHook(() => useTurer(initialFilters, options), { wrapper });
+
+  return renderHook(
+    (props: { filters: FiltersState; options?: UseTurerOptions }) =>
+      useTurer(props.filters, props.options),
+    {
+      wrapper,
+      initialProps: {
+        filters: initialFilters,
+        options: initialOptions,
+      },
+    }
+  );
 }
 
 // ———————————————————————————————————————————————
@@ -45,7 +54,6 @@ describe('useTurer hook', () => {
 
   it('henter og mapper turer riktig, og beregner totalPages', async () => {
     const { result } = renderUseTurer(baseFilters, { PAGE_SIZE: 20 });
-
     await waitFor(() => expect(result.current.loading).toBe(false));
 
     expect(result.current.trips).toHaveLength(1);
@@ -89,13 +97,15 @@ describe('useTurer hook', () => {
   it('reberegner side korrekt når PAGE_SIZE endres', async () => {
     // overstyr testserver for count=100
     server.use(
-      graphql.query('GetTurerCount', () =>
-        HttpResponse.json({ data: { turerCount: 100 } })
-      ),
-      graphql.query('GetTurer', () =>
-        HttpResponse.json({ data: { turer: [] } })
-      )
-    );
+  graphql.query('GetTurerWithCount', () =>
+    HttpResponse.json({
+      data: {
+        turer: [],
+        turerCount: 100,
+      },
+    })
+  )
+);
 
     const { result, rerender } = renderUseTurer(baseFilters, { PAGE_SIZE: 20 });
 
@@ -110,15 +120,15 @@ describe('useTurer hook', () => {
     expect(result.current.page).toBe(3);
 
     // Endre PAGE_SIZE -> 10
-    rerender({ ...baseFilters,  PAGE_SIZE: 10 });
+    rerender({ filters: baseFilters, options: { PAGE_SIZE: 10 } });
 
     // Vent på useEffect
     await waitFor(() => expect(result.current.page).toBe(3));
 
     // Endre PAGE_SIZE -> 60
-    rerender({ ...baseFilters,  PAGE_SIZE: 60 });
+    rerender({ filters: baseFilters, options: { PAGE_SIZE: 60 } });
 
-    await waitFor(() => expect(result.current.page).toBe(3));
+    await waitFor(() => expect(result.current.page).toBe(2));
   });
 
   it('setter loading=true mens spørringene kjører', async () => {
@@ -142,11 +152,12 @@ describe('useTurer hook', () => {
   it('håndterer feil fra Apollo', async () => {
     // mock error-respons
     server.use(
-      graphql.query('GetTurer', () => HttpResponse.json({ errors: [{ message: 'Feil' }] })),
-      graphql.query('GetTurerCount', () =>
-        HttpResponse.json({ data: { turerCount: 0 } })
-      )
-    );
+  graphql.query('GetTurerWithCount', () =>
+    HttpResponse.json({
+      errors: [{ message: 'Feil' }],
+    })
+  )
+);
 
     const { result } = renderUseTurer(baseFilters);
     await waitFor(() => expect(result.current.loading).toBe(false));

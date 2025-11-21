@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import { renderHook } from '@testing-library/react'
-import { useResponsivePageSize } from '../../src/hooks/useResponsivePageSize'
+import { useResponsivePageSize } from '../../src/hooks/common/useResponsivePageSize'
 
 // Hoisted flags for breakpoint simulation used by matchMedia
 const flags = { desktop: true, tablet: false }
@@ -14,7 +14,7 @@ describe('useResponsivePageSize', () => {
       writable: true,
       value: (query: string) => ({
         // Knytter matches til flags og query-innhold for dynamikk ved rerender
-        matches: query.includes('1200') ? flags.desktop : query.includes('768') ? flags.tablet : false,
+        matches: query.includes('936') ? flags.desktop : query.includes('768') ? flags.tablet : false,
         media: query,
         onchange: null,
         addListener: () => {},
@@ -37,16 +37,16 @@ describe('useResponsivePageSize', () => {
 
   // No vi.mock needed; we drive behavior via window.matchMedia above
 
-  it('returns 20 on desktop, 15 on tablet, 10 on mobile', async () => {
+  it('returns 21 on desktop, 14 on tablet, 10 on mobile', async () => {
     const first = renderHook(() => useResponsivePageSize())
-    expect(first.result.current).toBe(20)
+    expect(first.result.current).toBe(21)
     first.unmount()
 
     // Switch mock to tablet (>=768px and <1200px)
     flags.desktop = false
     flags.tablet = true
     const second = renderHook(() => useResponsivePageSize())
-    expect(second.result.current).toBe(15)
+    expect(second.result.current).toBe(14)
     second.unmount()
 
     // Switch mock to mobile (<768px)

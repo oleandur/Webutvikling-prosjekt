@@ -27,7 +27,10 @@ function getNum(obj: unknown, key: string): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-function getNestedRecord(obj: unknown, key: string): Record<string, unknown> | null {
+function getNestedRecord(
+  obj: unknown,
+  key: string
+): Record<string, unknown> | null {
   if (!isRecord(obj)) return null;
   const v = obj[key];
   return isRecord(v) ? v : null;

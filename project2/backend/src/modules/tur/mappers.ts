@@ -16,13 +16,13 @@ export const fromDbTurtype: Record<string, string> = {
 
 export const toDbVanske: Record<string, string> = {
   LETT: "lett",
-  MODERAT: "moderat",
+  MIDDELS: "moderat",
   VANSKELIG: "vanskelig",
 };
 
 export const fromDbVanske: Record<string, string> = {
   lett: "LETT",
-  moderat: "MODERAT",
+  moderat: "MIDDELS",
   vanskelig: "VANSKELIG",
 };
 

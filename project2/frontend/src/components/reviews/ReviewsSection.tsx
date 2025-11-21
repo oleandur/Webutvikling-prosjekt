@@ -6,17 +6,34 @@ import { REVIEWS_BY_TUR, UPSERT_REVIEW } from "../../graphql/reviews";
 import ReviewsList, { type ReviewItem } from "./ReviewsList";
 import ReviewsForm from "./ReviewsForm";
 
+import Pagination from "../common/Pagination";
+
 type Props = { turId: number };
+
+const PAGE_SIZE = 5; //endre her for hvor mange omtaler om gangen
 
 export default function ReviewsSection({ turId }: Props) {
   const { data: meData } = useQuery(ME);
 
-  const { data, refetch } = useQuery(REVIEWS_BY_TUR, {
-    variables: { turId, first: 20, offset: 0 },
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { data, refetch, loading } = useQuery(REVIEWS_BY_TUR, {
+    variables: {
+      turId,
+      first: PAGE_SIZE,
+      offset: (currentPage - 1) * PAGE_SIZE,
+    },
     fetchPolicy: "cache-and-network",
   });
 
   const [upsertReview, { loading: saving }] = useMutation(UPSERT_REVIEW);
+
+  const list: ReviewItem[] = (data?.reviewsByTur ?? []) as ReviewItem[];
+  const summary = data?.turRating;
+
+  const totalPages = summary
+    ? Math.max(1, Math.ceil(summary.count / PAGE_SIZE))
+    : 1;
 
   // Finn min review (om jeg er innlogget)
   const myReview = useMemo(() => {
@@ -50,9 +67,6 @@ export default function ReviewsSection({ turId }: Props) {
     await refetch();
   }
 
-  const list: ReviewItem[] = (data?.reviewsByTur ?? []) as ReviewItem[];
-  const summary = data?.turRating;
-
   return (
     <section className="reviews" aria-labelledby="omtaler-heading">
       <h2 id="omtaler-heading">Omtaler</h2>
@@ -67,6 +81,17 @@ export default function ReviewsSection({ turId }: Props) {
 
       {/* liste (presenter) */}
       <ReviewsList items={list} />
+
+      {/*Pagination*/}
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        isLoading={loading}
+        onFirst={() => setCurrentPage(1)}
+        onPrev={() => setCurrentPage((page) => Math.max(1, page - 1))}
+        onNext={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+        onLast={() => setCurrentPage(totalPages)}
+      />
 
       {/* skjema (presenter) */}
       {meData?.me ? (

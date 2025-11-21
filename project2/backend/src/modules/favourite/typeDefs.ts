@@ -8,6 +8,7 @@ export const typeDefs = gql`
 
   extend type Query {
     myFavouriteTrips(first: Int = 50, offset: Int = 0): [Tur!]!
+    myFavouriteTripsTotal: Int!
     myFavourites(first: Int = 50, offset: Int = 0): [Favourite!]!
   }
 

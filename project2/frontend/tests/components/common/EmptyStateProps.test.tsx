@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import EmptyStateProps from '../../../src/components/common/EmptyStateProps'
+import EmptyStateProps from '../../../src/components/ui/EmptyStateProps'
 
 describe('EmptyState', () => {
   it('viser standardmelding når det ikke er søk eller filtre', () => {

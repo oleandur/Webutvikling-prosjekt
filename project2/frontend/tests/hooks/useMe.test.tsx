@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import { renderHook, waitFor } from '@testing-library/react'
 import React from 'react'
-import { ApolloClient, ApolloProvider, HttpLink, InMemoryCache } from '@apollo/client'
-import { useMe } from '../../src/hooks/useMe'
+import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client'
+import { useMe } from '../../src/hooks/user/useMe'
+import { ApolloProvider } from '@apollo/client/react'
 
 function makeClient() {
   return new ApolloClient({
