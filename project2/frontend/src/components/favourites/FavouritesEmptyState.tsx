@@ -4,7 +4,7 @@ export default function FavouritesEmptyState() {
       <h2 id="empty-title" className="sr-only">
         Tom tilstand
       </h2>
-      <article
+      <article className="empty-title-box"
         style={{
           padding: "1rem",
           border: "1px solid var(--border, #ddd)",

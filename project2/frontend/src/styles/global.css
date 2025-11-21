@@ -373,10 +373,6 @@ body {
   box-shadow:
     0 1px 1px rgba(198, 90, 46, 0.08),
     inset 0 0 0 1px rgba(255, 255, 255, 0.6);
-
-
-  
-
 }
 
 .clear-btn:hover {
@@ -460,6 +456,10 @@ body.dark-mode .article-login-needed {
   background: #3a3a3a;
 }
 
+body.dark-mode .results-info {
+  color: white;
+}
+
 body.dark-mode footer {
   background-color: #2a2a2a; /* Dark gray for navbar and footer */
   color: #e0e0e0; /* Light gray for text */
@@ -486,9 +486,8 @@ body.dark-mode section.empty-state {
   background: #3a3a3a;
 }
 
-body.dark-mode section.empty-title {
-  background: #3a3a3a;
-  color: white;
+body.dark-mode .empty-title-box {
+  color: black;
 }
 
 .searchbar-wrapper {
