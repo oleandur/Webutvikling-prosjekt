@@ -4,11 +4,11 @@ import http from "http";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { ApolloServer } from "@apollo/server";
-import { expressMiddleware } from "@apollo/server/express4";
+import { expressMiddleware } from "@as-integrations/express4";
 import { ApolloServerPluginDrainHttpServer } from "@apollo/server/plugin/drainHttpServer";
 
 import { typeDefs, resolvers } from "../api/schema.js";
-import { createContext } from "../api/context.js";
+import { createContext, type GraphQLContext } from "../api/context.js";
 import { formatError } from "../common/errors.js";
 
 async function start() {
@@ -26,7 +26,7 @@ async function start() {
   app.use(cookieParser());
   app.use(express.json({ limit: "1mb" }));
 
-  const apollo = new ApolloServer({
+  const apollo = new ApolloServer<GraphQLContext>({
     typeDefs,
     resolvers,
     formatError,
@@ -37,7 +37,7 @@ async function start() {
 
   app.use(
     "/graphql",
-    expressMiddleware(apollo, {
+    expressMiddleware<GraphQLContext>(apollo, {
       context: async ({ req, res }) => createContext(req, res),
     })
   );
