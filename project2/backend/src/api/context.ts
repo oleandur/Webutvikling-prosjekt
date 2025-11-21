@@ -14,18 +14,26 @@ export type GraphQLContext = {
   setAuthCookie: (jwt: string) => void;
   clearAuthCookie: () => void;
 
-  userId?: string;
+  userId: string | undefined;
 };
 
 export function createContext(req: Request, res: Response): GraphQLContext {
   const userId = getUserIdFromReq(req);
 
-  const base = {
+  return {
     pool,
     loaders: buildLoaders(pool, userId),
     setAuthCookie: (jwt: string) => setAuthCookieImpl(res, jwt),
     clearAuthCookie: () => clearAuthCookieImpl(res),
-  } satisfies Omit<GraphQLContext, "userId">;
 
-  return userId ? { ...base, userId } : base;
+    userId,
+  };
+  // const base = {
+  //   pool,
+  //   loaders: buildLoaders(pool, userId),
+  //   setAuthCookie: (jwt: string) => setAuthCookieImpl(res, jwt),
+  //   clearAuthCookie: () => clearAuthCookieImpl(res),
+  // } satisfies Omit<GraphQLContext, "userId">;
+
+  // return userId ? { ...base, userId } : base;
 }

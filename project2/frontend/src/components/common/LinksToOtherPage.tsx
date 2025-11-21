@@ -16,7 +16,7 @@ export default function LinksToOtherPage({
   return (
     <ul className={ulClassName}>
       <li>
-        <NavLink to="/" end className={linkClassName}>
+        <NavLink to="/?resetFilters=1" end className={linkClassName}>
           Forside
         </NavLink>
       </li>

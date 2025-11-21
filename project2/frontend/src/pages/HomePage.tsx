@@ -10,6 +10,7 @@ import SearchBar from "../components/common/SearchBar";
 import MountainRules from "../components/common/MountainRules";
 import { createSearchParams, useNavigate } from "react-router-dom";
 import { useSiteStats } from "../hooks/useSiteStats";
+import { useResetFilters } from "../hooks/useResetFilters";
 
 const FALLBACK_HERO =
   "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Coastline_of_Raftsundet_at_Digermulen_in_V%C3%A5gan%2C_Nordland%2C_Norway%2C_2022_June.jpg/1280px-Coastline_of_Raftsundet_at_Digermulen_in_V%C3%A5gan%2C_Nordland%2C_Norway%2C_2022_June.webp";
@@ -17,6 +18,8 @@ const FALLBACK_HERO =
 export default function HomePage() {
   const navigate = useNavigate();
   const { stats } = useSiteStats();
+
+  useResetFilters();
 
   return (
     <>

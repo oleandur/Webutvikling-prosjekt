@@ -6,12 +6,13 @@ import {
 } from "react";
 import { useQuery } from "@apollo/client";
 import { GET_ALL_LOCATIONS } from "../graphql/queries";
+import { TurType, Vanskelighet } from "../hooks/useTurer";
 
 export type LocationTrip = {
   lokasjon?: string | null;
-  navn: string;
-  turtype?: string | null;
-  vanskelighetsgrad?: string | null
+  navn?: string;
+  turtype?: string;
+  vanskelighetsgrad?: string;
 };
 
 type AllLocationsData = {
@@ -20,7 +21,7 @@ type AllLocationsData = {
 
 export type LocationGrouped = {
   pretty: string;
-  trips: string[];
+  trips: {navn: string; turtype: string; vanskelighet: string}[];
 };
 
 type LocationsContextValue = {
@@ -65,8 +66,11 @@ export function LocationsProvider({ children }: { children: ReactNode }) {
       locationsMap[key] = { pretty, trips: [] };
     }
 
-    if (t.navn) {
-      locationsMap[key].trips.push(t.navn);
+    if (t.navn && t.vanskelighetsgrad && t.turtype) {
+      locationsMap[key].trips.push({
+        navn:t.navn, 
+        vanskelighet: t.vanskelighetsgrad, 
+        turtype: t.turtype});
     }
   }
   

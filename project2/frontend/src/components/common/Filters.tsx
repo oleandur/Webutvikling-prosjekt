@@ -49,11 +49,16 @@ export default function Filters({
 
   const hasActiveFilters =
     type !== undefined || vanskelighet !== undefined || sort !== undefined;
-  const searchTerm = q ?? "";
   type FacetCounts = Record<string, number>;
 
 const { disabledTypes, disabledVanske } = useMemo(() => {
-  if (!facetsData?.tripFacets) {
+  if (facetsError) {
+    return {
+      disabledTypes: [] as TurType[],
+      disabledVanske: [] as Vanskelighet[],
+    };
+  }
+    if (!facetsData?.tripFacets) {
     return {
       disabledTypes: [] as TurType[],
       disabledVanske: [] as Vanskelighet[],
@@ -78,6 +83,18 @@ const { disabledTypes, disabledVanske } = useMemo(() => {
   };
 }, [facetsData]);
 
+const typeCountMap: Record<string, number> = {};
+const vanskeCountMap: Record<string, number> = {};
+
+if (facetsData?.tripFacets) {
+  for (const f of facetsData.tripFacets.typeCounts) {
+    typeCountMap[f.type] = f.count;
+  }
+  for (const f of facetsData.tripFacets.vanskeCounts) {
+    vanskeCountMap[f.vanskelighetsgrad] = f.count;
+  }
+}
+
   return (
     <>
       <nav aria-label="Primær">
@@ -88,6 +105,8 @@ const { disabledTypes, disabledVanske } = useMemo(() => {
           to="/liste"
           param="q"
           value={q ?? ""}
+          activeType= {type?.toString()}
+          activeVanskelighet= {vanskelighet?.toString()}
         />
       </nav>
 
@@ -122,6 +141,17 @@ const { disabledTypes, disabledVanske } = useMemo(() => {
 
         {showFilters && (
           <form onSubmit={onFilterSubmit} aria-label="Filter for turer">
+            {facetsLoading && (
+              <p className="facet-loading" aria-live="polite">
+                Laster filtervalg…
+              </p>
+            )}
+
+            {facetsError && (
+              <p className="facet-error" role="alert">
+                Klarte ikke å hente filtervalg. Viser alle filtre.
+              </p>
+            )}
             <menu className="filters" aria-label="Filtre">
               <li>
                 <SelectFilter
@@ -130,6 +160,10 @@ const { disabledTypes, disabledVanske } = useMemo(() => {
                   value={type}
                   onChange={(val) => setType(val as TurType | undefined)}
                   options={["FOT", "SKI", "SYKKEL", "BREVANDRING"]}
+                  count = {["FOT", "SKI", "SYKKEL", "BREVANDRING"].map((t) => {
+                    const c = typeCountMap[t] ?? 0;
+                    return c > 0 ? `${c}` : `0`;
+                  })}
                   optionAriaLabels={[
                     "Fottur",
                     "Skitur",
@@ -148,6 +182,10 @@ const { disabledTypes, disabledVanske } = useMemo(() => {
                     setVanskelighet(val as Vanskelighet | undefined)
                   }
                   options={["LETT", "MIDDELS", "VANSKELIG"]}
+                  count = {["LETT", "MIDDELS", "VANSKELIG"].map((t) => {
+                    const c = vanskeCountMap[t] ?? 0;
+                    return c > 0 ? `${c}` : `0`;
+                  })}
                   optionAriaLabels={["Lett", "Middels", "Vanskelig"]}
                   disabledOptions={disabledVanske}
                 />
@@ -164,6 +202,7 @@ const { disabledTypes, disabledVanske } = useMemo(() => {
                   onChange={(val) => setSort(val as TurSort)}
                   sortBase={["NAVN", "LENGDE", "HOYDE"]}
                   options={[]}
+                  count={[]}
                   disabled={!canSort}
                 />
               </li>
