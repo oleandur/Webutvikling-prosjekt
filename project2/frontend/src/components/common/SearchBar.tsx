@@ -11,6 +11,7 @@ import {
   type FocusEvent,
 } from "react";
 import { useLocations } from "../../context/LocationsContext";
+import { TurType, Vanskelighet } from "../../hooks/useTurer";
 
 type Props = {
   id?: string;
@@ -20,6 +21,8 @@ type Props = {
   param?: string;
   className?: string;
   value?: string;
+  activeType?: string;
+  activeVanskelighet?: string;
 };
 
 const MIN_CHARS_FOR_SUGGESTIONS = 2;
@@ -32,6 +35,8 @@ export default function SearchBar({
   param = "q",
   className = "searchbar hero-search",
   value,
+  activeType,
+  activeVanskelighet,
 }: Props) {
   const navigate = useNavigate();
   const {locationsMap, loading} = useLocations();
@@ -53,14 +58,26 @@ export default function SearchBar({
   
 
   const filteredSuggestions = useMemo(() => {
-    if (query.length < MIN_CHARS_FOR_SUGGESTIONS) return [];
-    return Object.values(locationsMap)
-    .filter((entry) =>
-      entry.pretty.toLowerCase().includes(query) ||
-      entry.trips.some((t) => t.toLowerCase().includes(query))
-    )
+  if (query.length < MIN_CHARS_FOR_SUGGESTIONS) return [];
+
+  return Object.values(locationsMap)
+    .filter((entry) => {
+      // minst én tur som matcher aktive filtre
+      const hasMatchingTrip = entry.trips.some((trip) => {
+        if (activeType && trip.turtype !== activeType) return false;
+        if (activeVanskelighet && trip.vanskelighet !== activeVanskelighet) return false;
+        // søk i navn + lokasjon
+        const q = query.toLowerCase();
+        return (
+          entry.pretty.toLowerCase().includes(q) ||
+          trip.navn.toLowerCase().includes(q)
+        );
+      });
+
+      return hasMatchingTrip;
+    })
     .map((entry) => entry.pretty);
-}, [query, locationsMap]); 
+}, [query, locationsMap, activeType, activeVanskelighet]);
 
   useEffect(() => {
     console.log("locationsMap ready", Object.keys(locationsMap).length);
