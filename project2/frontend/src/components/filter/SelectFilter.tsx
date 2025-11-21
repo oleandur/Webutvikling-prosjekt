@@ -7,6 +7,7 @@ type SelectProps = {
   // Vanlige alternativer → eks. ["FOT", "SKI", ...]
   options: string[];
   optionAriaLabels?: string[];
+  count: string[];
 
   // Sorteringsversjon
   // eks: ["NAVN", "LENGDE", "HOYDE"]
@@ -23,6 +24,7 @@ export default function SelectFilter({
   onChange,
   options,
   optionAriaLabels,
+  count,
   sortBase,
   disabled,
   disabledOptions,
@@ -61,8 +63,6 @@ export default function SelectFilter({
         })()
       : [];
 
-  const isSortSelect = sortOptions.length > 0;
-
   return (
     <select
       className={className}
@@ -86,7 +86,7 @@ export default function SelectFilter({
               aria-label={optionAriaLabels?.[i] ?? opt}
               disabled={disabledOptions?.includes(opt)}  
             >
-              {optionAriaLabels?.[i] ?? opt}
+              {opt.charAt(0).toUpperCase() + opt.slice(1).toLowerCase() + ` (${count[i]})`}
             </option>
           ))}
         </>
