@@ -38,6 +38,7 @@
 
 .hovedinnhold {
   grid-area: main;
+  position: relative;
 }
 
 .hoyre-kolonne {
@@ -115,7 +116,7 @@ menu.knapperad {
 
 /* Knappestiler (bruker eksisterende variabler hvis du har) */
 .knapp,
-.knapp.sekundar {
+.knapp.sekundar, .popup a {
   display: inline-flex;
   font-size: 0.95rem;
   font-weight: 600;
@@ -142,6 +143,30 @@ menu.knapperad {
 }
 .knapp:active {
   transform: translateY(1px) scale(0.98);
+}
+
+.popup {
+  position: absolute;
+  right: 0;
+  margin-top: 0.5rem;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  max-width: 275px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  z-index: 9999;
+}
+
+.popup p {
+  margin: 0;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+body.dark-mode .popup{
+  background: #3a3a3a;
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
 }
 
 /* Små detaljer */

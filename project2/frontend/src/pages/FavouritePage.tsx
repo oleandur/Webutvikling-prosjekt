@@ -7,6 +7,7 @@ import { ME } from "../graphql/auth";
 import { useMyFavourites } from "../hooks/useMyFavourites";
 import FavouriteList from "../components/favourites/FavouriteList";
 import FavouritesEmptyState from "../components/favourites/FavouritesEmptyState";
+import { NavLink } from "react-router-dom";
 
 export default function FavouritePage() {
   const { data: meData, loading: loadingMe } = useQuery(ME, {
@@ -45,11 +46,11 @@ export default function FavouritePage() {
               Krever innlogging
             </h2>
             <article className="article-login-needed">
-              <p>Logg inn for å se dine favoritter fra databasen.</p>
+              <p>Logg inn for å se og lagre dine favoritturer.</p>
               <p>
-                <a className="knapp" href="/project2/auth">
+                <NavLink className="knapp" to="/auth">
                   Logg inn
-                </a>
+                </NavLink>
               </p>
             </article>
           </section>
