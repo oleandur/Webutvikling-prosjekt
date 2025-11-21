@@ -13,8 +13,8 @@ PS. Easter egg dersom man prøver å åpne sider som ikke eksisterer (f.eks: [pr
 - [Teknologi og arkitektur](#teknologi-og-arkitektur)
 - [Bærekraft](#bærekraft)
 - [Prosjektstruktur](#prosjektstruktur)
-- [Backend](#backend)
-- [oppsett av database](#oppsett-av-database)
+- [Backend](#backend-på-vm)
+- [Oppsett av database](#oppsett-av-database)
 - [Arbeidsflyt](#arbeidsflyt)
 - [Tester](#tester)
 - [Bruk av KI](#bruk-av-ki)
@@ -110,13 +110,13 @@ Merk: Backend må ha tilgang til databasen på VM, og derfor må du være koblet
 - **GraphQL:** Spørringsspråk og runtime for API-er som lar klienter hente akkurat de dataene de trenger, og ikke mer.
 - **PostgreSQL:** Relasjonsdatabase som lagrer data strukturert i tabeller, med støtte for SQL, transaksjoner og avanserte spørringer.
 - **Express:** Lettvekts, men fleksibelt web-rammeverk for Node.js som gjør det enkelt å definere ruter, middleware og REST/GraphQL-endepunkter.
-- **Prettier:** Automatisk kodeformaterer som brukes også på backend-kode (JavaScript/TypeScript, evt. konfigfiler), slik at stil og formatering er konsekvent i hele prosjektet.
+- **Prettier:** Automatisk kodeformaterer som brukes også på backend-kode, slik at stil og formatering er konsekvent i hele prosjektet.
 
 ## Bærekraft
 
 ### Bruk av komponenter og hooks
 
-For å gjøre vår kode mer gjenbrukbar samt lettere å vedlikeholde, har vi laget mange egne komponenter. Disse er delt opp i egne mapper. Dette gjør at hver fil er mindre, og mer fokusert på få oppgaver. Se [prosjektstruktur](#prosjektstruktur) for eksakt mappeinndeling.
+For å gjøre vår kode mer gjenbrukbar samt lettere å vedlikeholde, har vi laget mange egne komponenter. Disse er delt opp i egne mapper. Dette gjør at hver fil er mindre, og mer fokusert på få oppgaver. Se [prosjektstruktur](#prosjektstruktur) for eksakt mappestruktur.
 
 ### Valg knyttet til bærekraft
 
@@ -200,7 +200,7 @@ Vi benyttet en struktur som gir oversikt og gjør navigasjon i prosjektet enkelt
     └── package.json
 </details>
 
-## Backend
+## Backend på VM
 
 Her er hvilke data som blir lagt inn pr. element enn så lenge
 
@@ -252,7 +252,7 @@ og til sist kjør
 pm2 start dist/api/server.js --name backend
 ```
 
-## Oppsett av database
+### Oppsett av database
 
 I databasen har vi disse tabellene. Hver tabell består av disse kolonnene.
 
