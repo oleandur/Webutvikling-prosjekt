@@ -1,5 +1,5 @@
-import { LocationTrip } from "../context/LocationTypes";
-import { TurType, Vanskelighet } from "../hooks/trips/useTurer";
+import { type LocationTrip } from "../context/LocationTypes";
+import { type TurType, type Vanskelighet } from "../hooks/trips/useTurer";
 
 export function capitalize(s: string): string {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";

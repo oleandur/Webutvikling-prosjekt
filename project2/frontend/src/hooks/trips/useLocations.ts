@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import { LocationGrouped, LocationTrip } from "../../context/LocationTypes";
+import { type LocationGrouped, type LocationTrip } from "../../context/LocationTypes";
 
 type LocationsContextValue = {
   tripsFilter: LocationTrip[];

@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from "react";
 
 import { GET_ALL_LOCATIONS } from "../graphql/queries";
-import { LocationGrouped, LocationTrip } from "./LocationTypes";
+import { type LocationGrouped, type LocationTrip } from "./LocationTypes";
 import { LocationsContext } from "../hooks/trips/useLocations";
 import { useQuery } from "@apollo/client/react";
 
