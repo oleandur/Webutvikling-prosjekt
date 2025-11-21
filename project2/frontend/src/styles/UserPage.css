@@ -54,6 +54,7 @@
   list-style: none;
   padding: 0;
   margin: 0.9rem 0 0 0;
+  flex-wrap: wrap;
 }
 
 /* Omtaler-seksjon */
@@ -119,7 +120,7 @@
   justify-content: flex-end;
 }
 
-.review_tur_navn{
+.review_tur_navn {
   color: #9a4221;
 }
 
@@ -152,5 +153,36 @@ body.dark-mode .review_stars {
 }
 
 body.dark-mode .user_email {
-   color: #e0e0e0;
+  color: #e0e0e0;
+}
+
+@media (max-width: 600px) {
+  .user_card {
+    padding: 1rem;
+  }
+
+  .user_header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .user_actions {
+    margin-top: 0.75rem;
+  }
+
+  .user_actions li {
+    flex: 1 1 100%;
+  }
+
+  .user_actions .chip,
+  .user_actions .knapp {
+    width: 100%;
+    justify-content: center;
+    display: inline-flex;
+  }
+
+  .user_actionsRight {
+    margin-left: 0;
+  }
 }
