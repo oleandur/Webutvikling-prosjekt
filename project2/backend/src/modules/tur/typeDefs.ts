@@ -75,11 +75,11 @@ export const typeDefs = gql`
     ): Int!
 
     tripFacets(
-    q: String
-    lokasjon: String
-    type: TurType
-    vanskelighet: Vanskelighet
-    ) : TripFacets!
+      q: String
+      lokasjon: String
+      type: TurType
+      vanskelighet: Vanskelighet
+    ): TripFacets!
   }
 
   extend type Mutation {

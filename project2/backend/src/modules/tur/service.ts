@@ -1,6 +1,13 @@
 import type { Pool } from "pg";
 import * as repo from "./repo.js";
-import { fromDbTurtype, fromDbVanske, mapRow, sortToSql, toDbTurtype, toDbVanske } from "./mappers.js";
+import {
+  fromDbTurtype,
+  fromDbVanske,
+  mapRow,
+  sortToSql,
+  toDbTurtype,
+  toDbVanske,
+} from "./mappers.js";
 
 type Ctx = {
   pool: Pool;
@@ -99,8 +106,7 @@ export async function tripFacets(
     })),
     vanskeCounts: vanskeRows.map((r) => ({
       vanskelighetsgrad:
-        fromDbVanske[r.vanskelighetsgrad] ??
-        r.vanskelighetsgrad.toUpperCase(),
+        fromDbVanske[r.vanskelighetsgrad] ?? r.vanskelighetsgrad.toUpperCase(),
       count: r.count,
     })),
   };

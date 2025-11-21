@@ -44,10 +44,7 @@ export async function listByUser(
   return rows;
 }
 
-export async function countByUser(
-  pool: Pool,
-  userId: string
-): Promise<number> {
+export async function countByUser(pool: Pool, userId: string): Promise<number> {
   const { rows } = await pool.query(
     `SELECT COUNT(*)::int AS count
      FROM public.tur_review

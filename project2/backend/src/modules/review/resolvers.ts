@@ -41,11 +41,8 @@ export const resolvers = {
       ctx: GraphQLContext
     ) => service.myReviews(ctx, args),
 
-    myReviewsTotal: (
-      _: unknown,
-      __: unknown,
-      ctx: GraphQLContext
-    ) => service.myReviewsTotal(ctx),
+    myReviewsTotal: (_: unknown, __: unknown, ctx: GraphQLContext) =>
+      service.myReviewsTotal(ctx),
   },
 
   Mutation: {
