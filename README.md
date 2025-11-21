@@ -96,7 +96,7 @@ Merk: Backend må ha tilgang til databasen på VM, og derfor må du være koblet
 - **React:** Bibliotek for å bygge brukergrensesnitt med gjenbrukbare, komponentbaserte UI-moduler.
 - **Vite:** Moderne utviklingsverktøy som gir rask oppstart, hot reload og en effektiv byggeverktøykjede.
 - **Typescript:** Utvider JavaScript med statisk typing, som gjør koden mer robust og enklere å vedlikeholde.
-- **Apollo Client:** Brukes til å håndtere dataflyt mot GraphQL-API-et, inkludert caching og lokal tilstand.
+- **Apollo Client:** Brukes til å håndtere dataflyt mot GraphQL-API-et, inkludert caching og lokal tilstand. Vi valgte dette biblioteket fordi foreleser anbefalte det.
 - **Vitest:** Test-rammeverk for frontend som gjør det raskt og enkelt å skrive enhetstester og kjøre dem tett integrert med utviklingsmiljøet.
 - **Cypress:** End-to-end testverktøy som simulerer ekte brukerinteraksjoner i nettleseren for å sikre at frontend-opplevelsen fungerer som forventet.
 - **CSS:** Stilark-språket vi bruker til å bestemme utseendet på applikasjonen, som layout, farger, typografi og responsiv oppførsel på tvers av skjermstørrelser.
@@ -108,7 +108,7 @@ Merk: Backend må ha tilgang til databasen på VM, og derfor må du være koblet
 - **Node.js:** JavaScript-runtime, brukt til å kjøre backend-logikk på serveren.
 - **Apollo Server:** GraphQL-server som integreres med Express og håndterer spørringer, mutasjoner og schema-definisjoner.
 - **GraphQL:** Spørringsspråk og runtime for API-er som lar klienter hente akkurat de dataene de trenger, og ikke mer.
-- **PostgreSQL:** Relasjonsdatabase som lagrer data strukturert i tabeller, med støtte for SQL, transaksjoner og avanserte spørringer.
+- **PostgreSQL:** Relasjonsdatabase som lagrer data strukturert i tabeller, med støtte for SQL, transaksjoner og avanserte spørringer. Vi valgte denne databasetypen fordi det er mye brukt, bra til å handle skalerbar data, og andre studenter anbefalte det.
 - **Express:** Lettvekts, men fleksibelt web-rammeverk for Node.js som gjør det enkelt å definere ruter, middleware og REST/GraphQL-endepunkter.
 - **Prettier:** Automatisk kodeformaterer som brukes også på backend-kode, slik at stil og formatering er konsekvent i hele prosjektet.
 
