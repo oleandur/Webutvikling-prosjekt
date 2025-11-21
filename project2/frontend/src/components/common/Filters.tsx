@@ -88,6 +88,8 @@ const { disabledTypes, disabledVanske } = useMemo(() => {
           to="/liste"
           param="q"
           value={q ?? ""}
+          activeType= {type?.toString()}
+          activeVanskelighet= {vanskelighet?.toString()}
         />
       </nav>
 
