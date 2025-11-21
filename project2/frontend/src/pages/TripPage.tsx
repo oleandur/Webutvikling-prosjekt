@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, NavLink, useNavigate, useParams } from "react-router-dom";
 import "../styles/global.css";
 import "../styles/TripPage.css";
 
@@ -151,7 +151,7 @@ export default function TripPage() {
                 {showPopup && (
                     <span className="popup" >
                       <p>Du må logge inn for å favoritisere.</p>
-                      <a href="/project2/auth">Logg inn</a>
+                      <NavLink to="/auth">Logg inn</NavLink>
                     </span>
                   )}
               </span>

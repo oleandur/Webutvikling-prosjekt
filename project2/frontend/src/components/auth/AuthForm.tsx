@@ -1,5 +1,6 @@
 import "../../styles/AuthPage.css";
 import { type Mode } from "../../hooks/useAuthForm";
+import { NavLink } from "react-router-dom";
 
 type Props = {
   mode: Mode;
@@ -124,13 +125,13 @@ export default function AuthForm({
           </button>
         </li>
         <li>
-          <a
-            href="/"
+          <NavLink
+            to="/"
             className="chip_Auth"
             aria-label="Avbryt og gå til forsiden"
           >
             Avbryt
-          </a>
+          </NavLink>
         </li>
       </menu>
 

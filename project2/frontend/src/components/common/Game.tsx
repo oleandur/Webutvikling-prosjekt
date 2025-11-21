@@ -1,6 +1,6 @@
 // src/LostDog404Canvas.tsx
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 /** Visual + gameplay constants */
 const TILE = 30;
@@ -763,30 +763,30 @@ export default function LostDog404Canvas() {
         >
           <div>
             &gt;{" "}
-            <a href="/" style={{ color: COL_TERM, textDecoration: "none" }}>
+            <NavLink to="/" style={{ color: COL_TERM, textDecoration: "none" }}>
               home()
-            </a>
+            </NavLink>
           </div>
           <div>
             &gt;{" "}
-            <a href="/om" style={{ color: COL_TERM, textDecoration: "none" }}>
+            <NavLink to="/om" style={{ color: COL_TERM, textDecoration: "none" }}>
               om()
-            </a>
+            </NavLink>
           </div>
           <div>
             &gt;{" "}
-            <a
-              href="/liste"
+            <NavLink
+              to="/liste"
               style={{ color: COL_TERM, textDecoration: "none" }}
             >
               liste()
-            </a>
+            </NavLink>
           </div>
           <div>
             &gt;{" "}
-            <a href="/auth" style={{ color: COL_TERM, textDecoration: "none" }}>
+            <NavLink to="/auth" style={{ color: COL_TERM, textDecoration: "none" }}>
               login()
-            </a>
+            </NavLink>
           </div>
           <div style={{ marginTop: 16, opacity: 0.85 }}>
             &gt; secret:{" "}
