@@ -23,12 +23,12 @@ export function UserProfileCard({
         <span className="user_avatar" aria-hidden="true">
           <span className="user_avatarEmoji">👤</span>
         </span>
-        <div className="user_identity">
+        <section className="user_identity">
           <h2 id="user-title" className="user_name">
             {name}
           </h2>
           <p className="user_email">{email}</p>
-        </div>
+        </section>
       </header>
       <menu
         className="user_actions"

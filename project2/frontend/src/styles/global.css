@@ -553,7 +553,8 @@ body.dark-mode .chip.is-active {
 
 .searchbar-wrapper {
   position: relative;
-  width: 42rem; /* lar eksisterende layout (flex / margin: 0 auto osv.) styre bredden */
+  width: 100%;
+  max-width: 42rem; /* lar eksisterende layout (flex / margin: 0 auto osv.) styre bredden */
   margin: auto;
 }
 

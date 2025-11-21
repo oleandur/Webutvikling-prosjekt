@@ -61,12 +61,13 @@ export default function TripCard({ trip }: TripCardProps) {
 
   return (
     <li className="cards-list_item">
-      <Link
-        to={`/tur/${id}`}
-        className="turkort_lenke"
-        aria-label={`Åpne detaljer for ${navn}`}
-      >
-        <article className="turkort" aria-labelledby={`trip-${id}-title`}>
+      <article className="turkort" aria-labelledby={`trip-${id}-title`}>
+        <Link
+          to={`/tur/${id}`}
+          className="turkort_lenke"
+          aria-label={`Åpne detaljer for ${navn}`}
+        />
+        <article className="turkort_body">
           <figure className="turkort_bildecontainer">
             <img
               className="turkort_bilde"
@@ -136,7 +137,7 @@ export default function TripCard({ trip }: TripCardProps) {
             </ul>
           </section>
         </article>
-      </Link>
+      </article>
     </li>
   );
 }

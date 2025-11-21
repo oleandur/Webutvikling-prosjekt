@@ -425,7 +425,7 @@ function TerminalPanel({
   }
 
   return (
-    <div
+    <main
       role="group"
       aria-label="LostDog terminal"
       onClick={() => setFocused(true)}
@@ -446,24 +446,24 @@ function TerminalPanel({
       }}
     >
       {/* Scrollable output */}
-      <div
+      <span
         ref={scrollRef}
         style={{ maxHeight: 280, overflow: "auto", paddingRight: 6 }}
       >
         {lines.map((l, i) => (
-          <div key={i} style={{ opacity: l.type === "out" ? 0.95 : 1 }}>
+          <span key={i} style={{ opacity: l.type === "out" ? 0.95 : 1 }}>
             {l.text}
-          </div>
+          </span>
         ))}
-      </div>
+      </span>
 
       {/* Prompt line with blinking block cursor AT the writing line */}
-      <div
+      <span
         style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 6 }}
       >
-        <div>&gt;</div>
+        <span>&gt;</span>
 
-        <div style={{ position: "relative", flex: 1, maxWidth: 260 }}>
+        <span style={{ position: "relative", flex: 1, maxWidth: 260 }}>
           <input
             ref={inputRef}
             value={input}
@@ -500,9 +500,9 @@ function TerminalPanel({
               }}
             />
           )}
-        </div>
-      </div>
-    </div>
+        </span>
+      </span>
+    </main>
   );
 }
 
@@ -710,7 +710,7 @@ export default function LostDog404Canvas() {
   }
 
   return (
-    <div
+    <main
       style={{
         minHeight: "100vh",
         background: BG,
@@ -722,7 +722,7 @@ export default function LostDog404Canvas() {
       }}
     >
       {/* CRT Scanline overlay */}
-      <div
+      <article
         style={{
           position: "absolute",
           inset: 0,
@@ -733,7 +733,7 @@ export default function LostDog404Canvas() {
       />
 
       {/* Title */}
-      <div
+      <header
         style={{
           textAlign: "center",
           color: COL_TEXT,
@@ -742,8 +742,8 @@ export default function LostDog404Canvas() {
         }}
       >
         <h1 style={{ margin: 0, letterSpacing: 1 }}>404 – Not Found?</h1>
-        <div>Find the dog. You can only see a small area around you.</div>
-      </div>
+        <p>Find the dog. You can only see a small area around you.</p>
+      </header>
 
       {/* Left: interactive terminal */}
       {isWide && (
@@ -754,7 +754,7 @@ export default function LostDog404Canvas() {
       )}
 
       {isWide && (
-        <div
+        <nav
           style={{
             position: "absolute",
             right: 24,
@@ -770,40 +770,45 @@ export default function LostDog404Canvas() {
             opacity: 0.85,
           }}
         >
-          <div>
-            &gt;{" "}
-            <NavLink to="/" style={{ color: COL_TERM, textDecoration: "none" }}>
-              home()
-            </NavLink>
-          </div>
-          <div>
-            &gt;{" "}
-            <NavLink
-              to="/om"
-              style={{ color: COL_TERM, textDecoration: "none" }}
-            >
-              om()
-            </NavLink>
-          </div>
-          <div>
-            &gt;{" "}
-            <NavLink
-              to="/liste"
-              style={{ color: COL_TERM, textDecoration: "none" }}
-            >
-              liste()
-            </NavLink>
-          </div>
-          <div>
-            &gt;{" "}
-            <NavLink
-              to="/auth"
-              style={{ color: COL_TERM, textDecoration: "none" }}
-            >
-              login()
-            </NavLink>
-          </div>
-          <div style={{ marginTop: 16, opacity: 0.85 }}>
+          <li>
+            <ul>
+              &gt;{" "}
+              <NavLink
+                to="/"
+                style={{ color: COL_TERM, textDecoration: "none" }}
+              >
+                home()
+              </NavLink>
+            </ul>
+            <ul>
+              &gt;{" "}
+              <NavLink
+                to="/om"
+                style={{ color: COL_TERM, textDecoration: "none" }}
+              >
+                om()
+              </NavLink>
+            </ul>
+            <ul>
+              &gt;{" "}
+              <NavLink
+                to="/liste"
+                style={{ color: COL_TERM, textDecoration: "none" }}
+              >
+                liste()
+              </NavLink>
+            </ul>
+            <ul>
+              &gt;{" "}
+              <NavLink
+                to="/auth"
+                style={{ color: COL_TERM, textDecoration: "none" }}
+              >
+                login()
+              </NavLink>
+            </ul>
+          </li>
+          <span style={{ marginTop: 16, opacity: 0.85 }}>
             &gt; secret:{" "}
             <a
               href="#lostdog-log"
@@ -815,15 +820,15 @@ export default function LostDog404Canvas() {
             >
               lostdog.log
             </a>
-          </div>
-          <div style={{ marginTop: 16, opacity: 0.7 }}>
-            <div>// easter egg: try the konami code</div>
-            <div>// ↑↑↓↓←→←→BA</div>
-          </div>
-        </div>
+          </span>
+          <article style={{ marginTop: 16, opacity: 0.7 }}>
+            <p>// easter egg: try the konami code</p>
+            <p>// ↑↑↓↓←→←→BA</p>
+          </article>
+        </nav>
       )}
       {/* Game frame */}
-      <div
+      <section
         style={{
           position: "relative",
           width: VIEW_W,
@@ -839,7 +844,7 @@ export default function LostDog404Canvas() {
 
         {/* Win notification overlay */}
         {found && (
-          <div
+          <dialog
             role="dialog"
             aria-live="polite"
             style={{
@@ -850,7 +855,7 @@ export default function LostDog404Canvas() {
               background: "rgba(0,0,0,0.35)",
             }}
           >
-            <div
+            <dialog
               style={{
                 background: "#16352A",
                 border: "1px solid #2d6a4f",
@@ -862,12 +867,14 @@ export default function LostDog404Canvas() {
                 textAlign: "center",
               }}
             >
-              <div style={{ fontSize: 18, marginBottom: 6 }}>
+              <article style={{ fontSize: 18, marginBottom: 6 }}>
                 200 – Dog Found! 🎉
-              </div>
-              <div style={{ fontSize: 14, opacity: 0.85, marginBottom: 12 }}>
+              </article>
+              <article
+                style={{ fontSize: 14, opacity: 0.85, marginBottom: 12 }}
+              >
                 You found the dog in the 404 maze.
-              </div>
+              </article>
               <button
                 onClick={() => nav("/")}
                 style={{
@@ -881,14 +888,14 @@ export default function LostDog404Canvas() {
               >
                 Take me home /
               </button>
-            </div>
-          </div>
+            </dialog>
+          </dialog>
         )}
-      </div>
+      </section>
 
       {/* Help modal */}
       {showHelp && (
-        <div
+        <section
           role="dialog"
           aria-modal="true"
           onClick={() => setShowHelp(false)}
@@ -901,7 +908,7 @@ export default function LostDog404Canvas() {
             zIndex: 5,
           }}
         >
-          <div
+          <article
             onClick={(e) => e.stopPropagation()}
             style={{
               background: "#12251C",
@@ -915,8 +922,8 @@ export default function LostDog404Canvas() {
                 "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
             }}
           >
-            <div style={{ fontSize: 18, marginBottom: 10 }}>help()</div>
-            <div style={{ fontSize: 14, opacity: 0.95, marginBottom: 12 }}>
+            <span style={{ fontSize: 18, marginBottom: 10 }}>help()</span>
+            <section style={{ fontSize: 14, opacity: 0.95, marginBottom: 12 }}>
               Commands:
               <ul style={{ marginTop: 8 }}>
                 <li>
@@ -939,8 +946,8 @@ export default function LostDog404Canvas() {
                   the terminal
                 </li>
               </ul>
-            </div>
-            <div style={{ textAlign: "right" }}>
+            </section>
+            <span style={{ textAlign: "right" }}>
               <button
                 onClick={() => setShowHelp(false)}
                 style={{
@@ -954,15 +961,15 @@ export default function LostDog404Canvas() {
               >
                 Close
               </button>
-            </div>
-          </div>
-        </div>
+            </span>
+          </article>
+        </section>
       )}
 
       {/* tiny CSS for blinking cursor */}
       <style>{`
         @keyframes blink { 0% { opacity: 1 } 50% { opacity: 0 } 100% { opacity: 1 } }
       `}</style>
-    </div>
+    </main>
   );
 }

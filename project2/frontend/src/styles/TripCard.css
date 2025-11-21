@@ -22,6 +22,7 @@
 }
 
 .turkort {
+  position: relative;
   display: flex;
   flex-direction: column;
   background: var(--card-bg);
@@ -45,6 +46,24 @@
 .turkort:hover {
   transform: translateY(-2px);
   cursor: pointer;
+}
+
+.turkort_lenke {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+}
+
+.turkort_body {
+  position: relative;
+  z-index: 2;
+  pointer-events: none; /* klikk går til linken */
+}
+
+.turkort_body .fav,
+.turkort_body button {
+  pointer-events: auto;
 }
 
 .turkort_bildecontainer {
@@ -238,3 +257,9 @@ body.dark-mode .fav[data-active="true"] {
   color: #111827;
   box-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
 }
+
+.turkort_lenke:focus,
+.turkort_lenke:focus-visible {
+  background: rgba(255, 0, 0, 0.1);
+}
+

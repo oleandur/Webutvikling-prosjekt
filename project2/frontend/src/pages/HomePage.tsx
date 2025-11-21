@@ -32,11 +32,11 @@ export default function HomePage() {
             style={{ backgroundImage: `url(${FALLBACK_HERO})` }}
           >
             <span className="hero-overlay" />
-            <div className="hero-inner">
+            <section className="hero-inner">
               <h1 id="hero-title">Finn din tur</h1>
               <p className="tagline">Finn turer i hele Norge</p>
               <SearchBar />
-            </div>
+            </section>
           </section>
         </section>
 
