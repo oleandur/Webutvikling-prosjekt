@@ -11,7 +11,7 @@ export default function NavBar() {
     <header className="navbar" role="banner">
       <section className="navbar_container">
         <h1 className="navbar_brand handwritten">
-          <Link to="/" aria-label="Gå til forsiden">
+          <Link to="/?resetFilters=1" aria-label="Gå til forsiden">
             Ut på tur!
           </Link>
         </h1>

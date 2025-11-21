@@ -8,7 +8,7 @@ export function useLogout() {
   const [mutate, { loading }] = useMutation(LOGOUT, {
     onCompleted: async () => {
       await client.clearStore();
-      navigate("/", { replace: true });
+      navigate("/?resetFilters=1", { replace: true });
     },
   });
   return { logout: () => mutate(), loading };

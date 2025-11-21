@@ -19,7 +19,7 @@ export function useAuthForm(initialMode: Mode = "login") {
   const [doRegister, { loading: registering }] = useMutation(REGISTER);
 
   useEffect(() => {
-    if (meData?.me) navigate("/", { replace: true });
+    if (meData?.me) navigate("/?resetFilters=1", { replace: true });
   }, [meData, navigate]);
 
   const busy = loggingIn || registering;
@@ -49,7 +49,7 @@ export function useAuthForm(initialMode: Mode = "login") {
         });
       }
       await refetchMe();
-      navigate("/", { replace: true });
+      navigate("/?resetFilters=1", { replace: true });
     } catch (err: unknown) {
       const msg =
     typeof err === "string"
