@@ -55,18 +55,19 @@ export default function TripCard({ trip }: TripCardProps) {
   const difficultyIcon = activityIcon(vanskelighetsgrad);
 
   const [showPopup, setShowPopup] = useState(false);
-  const handleShowPopup = () => setShowPopup(prev => !prev);
+  const handleShowPopup = () => setShowPopup((prev) => !prev);
 
   const { loggedIn } = useMe();
 
   return (
     <li className="cards-list_item">
-      <Link
-        to={`/tur/${id}`}
-        className="turkort_lenke"
-        aria-label={`Åpne detaljer for ${navn}`}
-      >
-        <article className="turkort" aria-labelledby={`trip-${id}-title`}>
+      <article className="turkort" aria-labelledby={`trip-${id}-title`}>
+        <Link
+          to={`/tur/${id}`}
+          className="turkort_lenke"
+          aria-label={`Åpne detaljer for ${navn}`}
+        />
+        <article className="turkort_body">
           <figure className="turkort_bildecontainer">
             <img
               className="turkort_bilde"
@@ -95,7 +96,7 @@ export default function TripCard({ trip }: TripCardProps) {
               </li>
               <li>
                 {loggedIn && (
-                  <FavouriteButton trip={trip} onShowPopup={handleShowPopup}/>
+                  <FavouriteButton trip={trip} onShowPopup={handleShowPopup} />
                 )}
               </li>
             </menu>
@@ -136,7 +137,7 @@ export default function TripCard({ trip }: TripCardProps) {
             </ul>
           </section>
         </article>
-      </Link>
+      </article>
     </li>
   );
 }
