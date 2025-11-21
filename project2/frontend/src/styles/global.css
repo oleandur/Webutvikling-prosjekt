@@ -556,3 +556,16 @@ body.dark-mode .empty-title-box {
   font-size: 0.8rem;
   color: #4b5563;
 }
+
+
+.facet-loading {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-bottom: .25rem;
+}
+
+.facet-error {
+  font-size: 0.9rem;
+  color: #b30000;
+  margin-bottom: .25rem;
+}
