@@ -48,7 +48,7 @@ export default function ListPage() {
     navigate({ pathname: location.pathname, search: "" }, { replace: true });
 
     const reset = clearFilters(); 
-    filters.setQ("");          
+    filters.setQ("");
     setPage(1);
     setApplied(reset);
   }
