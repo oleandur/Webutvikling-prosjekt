@@ -114,18 +114,6 @@ menu[type="toolbar"] {
   list-style: none !important;
 }
 
-/* menu[type="toolbar"] li:nth-child(2) .chip,
-menu[type="toolbar"] li:nth-child(3) .chip {
-  background: #fff;
-  color: #111827;
-}
-
-form [role="alert"] {
-  color: #b00020 !important;
-  margin-top: 0.25rem !important;
-  font-size: 0.95rem;
-} */
-
 #form-help {
   color: #667085 !important;
   margin-top: 0.75rem !important;
