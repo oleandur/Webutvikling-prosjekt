@@ -134,27 +134,42 @@ Vi benyttet en struktur som gir oversikt og gjør navigasjon i prosjektet enkelt
 
 <details>
 
+├── README.md
+├── docs
+│   ├── commitStyle.md
+│   └── test.md
+└── project2
     ├── backend
     │   ├── src
-    │   │   ├── __tests__
     │   │   ├── api
     │   │   ├── common
     │   │   └── modules
+    │   │       ├── favourite
+    │   │       ├── review
+    │   │       ├── stats
+    │   │       ├── tur
+    │   │       └── user
+    │   ├── tests
+    │   │   ├── graphql.removeFavourite.test.ts
+    │   │   ├── graphql.turerCount.test.ts
+    │   │   ├── helpers
+    │   │   ├── integration
+    │   │   ├── setupTests.ts
+    │   │   └── unit
     ├── frontend
     │   ├── README.md
+    │   ├── cypress
+    │   │   ├── e2e
+    │   │   └── support
     │   ├── index.html
     │   ├── public
-    │   │   ├── UtPaTu.svg
+    │   │   └── UtPaTu.svg
     │   ├── src
     │   │   ├── App.css
     │   │   ├── App.tsx
-    │   │   ├── __tests__
-    │   │   │   ├── components
-    │   │   │   ├── hooks
-    │   │   ├── assets
-    │   │   │   └── react.svg
     │   │   ├── components
     │   │   │   ├── ... (component folders)
+    │   │   ├── context
     │   │   ├── data
     │   │   │   └── mock.tsx        -> KUN for å illustrere
     │   │   ├── graphql
@@ -164,6 +179,7 @@ Vi benyttet en struktur som gir oversikt og gjør navigasjon i prosjektet enkelt
     │   │   │   ├── reviews.ts
     │   │   │   └── user.ts
     │   │   ├── hooks
+    │   │   │   ├── ... (hook folders)
     │   │   ├── index.css
     │   │   ├── lib
     │   │   │   ├── apolloClient.ts
@@ -179,24 +195,30 @@ Vi benyttet en struktur som gir oversikt og gjør navigasjon i prosjektet enkelt
     │   │   │   ├── ListPage.tsx
     │   │   │   ├── TripPage.tsx
     │   │   │   └── UserPage.tsx
-    │   │   ├── setupTests.ts
     │   │   ├── styles
     │   │   │   ├── AboutPage.css
     │   │   │   ├── ActivitiesSection.css
     │   │   │   ├── AuthPage.css
     │   │   │   ├── Footer.css
     │   │   │   ├── HomePage.css
+    │   │   │   ├── MountainRules.css
     │   │   │   ├── NavBar.css
     │   │   │   ├── Pagination.css
     │   │   │   ├── TripCard.css
     │   │   │   ├── TripPage.css
     │   │   │   ├── UserPage.css
     │   │   │   └── global.css
-    │   │   ├── testServer.ts
     │   │   └── utils
     │   │       └── turUtils.ts
+    │   ├── tests
+    │   │   ├── components
+    │   │   │   └──  ... (component tests)
+    │   │   ├── hooks
+    │   │   │   └──  ... (hook tests)
+    │   │   ├── setupTests.ts
+    │   │   ├── test-utils.tsx
+    │   │   └── testServer.ts
     │   └── vite.config.ts
-    ├── package-lock.json
     └── package.json
 </details>
 
